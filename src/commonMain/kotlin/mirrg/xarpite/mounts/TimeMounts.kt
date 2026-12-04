@@ -114,6 +114,12 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                 protected abstract fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
 
+                protected abstract fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
+
+                protected abstract fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
+
+                protected abstract fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
+
 
                 protected fun String.parseTime(): Pair<LocalDateTime, UtcOffset?> {
                     val matchResult = TIME_PATTERN.matchEntire(this) ?: throw IllegalArgumentException("Invalid time representation: $this")
@@ -263,6 +269,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     return createInstantMap(instant)
                 }
 
+                override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
                     val (localDateTime, offset) = text.removeSuffix("Z").parseTime()
                     require(offset == null) { "UTC offset is not allowed for INSTANT" }
@@ -345,6 +360,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     return createOffsetTimeMap(instant, offset)
                 }
 
+                override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
                     val (localDateTime, parsedOffset) = text.parseTime()
                     val offset = parsedOffset ?: throw IllegalArgumentException("UTC offset is required for OFFSET_TIME")
@@ -423,6 +447,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     }
                     val instant = epochSeconds.toInstant(nanosecondsOfSecond)
                     return createLocalTimeMap(instant, UtcOffset.ZERO)
+                }
+
+                override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                }
+
+                override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
