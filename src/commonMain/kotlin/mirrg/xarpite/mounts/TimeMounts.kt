@@ -270,12 +270,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("INSTANT.ofEpochSeconds(epochSeconds: NUMBER): INSTANT")
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("INSTANT.ofEpochMilliseconds(epochMilliseconds: NUMBER): INSTANT")
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("INSTANT.ofEpochNanoseconds(epochNanoseconds: NUMBER): INSTANT")
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
@@ -361,12 +364,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("OFFSET_TIME.ofEpochSeconds(epochSeconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME")
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("OFFSET_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME")
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("OFFSET_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME")
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
@@ -450,12 +456,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("LOCAL_TIME.ofEpochSeconds(epochSeconds: NUMBER): LOCAL_TIME")
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("LOCAL_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER): LOCAL_TIME")
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
+                    fun usage(): Nothing = usage("LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME")
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
