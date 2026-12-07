@@ -377,6 +377,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
 
@@ -385,6 +386,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
 
@@ -393,6 +395,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
 
