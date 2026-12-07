@@ -180,6 +180,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                             "of" to FluoriteFunction.immediate { arguments ->
                                 FluoriteObject(parentObject, of(arguments))
                             },
+                            "ofEpochSeconds" to FluoriteFunction.immediate { arguments ->
+                                FluoriteObject(parentObject, ofEpochSeconds(arguments))
+                            },
+                            "ofEpochMilliseconds" to FluoriteFunction.immediate { arguments ->
+                                FluoriteObject(parentObject, ofEpochMilliseconds(arguments))
+                            },
+                            "ofEpochNanoseconds" to FluoriteFunction.immediate { arguments ->
+                                FluoriteObject(parentObject, ofEpochNanoseconds(arguments))
+                            },
                             "parse" to FluoriteFunction.immediate { arguments ->
                                 fun usage(): Nothing = usage("$name.parse(text: STRING): $name")
                                 if (arguments.size != 1) usage()
