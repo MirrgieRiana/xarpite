@@ -95,19 +95,19 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     }
                 }
 
-                protected fun FluoriteNumber.toInstant(nanosecondsOfSecond: FluoriteNumber): Instant {
-                    val (seconds, secondsFraction) = this.splitTimeNumber()
-                    val (nanoseconds, nanosecondsFraction) = nanosecondsOfSecond.splitTimeNumber()
+                protected fun toInstant(epochSeconds: FluoriteNumber, nanosecondAdjustment: FluoriteNumber): Instant {
+                    val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
+                    val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
 
-                    val adjustment = nanoseconds + (1_000_000_000 * secondsFraction + nanosecondsFraction).roundToInt().toBigInteger()
+                    val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
 
-                    val epochSeconds = seconds + adjustment / BIG_INTEGER_1_000_000_000
-                    val remainder = adjustment % BIG_INTEGER_1_000_000_000
+                    val actualEpochSeconds = integerEpochSeconds + integerAllNanosecondAdjustments / BIG_INTEGER_1_000_000_000
+                    val actualNanosecondAdjustment = integerAllNanosecondAdjustments % BIG_INTEGER_1_000_000_000
+                    val instant = Instant.fromEpochSeconds(actualEpochSeconds.longValue(true), actualNanosecondAdjustment.intValue(true))
 
-                    val instant = Instant.fromEpochSeconds(epochSeconds.longValue(true), remainder.intValue(true))
-                    val a = instant.epochSeconds.toBigInteger() * BIG_INTEGER_1_000_000_000 + instant.nanosecondsOfSecond.toBigInteger()
-                    val b = seconds * BIG_INTEGER_1_000_000_000 + adjustment
-                    require(a == b) { "Time is out of range" }
+                    val expected = integerEpochSeconds * BIG_INTEGER_1_000_000_000 + integerAllNanosecondAdjustments
+                    val actual = instant.epochSeconds.toBigInteger() * BIG_INTEGER_1_000_000_000 + instant.nanosecondsOfSecond.toBigInteger()
+                    require(actual == expected) { "Time is out of range" }
 
                     return instant
                 }
@@ -274,7 +274,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                         else -> usage()
                     }
-                    val instant = epochSeconds.toInstant(nanosecondsOfSecond)
+                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
                     return createInstantMap(instant)
                 }
 
@@ -323,7 +323,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offsetValue = arguments[1] as? FluoriteNumber ?: usage()
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val epochSeconds = obj.epochSeconds
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(offsetTimeClass, createOffsetTimeMap(instant, offset))
                 }
 
@@ -335,7 +335,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds + offsetSeconds.toBigInteger()
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(localTimeClass, createLocalTimeMap(instant, UtcOffset.ZERO))
                 }
 
@@ -376,7 +376,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                         else -> usage()
                     }
-                    val instant = epochSeconds.toInstant(nanosecondsOfSecond)
+                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
                     val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
@@ -426,7 +426,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 1) usage()
                     val obj = arguments[0] as FluoriteObject
                     val epochSeconds = obj.epochSeconds
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(instantClass, createInstantMap(instant))
                 }
 
@@ -443,7 +443,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds + offsetSeconds.toBigInteger()
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(localTimeClass, createLocalTimeMap(instant, UtcOffset.ZERO))
                 }
 
@@ -484,7 +484,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                         else -> usage()
                     }
-                    val instant = epochSeconds.toInstant(nanosecondsOfSecond)
+                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
                     return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
@@ -530,7 +530,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds - offsetSeconds.toBigInteger()
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(instantClass, createInstantMap(instant))
                 }
 
@@ -542,7 +542,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds - offsetSeconds.toBigInteger()
-                    val instant = FluoriteBig(epochSeconds).toInstant(obj.nanosecondsOfSecondValue)
+                    val instant = toInstant(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
                     return FluoriteObject(offsetTimeClass, createOffsetTimeMap(instant, offset))
                 }
 
