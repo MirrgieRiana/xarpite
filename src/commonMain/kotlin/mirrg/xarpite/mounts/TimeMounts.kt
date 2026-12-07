@@ -273,18 +273,21 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochSeconds(epochSeconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createInstantMap(instant)
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochMilliseconds(epochMilliseconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createInstantMap(instant)
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochNanoseconds(epochNanoseconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createInstantMap(instant)
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
@@ -374,6 +377,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    return createOffsetTimeMap(instant, offset)
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
@@ -381,6 +385,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    return createOffsetTimeMap(instant, offset)
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
@@ -388,6 +393,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    return createOffsetTimeMap(instant, offset)
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
@@ -474,18 +480,21 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochSeconds(epochSeconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
                 override fun ofEpochMilliseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
                 override fun ofEpochNanoseconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
                 override fun parse(text: String): MutableMap<String, FluoriteValue> {
