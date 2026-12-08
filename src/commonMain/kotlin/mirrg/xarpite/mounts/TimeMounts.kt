@@ -101,8 +101,8 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                     val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
 
-                    val actualEpochSeconds = integerEpochSeconds + integerAllNanosecondAdjustments / BIG_INTEGER_1_000_000_000
-                    val actualNanosecondAdjustment = integerAllNanosecondAdjustments % BIG_INTEGER_1_000_000_000
+                    val (additionalIntegerEpochSeconds, actualNanosecondAdjustment) = integerAllNanosecondAdjustments.divideAndRemainder(BIG_INTEGER_1_000_000_000)
+                    val actualEpochSeconds = integerEpochSeconds + additionalIntegerEpochSeconds
                     val instant = Instant.fromEpochSeconds(actualEpochSeconds.longValue(true), actualNanosecondAdjustment.intValue(true))
 
                     val expected = integerEpochSeconds * BIG_INTEGER_1_000_000_000 + integerAllNanosecondAdjustments
