@@ -110,7 +110,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     return instantOf(integerEpochSeconds, integerAllNanosecondAdjustments)
                 }
 
-                protected fun instantOf(epochSeconds: BigInteger, nanosecondAdjustments: BigInteger): Instant {
+                private fun instantOf(epochSeconds: BigInteger, nanosecondAdjustments: BigInteger): Instant {
                     val (additionalIntegerEpochSeconds, actualNanosecondAdjustment) = nanosecondAdjustments.divideAndRemainder(BIG_INTEGER_1_000_000_000)
                     val actualEpochSeconds = epochSeconds + additionalIntegerEpochSeconds
                     val instant = Instant.fromEpochSeconds(actualEpochSeconds.longValue(true), actualNanosecondAdjustment.intValue(true))
