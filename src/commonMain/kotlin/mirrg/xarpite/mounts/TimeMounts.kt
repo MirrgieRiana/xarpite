@@ -259,23 +259,22 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                 override fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("INSTANT.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): INSTANT")
-                    val epochSeconds: FluoriteNumber
-                    val nanosecondsOfSecond: FluoriteNumber
                     when (arguments.size) {
                         1 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = FluoriteInt.ZERO
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, FluoriteInt.ZERO)
+                            return createInstantMap(instant)
                         }
 
                         2 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, nanosecondsOfSecond)
+                            return createInstantMap(instant)
                         }
 
                         else -> usage()
                     }
-                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
-                    return createInstantMap(instant)
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
@@ -358,27 +357,26 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                 override fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("OFFSET_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]; offsetSeconds: NUMBER): OFFSET_TIME")
-                    val epochSeconds: FluoriteNumber
-                    val nanosecondsOfSecond: FluoriteNumber
-                    val offsetSeconds: FluoriteNumber
                     when (arguments.size) {
                         2 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = FluoriteInt.ZERO
-                            offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, FluoriteInt.ZERO)
+                            val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
+                            return createOffsetTimeMap(instant, offset)
                         }
 
                         3 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
-                            offsetSeconds = arguments[2] as? FluoriteNumber ?: usage()
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
+                            val offsetSeconds = arguments[2] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, nanosecondsOfSecond)
+                            val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
+                            return createOffsetTimeMap(instant, offset)
                         }
 
                         else -> usage()
                     }
-                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
-                    val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
-                    return createOffsetTimeMap(instant, offset)
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
@@ -469,23 +467,22 @@ fun createTimeMounts(): List<Map<String, Mount>> {
 
                 override fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
                     fun usage(): Nothing = usage("LOCAL_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): LOCAL_TIME")
-                    val epochSeconds: FluoriteNumber
-                    val nanosecondsOfSecond: FluoriteNumber
                     when (arguments.size) {
                         1 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = FluoriteInt.ZERO
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, FluoriteInt.ZERO)
+                            return createLocalTimeMap(instant, UtcOffset.ZERO)
                         }
 
                         2 -> {
-                            epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
+                            val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                            val nanosecondsOfSecond = arguments[1] as? FluoriteNumber ?: usage()
+                            val instant = toInstant(epochSeconds, nanosecondsOfSecond)
+                            return createLocalTimeMap(instant, UtcOffset.ZERO)
                         }
 
                         else -> usage()
                     }
-                    val instant = toInstant(epochSeconds, nanosecondsOfSecond)
-                    return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
                 override fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue> {
