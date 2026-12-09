@@ -100,12 +100,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
 
                     val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
+                    return toInstant(integerEpochSeconds, integerAllNanosecondAdjustments)
+                }
 
-                    val (additionalIntegerEpochSeconds, actualNanosecondAdjustment) = integerAllNanosecondAdjustments.divideAndRemainder(BIG_INTEGER_1_000_000_000)
-                    val actualEpochSeconds = integerEpochSeconds + additionalIntegerEpochSeconds
+                protected fun toInstant(epochSeconds: BigInteger, nanosecondAdjustments: BigInteger): Instant {
+                    val (additionalIntegerEpochSeconds, actualNanosecondAdjustment) = nanosecondAdjustments.divideAndRemainder(BIG_INTEGER_1_000_000_000)
+                    val actualEpochSeconds = epochSeconds + additionalIntegerEpochSeconds
                     val instant = Instant.fromEpochSeconds(actualEpochSeconds.longValue(true), actualNanosecondAdjustment.intValue(true))
 
-                    val expected = integerEpochSeconds * BIG_INTEGER_1_000_000_000 + integerAllNanosecondAdjustments
+                    val expected = epochSeconds * BIG_INTEGER_1_000_000_000 + nanosecondAdjustments
                     val actual = instant.epochSeconds.toBigInteger() * BIG_INTEGER_1_000_000_000 + instant.nanosecondsOfSecond.toBigInteger()
                     require(actual == expected) { "Time is out of range" }
 
