@@ -115,12 +115,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
                     if (nanosecondAdjustment == BIG_INTEGER_0) {
                         val epochSeconds3 = epochSeconds.longValue(true)
-                        val nanosecondAdjustment3 = 0
-
-                        val instant = Instant.fromEpochSeconds(epochSeconds3, nanosecondAdjustment3)
-                        require(instant.epochSeconds == epochSeconds3 && instant.nanosecondsOfSecond == nanosecondAdjustment3) { "Time is out of range" }
-
-                        return instant
+                        return instantFromExactInteger(epochSeconds3, 0)
                     } else {
                         val (additionalEpochSeconds, nanosecondAdjustment2) = nanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
                         var epochSeconds2 = epochSeconds + additionalEpochSeconds
@@ -130,12 +125,14 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                             nanosecondAdjustment3 += 1_000_000_000
                         }
                         val epochSeconds3 = epochSeconds2.longValue(true)
-
-                        val instant = Instant.fromEpochSeconds(epochSeconds3, nanosecondAdjustment3)
-                        require(instant.epochSeconds == epochSeconds3 && instant.nanosecondsOfSecond == nanosecondAdjustment3) { "Time is out of range" }
-
-                        return instant
+                        return instantFromExactInteger(epochSeconds3, nanosecondAdjustment3)
                     }
+                }
+
+                private fun instantFromExactInteger(epochSeconds: Long, nanosecondAdjustment: Int): Instant {
+                    val instant = Instant.fromEpochSeconds(epochSeconds, nanosecondAdjustment)
+                    require(instant.epochSeconds == epochSeconds && instant.nanosecondsOfSecond == nanosecondAdjustment) { "Time is out of range" }
+                    return instant
                 }
 
                 protected abstract fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
