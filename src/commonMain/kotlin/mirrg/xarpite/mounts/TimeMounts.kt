@@ -115,9 +115,10 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
                     if (nanosecondAdjustment == BIG_INTEGER_0) {
                         val epochSeconds3 = epochSeconds.longValue(true)
+                        val nanosecondAdjustment3 = 0
 
-                        val instant = Instant.fromEpochSeconds(epochSeconds3)
-                        require(instant.epochSeconds == epochSeconds3 && instant.nanosecondsOfSecond == 0) { "Time is out of range" }
+                        val instant = Instant.fromEpochSeconds(epochSeconds3, nanosecondAdjustment3)
+                        require(instant.epochSeconds == epochSeconds3 && instant.nanosecondsOfSecond == nanosecondAdjustment3) { "Time is out of range" }
 
                         return instant
                     } else {
