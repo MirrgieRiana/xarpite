@@ -100,7 +100,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
 
                     val integerAllNanosecondAdjustments = (1_000_000_000 * epochSecondsFraction).roundToInt().toBigInteger()
-                    return instantOf(integerEpochSeconds, integerAllNanosecondAdjustments)
+                    return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
                 }
 
                 protected fun instantOf(epochSeconds: FluoriteNumber, nanosecondAdjustment: FluoriteNumber): Instant {
@@ -108,10 +108,10 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
 
                     val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
-                    return instantOf(integerEpochSeconds, integerAllNanosecondAdjustments)
+                    return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
                 }
 
-                private fun instantOf(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
+                private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
                     val (additionalEpochSeconds, nanosecondAdjustment2) = nanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
                     var epochSeconds2 = epochSeconds + additionalEpochSeconds
                     var nanosecondAdjustment3 = nanosecondAdjustment2.intValue(true)
