@@ -304,6 +304,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochSeconds(epochSeconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochSeconds(epochSeconds)
                     return createInstantMap(instant)
                 }
 
@@ -311,6 +312,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochMilliseconds(epochMilliseconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochMilliseconds(epochMilliseconds)
                     return createInstantMap(instant)
                 }
 
@@ -318,6 +320,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("INSTANT.ofEpochNanoseconds(epochNanoseconds: NUMBER): INSTANT")
                     if (arguments.size != 1) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochNanoseconds(epochNanoseconds)
                     return createInstantMap(instant)
                 }
 
@@ -407,6 +410,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochSeconds(epochSeconds)
                     val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
@@ -416,6 +420,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochMilliseconds(epochMilliseconds)
                     val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
@@ -425,6 +430,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 2) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
                     val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochNanoseconds(epochNanoseconds)
                     val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                     return createOffsetTimeMap(instant, offset)
                 }
@@ -512,6 +518,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochSeconds(epochSeconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochSeconds(epochSeconds)
                     return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
@@ -519,6 +526,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochMilliseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochMilliseconds(epochMilliseconds)
                     return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
@@ -526,6 +534,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     fun usage(): Nothing = usage("LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME")
                     if (arguments.size != 1) usage()
                     val epochNanoseconds = arguments[0] as? FluoriteNumber ?: usage()
+                    val instant = instantOfEpochNanoseconds(epochNanoseconds)
                     return createLocalTimeMap(instant, UtcOffset.ZERO)
                 }
 
