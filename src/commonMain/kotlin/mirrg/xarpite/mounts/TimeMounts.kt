@@ -97,19 +97,19 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     }
                 }
 
-                protected fun instantOf(epochSeconds: FluoriteNumber): Instant {
-                    val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
+                protected fun instantOf(epochSeconds: FluoriteNumber, nanosecondAdjustment: FluoriteNumber?): Instant {
+                    if (nanosecondAdjustment == null) {
+                        val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
 
-                    val integerAllNanosecondAdjustments = (1_000_000_000 * epochSecondsFraction).roundToInt().toBigInteger()
-                    return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
-                }
+                        val integerAllNanosecondAdjustments = (1_000_000_000 * epochSecondsFraction).roundToInt().toBigInteger()
+                        return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
+                    } else {
+                        val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
+                        val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
 
-                protected fun instantOf(epochSeconds: FluoriteNumber, nanosecondAdjustment: FluoriteNumber): Instant {
-                    val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
-                    val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
-
-                    val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
-                    return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
+                        val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
+                        return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
+                    }
                 }
 
                 private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
@@ -287,7 +287,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     when (arguments.size) {
                         1 -> {
                             val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            val instant = instantOf(epochSeconds)
+                            val instant = instantOf(epochSeconds, null)
                             return createInstantMap(instant)
                         }
 
@@ -386,7 +386,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                         2 -> {
                             val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
                             val offsetSeconds = arguments[1] as? FluoriteNumber ?: usage()
-                            val instant = instantOf(epochSeconds)
+                            val instant = instantOf(epochSeconds, null)
                             val offset = UtcOffset(seconds = offsetSeconds.roundToInt())
                             return createOffsetTimeMap(instant, offset)
                         }
@@ -495,7 +495,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     when (arguments.size) {
                         1 -> {
                             val epochSeconds = arguments[0] as? FluoriteNumber ?: usage()
-                            val instant = instantOf(epochSeconds)
+                            val instant = instantOf(epochSeconds, null)
                             return createLocalTimeMap(instant, UtcOffset.ZERO)
                         }
 
