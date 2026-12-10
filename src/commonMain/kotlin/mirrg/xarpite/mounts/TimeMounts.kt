@@ -116,10 +116,10 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 }
 
                 private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: Int): Instant {
-                    return if (nanosecondAdjustment == 0) {
+                    return if (nanosecondAdjustment in 0 until 1_000_000_000) {
                         instantFromExactInteger(
                             epochSeconds.longValue(true),
-                            0,
+                            nanosecondAdjustment,
                         )
                     } else {
                         instantFromExactInteger(
