@@ -98,34 +98,34 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 }
 
                 protected fun instantOf(epochSeconds: FluoriteNumber, nanosecondAdjustment: FluoriteNumber?): Instant {
-                    if (nanosecondAdjustment == null) {
+                    return if (nanosecondAdjustment == null) {
                         val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
-
-                        val integerAllNanosecondAdjustments = (1_000_000_000 * epochSecondsFraction).roundToInt().toBigInteger()
-                        return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
+                        instantFromInteger(
+                            integerEpochSeconds,
+                            (1_000_000_000 * epochSecondsFraction).roundToInt(),
+                        )
                     } else {
                         val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
                         val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
-
-                        val integerAllNanosecondAdjustments = integerNanosecondAdjustment + (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt().toBigInteger()
-                        return instantFromInteger(integerEpochSeconds, integerAllNanosecondAdjustments)
+                        val (additionalIntegerEpochSeconds, remainingNanosecondAdjustment) = integerNanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
+                        instantFromInteger(
+                            integerEpochSeconds + additionalIntegerEpochSeconds,
+                            (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt() + remainingNanosecondAdjustment.intValue(true),
+                        )
                     }
                 }
 
-                private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
-                    if (nanosecondAdjustment == BIG_INTEGER_0) {
-                        val epochSeconds3 = epochSeconds.longValue(true)
-                        return instantFromExactInteger(epochSeconds3, 0)
+                private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: Int): Instant {
+                    return if (nanosecondAdjustment == 0) {
+                        instantFromExactInteger(
+                            epochSeconds.longValue(true),
+                            0,
+                        )
                     } else {
-                        val (additionalEpochSeconds, nanosecondAdjustment2) = nanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
-                        var epochSeconds2 = epochSeconds + additionalEpochSeconds
-                        var nanosecondAdjustment3 = nanosecondAdjustment2.intValue(true)
-                        if (nanosecondAdjustment3 < 0) {
-                            epochSeconds2 -= BIG_INTEGER_1
-                            nanosecondAdjustment3 += 1_000_000_000
-                        }
-                        val epochSeconds3 = epochSeconds2.longValue(true)
-                        return instantFromExactInteger(epochSeconds3, nanosecondAdjustment3)
+                        instantFromExactInteger(
+                            (epochSeconds + nanosecondAdjustment.floorDiv(1_000_000_000)).longValue(true),
+                            nanosecondAdjustment.mod(1_000_000_000),
+                        )
                     }
                 }
 
