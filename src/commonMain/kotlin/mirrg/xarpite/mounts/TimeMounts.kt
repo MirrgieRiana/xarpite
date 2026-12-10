@@ -115,7 +115,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     }
                 }
 
-                private fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: Int): Instant {
+                protected fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: Int): Instant {
                     return if (nanosecondAdjustment in 0 until 1_000_000_000) {
                         instantFromExactInteger(
                             epochSeconds.longValue(true),
@@ -345,7 +345,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offsetValue = arguments[1] as? FluoriteNumber ?: usage()
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val epochSeconds = obj.epochSeconds
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(offsetTimeClass, createOffsetTimeMap(instant, offset))
                 }
 
@@ -357,7 +357,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds + offsetSeconds.toBigInteger()
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(localTimeClass, createLocalTimeMap(instant, UtcOffset.ZERO))
                 }
 
@@ -447,7 +447,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     if (arguments.size != 1) usage()
                     val obj = arguments[0] as FluoriteObject
                     val epochSeconds = obj.epochSeconds
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(instantClass, createInstantMap(instant))
                 }
 
@@ -464,7 +464,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds + offsetSeconds.toBigInteger()
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(localTimeClass, createLocalTimeMap(instant, UtcOffset.ZERO))
                 }
 
@@ -550,7 +550,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds - offsetSeconds.toBigInteger()
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(instantClass, createInstantMap(instant))
                 }
 
@@ -562,7 +562,7 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     val offset = UtcOffset(seconds = offsetValue.roundToInt())
                     val offsetSeconds = offset.totalSeconds
                     val epochSeconds = obj.epochSeconds - offsetSeconds.toBigInteger()
-                    val instant = instantOf(FluoriteBig(epochSeconds), obj.nanosecondsOfSecondValue)
+                    val instant = instantFromInteger(epochSeconds, obj.nanosecondsOfSecond)
                     return FluoriteObject(offsetTimeClass, createOffsetTimeMap(instant, offset))
                 }
 
