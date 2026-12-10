@@ -39,6 +39,7 @@ private const val OFFSET_SECONDS = "_offsetSeconds"
 
 private val TIME_PATTERN = Regex("""([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T([0-9]{2}:[0-9]{2}:[0-9]{2})(\.[0-9]{1,9})?)?(Z|[+-][0-9]{2}:[0-9]{2})?""")
 
+private val BIG_INTEGER_1 = BigInteger.ONE
 private val BIG_INTEGER_1_000 = 1_000.toBigInteger()
 private val BIG_INTEGER_1_000_000_000 = 1_000_000_000.toBigInteger()
 
@@ -110,14 +111,18 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     return instantOf(integerEpochSeconds, integerAllNanosecondAdjustments)
                 }
 
-                private fun instantOf(epochSeconds: BigInteger, nanosecondAdjustments: BigInteger): Instant {
-                    val (additionalIntegerEpochSeconds, actualNanosecondAdjustment) = nanosecondAdjustments.divideAndRemainder(BIG_INTEGER_1_000_000_000)
-                    val actualEpochSeconds = epochSeconds + additionalIntegerEpochSeconds
-                    val instant = Instant.fromEpochSeconds(actualEpochSeconds.longValue(true), actualNanosecondAdjustment.intValue(true))
+                private fun instantOf(epochSeconds: BigInteger, nanosecondAdjustment: BigInteger): Instant {
+                    val (additionalEpochSeconds, nanosecondAdjustment2) = nanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
+                    var epochSeconds2 = epochSeconds + additionalEpochSeconds
+                    var nanosecondAdjustment3 = nanosecondAdjustment2.intValue(true)
+                    if (nanosecondAdjustment3 < 0) {
+                        epochSeconds2 -= BIG_INTEGER_1
+                        nanosecondAdjustment3 += 1_000_000_000
+                    }
+                    val epochSeconds3 = epochSeconds2.longValue(true)
 
-                    val expected = epochSeconds * BIG_INTEGER_1_000_000_000 + nanosecondAdjustments
-                    val actual = instant.epochSeconds.toBigInteger() * BIG_INTEGER_1_000_000_000 + instant.nanosecondsOfSecond.toBigInteger()
-                    require(actual == expected) { "Time is out of range" }
+                    val instant = Instant.fromEpochSeconds(epochSeconds3, nanosecondAdjustment3)
+                    require(instant.epochSeconds == epochSeconds3 && instant.nanosecondsOfSecond == nanosecondAdjustment3) { "Time is out of range" }
 
                     return instant
                 }
