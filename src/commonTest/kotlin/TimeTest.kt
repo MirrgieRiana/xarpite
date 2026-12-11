@@ -370,6 +370,7 @@ class TimeTest {
                 Pair("0; -1.5", Instant.fromEpochSeconds(-1, 999999999)),
                 Pair("0.0000000004", Instant.fromEpochSeconds(0)),
                 Pair("0.0000000006", Instant.fromEpochSeconds(0, 1)),
+                Pair("0.0000000004; 0.4", Instant.fromEpochSeconds(0, 1)),
                 Pair("0.125; 0.5", Instant.fromEpochSeconds(0, 125000001)),
                 Pair("-0.125; -0.5", Instant.fromEpochSeconds(-1, 875000000)),
             ).forEach { (arguments, expected) ->
@@ -440,6 +441,61 @@ class TimeTest {
         assertFailsWith<FluoriteException> { eval("OFFSET_TIME.of(0; NAN)") }
         assertEquals(64800, (eval("OFFSET_TIME.of(0; 64800)") as FluoriteObject).map["_offsetSeconds"]!!.int)
         assertEquals(-64800, (eval("OFFSET_TIME.of(0; -64800)") as FluoriteObject).map["_offsetSeconds"]!!.int)
+    }
+
+    @Test
+    fun timeOfEpoch() = runTest {
+        RuntimeContext.SUPPORTED_API_VERSIONS.forEach { apiVersion ->
+            listOf(
+                Triple("ofEpochSeconds", "-1", "-1000000000"),
+                Triple("ofEpochSeconds", "2147483648", "2147483648000000000"),
+                Triple("ofEpochSeconds", "0.125", "125000000"),
+                Triple("ofEpochMilliseconds", "-1", "-1000000"),
+                Triple("ofEpochMilliseconds", "981147906007", "981147906007000000"),
+                Triple("ofEpochMilliseconds", "0.125", "125000"),
+                Triple("ofEpochMilliseconds", "-1000.125", "-1000125000"),
+                Triple("ofEpochNanoseconds", "-1", "-1"),
+                Triple("ofEpochNanoseconds", "32503680000000000001", "32503680000000000001"),
+                Triple("ofEpochNanoseconds", "1.5", "2"),
+                Triple("ofEpochNanoseconds", "-1.5", "-1"),
+                Triple("ofEpochNanoseconds", "999999999.5", "1000000000"),
+            ).forEach { (method, epoch, nanoseconds) ->
+                val instant = "INSTANT.$method($epoch)"
+                val offsetTime = "OFFSET_TIME.$method($epoch; 3600.5)"
+                val localTime = "LOCAL_TIME.$method($epoch)"
+                assertTrue(eval("$instant == INSTANT.of(0; $nanoseconds)", apiVersion = apiVersion).boolean, instant)
+                assertTrue(eval("$offsetTime == OFFSET_TIME.of(0; $nanoseconds; 3601)", apiVersion = apiVersion).boolean, offsetTime)
+                assertTrue(eval("$localTime == LOCAL_TIME.of(0; $nanoseconds)", apiVersion = apiVersion).boolean, localTime)
+            }
+        }
+    }
+
+    @Test
+    fun timeOfEpochErrors() = runTest {
+        listOf(
+            Pair("ofEpochSeconds", "40000000000000000"),
+            Pair("ofEpochMilliseconds", "40000000000000000000"),
+            Pair("ofEpochNanoseconds", "40000000000000000000000000"),
+        ).forEach { (method, outOfRange) ->
+            listOf(
+                "INSTANT.$method()",
+                "INSTANT.$method(0; 0)",
+                """INSTANT.$method("0")""",
+                "OFFSET_TIME.$method(0)",
+                "OFFSET_TIME.$method(0; 0; 0)",
+                """OFFSET_TIME.$method("0"; 0)""",
+                """OFFSET_TIME.$method(0; "0")""",
+                "LOCAL_TIME.$method()",
+                "LOCAL_TIME.$method(0; 0)",
+                """LOCAL_TIME.$method("0")""",
+            ).forEach { src ->
+                assertFailsWith<FluoriteException> { eval(src) }
+            }
+            assertFailsWith<IllegalArgumentException> { eval("INSTANT.$method($outOfRange)") }
+            assertFailsWith<IllegalArgumentException> { eval("OFFSET_TIME.$method($outOfRange; 0)") }
+            assertFailsWith<IllegalArgumentException> { eval("OFFSET_TIME.$method(0; 64801)") }
+            assertFailsWith<IllegalArgumentException> { eval("LOCAL_TIME.$method($outOfRange)") }
+        }
     }
 
     @Test
