@@ -56,7 +56,7 @@ private infix fun BigInteger?.nonZeroDivideAndRemainder(other: BigInteger): Pair
 private infix fun BigInteger?.nonZeroPlus(other: BigInteger?): BigInteger? {
     if (this == null) return other
     if (other == null) return this
-    return this + other
+    return (this + other).notZeroOrNull
 }
 
 private val BigInteger?.long get() = if (this == null) 0L else this.longValue(true)
