@@ -39,10 +39,30 @@ private const val OFFSET_SECONDS = "_offsetSeconds"
 
 private val TIME_PATTERN = Regex("""([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T([0-9]{2}:[0-9]{2}:[0-9]{2})(\.[0-9]{1,9})?)?(Z|[+-][0-9]{2}:[0-9]{2})?""")
 
-private val BIG_INTEGER_0 = BigInteger.ZERO
-private val BIG_INTEGER_1 = BigInteger.ONE
 private val BIG_INTEGER_1_000 = 1_000.toBigInteger()
 private val BIG_INTEGER_1_000_000_000 = 1_000_000_000.toBigInteger()
+
+
+private val BigInteger.notZeroOrNull get() = if (this.isZero()) null else this
+
+private val ZERO_PAIR = Pair<BigInteger?, Int>(null, 0)
+
+private infix fun BigInteger?.nonZeroDivideAndRemainder(other: BigInteger): Pair<BigInteger?, Int> {
+    if (this == null) return ZERO_PAIR
+    val result = this.divideAndRemainder(other)
+    return Pair(result.first.notZeroOrNull, result.second.intValue(true))
+}
+
+private infix fun BigInteger?.nonZeroPlus(other: BigInteger?): BigInteger? {
+    if (this == null) return other
+    if (other == null) return this
+    return this + other
+}
+
+private val BigInteger?.long get() = if (this == null) 0L else this.longValue(true)
+
+private val Int.nonZeroBigInteger get() = if (this == 0) null else this.toBigInteger()
+
 
 context(context: RuntimeContext)
 fun createTimeMounts(): List<Map<String, Mount>> {
@@ -82,15 +102,15 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                 )
 
 
-                private fun FluoriteNumber.splitTimeNumber(): Pair<BigInteger, Double> {
+                private fun FluoriteNumber.splitTimeNumber(): Pair<BigInteger?, Double> {
                     return when (this) {
-                        is FluoriteInt -> Pair(this.value.toBigInteger(), 0.0)
-                        is FluoriteBig -> Pair(this.value, 0.0)
+                        is FluoriteInt -> Pair(this.value.nonZeroBigInteger, 0.0)
+                        is FluoriteBig -> Pair(this.value.notZeroOrNull, 0.0)
                         is FluoriteDouble -> {
                             require(this.value.isFinite()) { "Time components must be finite" }
                             val integer = floor(this.value)
                             val bigInteger = integer.toBigIntegerExact()
-                            Pair(bigInteger, this.value - integer)
+                            Pair(bigInteger.notZeroOrNull, this.value - integer)
                         }
 
                         else -> throw IllegalArgumentException("Unsupported time component: ${this::class}")
@@ -107,23 +127,23 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     } else {
                         val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
                         val (integerNanosecondAdjustment, nanosecondAdjustmentFraction) = nanosecondAdjustment.splitTimeNumber()
-                        val (additionalIntegerEpochSeconds, remainingNanosecondAdjustment) = integerNanosecondAdjustment.divideAndRemainder(BIG_INTEGER_1_000_000_000)
+                        val (additionalIntegerEpochSeconds, remainingNanosecondAdjustment) = integerNanosecondAdjustment nonZeroDivideAndRemainder BIG_INTEGER_1_000_000_000
                         instantFromInteger(
-                            integerEpochSeconds + additionalIntegerEpochSeconds,
-                            (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt() + remainingNanosecondAdjustment.intValue(true),
+                            integerEpochSeconds nonZeroPlus additionalIntegerEpochSeconds,
+                            (1_000_000_000 * epochSecondsFraction + nanosecondAdjustmentFraction).roundToInt() + remainingNanosecondAdjustment,
                         )
                     }
                 }
 
-                protected fun instantFromInteger(epochSeconds: BigInteger, nanosecondAdjustment: Int): Instant {
+                protected fun instantFromInteger(epochSeconds: BigInteger?, nanosecondAdjustment: Int): Instant {
                     return if (nanosecondAdjustment in 0 until 1_000_000_000) {
                         instantFromExactInteger(
-                            epochSeconds.longValue(true),
+                            epochSeconds.long,
                             nanosecondAdjustment,
                         )
                     } else {
                         instantFromExactInteger(
-                            (epochSeconds + nanosecondAdjustment.floorDiv(1_000_000_000)).longValue(true),
+                            (epochSeconds nonZeroPlus nanosecondAdjustment.floorDiv(1_000_000_000).nonZeroBigInteger).long,
                             nanosecondAdjustment.mod(1_000_000_000),
                         )
                     }
