@@ -155,6 +155,29 @@ fun createTimeMounts(): List<Map<String, Mount>> {
                     return instant
                 }
 
+                protected fun instantOfEpochSeconds(epochSeconds: FluoriteNumber): Instant {
+                    val (integerEpochSeconds, epochSecondsFraction) = epochSeconds.splitTimeNumber()
+
+                    val nanosecondAdjustment = (1_000_000_000 * epochSecondsFraction).roundToInt()
+                    return instantFromInteger(integerEpochSeconds, nanosecondAdjustment)
+                }
+
+                protected fun instantOfEpochMilliseconds(epochMilliseconds: FluoriteNumber): Instant {
+                    val (integerEpochMilliseconds, epochMillisecondsFraction) = epochMilliseconds.splitTimeNumber()
+
+                    val (integerEpochSeconds, remainingMilliseconds) = integerEpochMilliseconds nonZeroDivideAndRemainder BIG_INTEGER_1_000
+                    val nanosecondAdjustment = remainingMilliseconds * 1_000_000 + (1_000_000 * epochMillisecondsFraction).roundToInt()
+                    return instantFromInteger(integerEpochSeconds, nanosecondAdjustment)
+                }
+
+                protected fun instantOfEpochNanoseconds(epochNanoseconds: FluoriteNumber): Instant {
+                    val (integerEpochNanoseconds, epochNanosecondsFraction) = epochNanoseconds.splitTimeNumber()
+
+                    val (integerEpochSeconds, remainingNanoseconds) = integerEpochNanoseconds nonZeroDivideAndRemainder BIG_INTEGER_1_000_000_000
+                    val nanosecondAdjustment = remainingNanoseconds + epochNanosecondsFraction.roundToInt()
+                    return instantFromInteger(integerEpochSeconds, nanosecondAdjustment)
+                }
+
                 protected abstract fun of(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
 
                 protected abstract fun ofEpochSeconds(arguments: Array<FluoriteValue>): MutableMap<String, FluoriteValue>
