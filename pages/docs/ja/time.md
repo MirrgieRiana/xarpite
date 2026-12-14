@@ -22,19 +22,21 @@ OFFSET_TIMEは、INSTANTに加えて、UTCからの時差を保持すること�
 
 LOCAL_TIMEは、地球上の特定の場所における`1970-01-01T00:00:00`からの経過時間を、整数である秒数および、整数であるナノ秒によって保持します。
 
-### 固定の時刻によるインスタンスの生成
+### エポック秒およびナノ秒によるインスタンスの生成
 
-`INSTANT.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): INSTANT`
+```
+INSTANT.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): INSTANT
+OFFSET_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): LOCAL_TIME
+```
 
-`OFFSET_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]; offsetSeconds: NUMBER): OFFSET_TIME`
-
-`LOCAL_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): LOCAL_TIME`
-
-`epochSeconds`および`nanosecondsOfSecond`をUNIX秒と解釈することによりINSTANTを生成します。
+`epochSeconds`および`nanosecondsOfSecond`をUNIX秒とそのナノ秒オフセットと解釈することによって、各時刻クラスのインスタンスを生成します。
 
 `epochSeconds`が小数である場合、小数部は`nanosecondsOfSecond`に分配されます。
 
 `nanosecondsOfSecond`および`offsetSeconds`が小数である場合、整数に丸められます。
+
+`offsetSeconds`を丸めた後の値は、-64_800～64_800の範囲でなければなりません。
 
 `nanosecondsOfSecond`が0～999_999_999の範囲外の値である場合、`epochSeconds`に繰り上げ・繰り下げが発生します。
 
@@ -67,13 +69,51 @@ $ xa 'LOCAL_TIME.of(981173106; 125_000_000)'
 # 2001-02-03T04:05:06.125
 ```
 
+### エポック時刻によるインスタンスの生成
+
+```
+INSTANT.ofEpochSeconds(epochSeconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochSeconds(epochSeconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochSeconds(epochSeconds: NUMBER): LOCAL_TIME
+
+INSTANT.ofEpochMilliseconds(epochMilliseconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER): LOCAL_TIME
+
+INSTANT.ofEpochNanoseconds(epochNanoseconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME
+```
+
+ナノ秒のための追加の引数がなく、第1引数が各単位の値であることを除いて、対応する`of`関数と概ね同様に振る舞います。
+
+ナノ秒未満の端数は最も近い整数のナノ秒に丸められ、丁度中間の場合は正の無限大に向かって丸められます。
+
+
+```shell
+$ xa 'INSTANT.ofEpochSeconds(981173106)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'INSTANT.ofEpochMilliseconds(981173106_000)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'INSTANT.ofEpochNanoseconds(981173106_000_000_000)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'OFFSET_TIME.ofEpochNanoseconds(981173106_000_000_000; 7 * 3600)'
+# 2001-02-03T11:05:06+07:00
+
+$ xa 'LOCAL_TIME.ofEpochNanoseconds(981173106_000_000_000)'
+# 2001-02-03T04:05:06
+```
+
 ### 時刻表記によるインスタンスの生成
 
-`INSTANT.parse(text: STRING): INSTANT`
-
-`OFFSET_TIME.parse(text: STRING): OFFSET_TIME`
-
-`LOCAL_TIME.parse(text: STRING): LOCAL_TIME`
+```
+INSTANT.parse(text: STRING): INSTANT
+OFFSET_TIME.parse(text: STRING): OFFSET_TIME
+LOCAL_TIME.parse(text: STRING): LOCAL_TIME
+```
 
 `text`を時刻を表す文字列と解釈して時刻オブジェクトを生成します。
 
@@ -135,11 +175,11 @@ $ xa 'LOCAL_TIME.parse("2001-02-03T04:05:06.007008009")'
 
 ### 現在の時刻に基づいたインスタンスの生成
 
-`INSTANT.now(): INSTANT`
-
-`OFFSET_TIME.now(): OFFSET_TIME`
-
-`LOCAL_TIME.now(): LOCAL_TIME`
+```
+INSTANT.now(): INSTANT
+OFFSET_TIME.now(): OFFSET_TIME
+LOCAL_TIME.now(): LOCAL_TIME
+```
 
 各種 `now` 関数により、システムの現在時刻に基づいたインスタンスを生成できます。
 

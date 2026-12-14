@@ -22,19 +22,21 @@ OFFSET_TIME stores a UTC offset in addition to an INSTANT, representing a clock 
 
 LOCAL_TIME stores the elapsed time since `1970-01-01T00:00:00` at a particular location on Earth as integer seconds and integer nanoseconds.
 
-### Creating Instances from a Fixed Time
+### Creating Instances from Epoch Seconds and Nanoseconds
 
-`INSTANT.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): INSTANT`
+```
+INSTANT.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): INSTANT
+OFFSET_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): LOCAL_TIME
+```
 
-`OFFSET_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]; offsetSeconds: NUMBER): OFFSET_TIME`
-
-`LOCAL_TIME.of(epochSeconds: NUMBER[; nanosecondsOfSecond: NUMBER]): LOCAL_TIME`
-
-Creates an INSTANT by interpreting `epochSeconds` and `nanosecondsOfSecond` together as Unix seconds.
+These functions create an instance of the corresponding time class by interpreting `epochSeconds` as Unix seconds and `nanosecondsOfSecond` as an offset in nanoseconds.
 
 If `epochSeconds` has a fractional part, it is incorporated into `nanosecondsOfSecond`.
 
 If `nanosecondsOfSecond` or `offsetSeconds` has a fractional part, it is rounded to an integer.
+
+The rounded value of `offsetSeconds` must be between -64_800 and 64_800.
 
 If `nanosecondsOfSecond` is outside the range 0–999_999_999, `epochSeconds` is adjusted accordingly.
 
@@ -67,13 +69,51 @@ $ xa 'LOCAL_TIME.of(981173106; 125_000_000)'
 # 2001-02-03T04:05:06.125
 ```
 
+### Creating Instances from Epoch Time
+
+```
+INSTANT.ofEpochSeconds(epochSeconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochSeconds(epochSeconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochSeconds(epochSeconds: NUMBER): LOCAL_TIME
+
+INSTANT.ofEpochMilliseconds(epochMilliseconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochMilliseconds(epochMilliseconds: NUMBER): LOCAL_TIME
+
+INSTANT.ofEpochNanoseconds(epochNanoseconds: NUMBER): INSTANT
+OFFSET_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER; offsetSeconds: NUMBER): OFFSET_TIME
+LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME
+```
+
+These functions behave much like the corresponding `of` functions. The first argument is in the unit indicated by the function name, and the separate nanosecond offset argument is omitted.
+
+Subnanosecond fractions are rounded to the nearest nanosecond, with ties rounded toward positive infinity.
+
+
+```shell
+$ xa 'INSTANT.ofEpochSeconds(981173106)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'INSTANT.ofEpochMilliseconds(981173106_000)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'INSTANT.ofEpochNanoseconds(981173106_000_000_000)'
+# 2001-02-03T04:05:06Z
+
+$ xa 'OFFSET_TIME.ofEpochNanoseconds(981173106_000_000_000; 7 * 3600)'
+# 2001-02-03T11:05:06+07:00
+
+$ xa 'LOCAL_TIME.ofEpochNanoseconds(981173106_000_000_000)'
+# 2001-02-03T04:05:06
+```
+
 ### Creating Instances from Time Representations
 
-`INSTANT.parse(text: STRING): INSTANT`
-
-`OFFSET_TIME.parse(text: STRING): OFFSET_TIME`
-
-`LOCAL_TIME.parse(text: STRING): LOCAL_TIME`
+```
+INSTANT.parse(text: STRING): INSTANT
+OFFSET_TIME.parse(text: STRING): OFFSET_TIME
+LOCAL_TIME.parse(text: STRING): LOCAL_TIME
+```
 
 Interprets `text` as a time representation and creates a time object.
 
@@ -135,11 +175,11 @@ $ xa 'LOCAL_TIME.parse("2001-02-03T04:05:06.007008009")'
 
 ### Creating Instances from the Current Time
 
-`INSTANT.now(): INSTANT`
-
-`OFFSET_TIME.now(): OFFSET_TIME`
-
-`LOCAL_TIME.now(): LOCAL_TIME`
+```
+INSTANT.now(): INSTANT
+OFFSET_TIME.now(): OFFSET_TIME
+LOCAL_TIME.now(): LOCAL_TIME
+```
 
 The `now` functions create instances based on the current system time.
 
