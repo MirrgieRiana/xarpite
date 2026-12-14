@@ -87,8 +87,7 @@ LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME
 
 ナノ秒のための追加の引数がなく、第1引数が各単位の値であることを除いて、対応する`of`関数と概ね同様に振る舞います。
 
-ナノ秒未満の端数は最も近い整数のナノ秒に丸められ、丁度中間の場合は正の無限大に向かって丸められます。
-
+ナノ秒未満の端数は丸められます。
 
 ```shell
 $ xa 'INSTANT.ofEpochSeconds(981173106)'

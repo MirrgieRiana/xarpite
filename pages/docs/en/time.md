@@ -87,8 +87,7 @@ LOCAL_TIME.ofEpochNanoseconds(epochNanoseconds: NUMBER): LOCAL_TIME
 
 These functions behave much like the corresponding `of` functions. The first argument is in the unit indicated by the function name, and the separate nanosecond offset argument is omitted.
 
-Subnanosecond fractions are rounded to the nearest nanosecond, with ties rounded toward positive infinity.
-
+Subnanosecond fractions are rounded.
 
 ```shell
 $ xa 'INSTANT.ofEpochSeconds(981173106)'

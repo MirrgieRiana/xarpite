@@ -456,9 +456,6 @@ class TimeTest {
                 Triple("ofEpochMilliseconds", "-1000.125", "-1000125000"),
                 Triple("ofEpochNanoseconds", "-1", "-1"),
                 Triple("ofEpochNanoseconds", "32503680000000000001", "32503680000000000001"),
-                Triple("ofEpochNanoseconds", "1.5", "2"),
-                Triple("ofEpochNanoseconds", "-1.5", "-1"),
-                Triple("ofEpochNanoseconds", "999999999.5", "1000000000"),
             ).forEach { (method, epoch, nanoseconds) ->
                 val instant = "INSTANT.$method($epoch)"
                 val offsetTime = "OFFSET_TIME.$method($epoch; 3600.5)"
@@ -471,12 +468,39 @@ class TimeTest {
     }
 
     @Test
-    fun timeOfEpochErrors() = runTest {
-        listOf(
-            Pair("ofEpochSeconds", "40000000000000000"),
-            Pair("ofEpochMilliseconds", "40000000000000000000"),
-            Pair("ofEpochNanoseconds", "40000000000000000000000000"),
-        ).forEach { (method, outOfRange) ->
+    fun timeOfEpochRounding() = runTest {
+        RuntimeContext.SUPPORTED_API_VERSIONS.forEach { apiVersion ->
+            listOf(
+                Triple("ofEpochSeconds", "0.0000000004", 0),
+                Triple("ofEpochSeconds", "0.0000000006", 1),
+                Triple("ofEpochSeconds", "-0.0000000004", 0),
+                Triple("ofEpochSeconds", "-0.0000000006", -1),
+                Triple("ofEpochMilliseconds", "0.0000004", 0),
+                Triple("ofEpochMilliseconds", "0.0000006", 1),
+                Triple("ofEpochMilliseconds", "-0.0000004", 0),
+                Triple("ofEpochMilliseconds", "-0.0000006", -1),
+                Triple("ofEpochNanoseconds", "1.25", 1),
+                Triple("ofEpochNanoseconds", "1.75", 2),
+                Triple("ofEpochNanoseconds", "-1.25", -1),
+                Triple("ofEpochNanoseconds", "-1.75", -2),
+                Triple("ofEpochNanoseconds", "999999999.75", 1000000000),
+            ).forEach { (method, epoch, nanoseconds) ->
+                val expected = Instant.fromEpochSeconds(0, nanoseconds)
+                listOf(
+                    "INSTANT.$method($epoch)",
+                    "OFFSET_TIME.$method($epoch; 3600)",
+                    "LOCAL_TIME.$method($epoch)",
+                ).forEach { src ->
+                    val value = eval(src, apiVersion = apiVersion) as FluoriteObject
+                    assertEquals(expected, value.toInstant(), src)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun timeOfEpochUsage() = runTest {
+        listOf("ofEpochSeconds", "ofEpochMilliseconds", "ofEpochNanoseconds").forEach { method ->
             listOf(
                 "INSTANT.$method()",
                 "INSTANT.$method(0; 0)",
@@ -491,10 +515,27 @@ class TimeTest {
             ).forEach { src ->
                 assertFailsWith<FluoriteException> { eval(src) }
             }
+        }
+    }
+
+    @Test
+    fun timeOfEpochRange() = runTest {
+        listOf(
+            Pair("ofEpochSeconds", "40000000000000000"),
+            Pair("ofEpochMilliseconds", "40000000000000000000"),
+            Pair("ofEpochNanoseconds", "40000000000000000000000000"),
+        ).forEach { (method, outOfRange) ->
             assertFailsWith<IllegalArgumentException> { eval("INSTANT.$method($outOfRange)") }
             assertFailsWith<IllegalArgumentException> { eval("OFFSET_TIME.$method($outOfRange; 0)") }
-            assertFailsWith<IllegalArgumentException> { eval("OFFSET_TIME.$method(0; 64801)") }
             assertFailsWith<IllegalArgumentException> { eval("LOCAL_TIME.$method($outOfRange)") }
+
+            listOf("64801", "-64801").forEach { offset ->
+                assertFailsWith<IllegalArgumentException> { eval("OFFSET_TIME.$method(0; $offset)") }
+            }
+            listOf(Pair("64800.25", 64800), Pair("-64800.25", -64800)).forEach { (offset, expected) ->
+                val offsetTime = eval("OFFSET_TIME.$method(0; $offset)") as FluoriteObject
+                assertEquals(expected, offsetTime.map["_offsetSeconds"]!!.int)
+            }
         }
     }
 
