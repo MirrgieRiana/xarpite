@@ -44,6 +44,24 @@ The return operator `label!! value` provides decent readability when `label` is 
 
 The `!!` operator's appearance corresponds to the throw operator `!! value`, and their behaviors are also similar.
 
+## Prefix Label Operator `label@@ formula`
+
+The prefix label operator `label@@ formula` attaches a label to an expression just like `formula !: label`.
+`label` must be an identifier.
+
+With an indented block, you can specify the return target at the start of a lambda expression.
+
+```shell
+$ xa '
+  f := x -> return@@ :
+    x < 0 && return!! 0
+    x * 2
+  f(-1), f(3)
+'
+# 0
+# 6
+```
+
 ## Escaping from Loops
 
 Return can also be used to escape from loops mid-iteration.
@@ -174,7 +192,7 @@ $ xa '
 
 On the other hand, when co-occurring with a label operator, the return operator can reference the label by the outer label operator.
 
-This is because the binding precedence of the label operator is lower than the return operator and at the same level as the right-execution pipe.
+This is because the label operator `!:` has lower precedence than the return operator and the same precedence as the right-execution pipe.
 
 ```shell
 $ xa '
@@ -218,6 +236,38 @@ And the pipe on the right side can take the entire label operator.
 ```shell
 $ xa '1 .. 100 | (_ %% 3 && _ %% 5) && found!! _ !: found | _ * 10'
 # 150
+```
+
+---
+
+The prefix label operator `@@` belongs to the assignment group.
+Its right side can include pipes `|` and right-execution pipes `>>`.
+You can also insert a line break immediately after `@@`.
+
+Even a `>>` on a new line after an indented block is within the scope of the label, so the early return in this example skips the call to `SQRT`.
+
+```shell
+$ xa '
+  found@@
+  :
+    1 .. 10 | _ == 9 && found!! _
+    16
+  >> SQRT
+'
+# 9
+```
+
+To apply `SQRT` to the returned value as well, enclose the entire labeled expression in parentheses or an indented block.
+
+```shell
+$ xa '
+  :
+    found@@ :
+      1 .. 10 | _ == 9 && found!! _
+      16
+  >> SQRT
+'
+# 3.0
 ```
 
 # Exception Mechanism

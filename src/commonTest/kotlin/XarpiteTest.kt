@@ -1585,6 +1585,54 @@ class XarpiteTest {
     }
 
     @Test
+    fun prefixLabel() = runTest {
+        assertEquals(1, eval("return@@ return!! 1").int)
+        assertEquals(2, eval("outer @@ inner@@ outer!! 2").int)
+        assertEquals(3, eval("label@@ (label@@ label!! 1; 3)").int)
+        assertEquals("1,2", eval("label@@ 1, 2").stream())
+        assertFails { eval("1@@ 2") }
+        assertFails { eval("label@@ 1; label!! 2") }
+        assertEquals("1@@2", eval("""x := 1; "${'$'}x@@2"""").string)
+
+        """
+            f := x -> return@@ :
+              x < 0 && return!! 0
+              x * 2
+            f(-1), f(3)
+        """.let { assertEquals("0,6", eval(it).stream()) }
+
+        """
+            found@@
+            :
+              1 .. 10 | _ == 9 && found!! _
+              16
+            >> SQRT
+        """.let { assertEquals(9, eval(it).int) }
+
+        """
+            :
+              found@@ :
+                1 .. 10 | _ == 9 && found!! _
+                16
+            >> SQRT
+        """.let { assertEquals(3.0, eval(it).double) }
+
+        """
+            apply := f, x -> f(x)
+            found@@ 1 .. 3 | _ * 2 >> apply[x -> found!! 7] >> SQRT
+        """.let { assertEquals(7, eval(it).int) }
+
+        """
+            n := 0
+            break@@ 1 .. 5 | i => next@@ :
+              i == 2 && next!! 0
+              i == 4 && break!!
+              n = n + i
+            n
+        """.let { assertEquals(4, eval(it).int) }
+    }
+
+    @Test
     fun returnTest() = runTest {
 
         // label!! の右辺を省略すると NULL を返して脱出できる

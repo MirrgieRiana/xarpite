@@ -278,7 +278,7 @@ class XarpiteGrammar(val location: String, val apiVersion: Int) {
         -"?=" map { ComparisonOperatorType.QUESTION_EQUAL }, // ?=
         -"!?=" map { ComparisonOperatorType.EXCLAMATION_QUESTION_EQUAL }, // !?=
         -"!@" map { ComparisonOperatorType.EXCLAMATION_AT }, // !@
-        -'@' map { ComparisonOperatorType.AT }, // @
+        -'@' * !'@' map { ComparisonOperatorType.AT }, // @
     )
     val comparison: Parser<Node> = spaceship * (-s * comparisonOperator.result * -b * spaceship).zeroOrMore map {
         if (it.b.isNotEmpty()) {
@@ -315,6 +315,7 @@ class XarpiteGrammar(val location: String, val apiVersion: Int) {
         -"!:" map { ::InfixExclamationColonNode }, // !:
     )
     val assignmentOperator: Parser<(Node, Node, Position) -> InfixNode> = or(
+        -"@@" map { { label, formula, position -> InfixExclamationColonNode(formula, label, position) } }, // @@
         -'=' * !'>' * !':' map { ::InfixEqualNode }, // =
         -"=:" map { ::InfixEqualColonNode }, // =:
         -':' * !'=' * !':' map { ::InfixColonNode }, // :
