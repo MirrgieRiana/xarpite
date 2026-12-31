@@ -28,6 +28,7 @@ import mirrg.xarpite.withEvaluator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -1603,14 +1604,6 @@ class XarpiteTest {
     }
 
     @Test
-    fun labelRunnerEnvironment() = runTest {
-        assertEquals(42, eval("end@@ x := 1; 42").int)
-        assertEquals(42, eval("end@@ x := end!! 9; 42").int)
-        assertEquals(42, eval("end@@ @{x: 1}; 42").int)
-        assertEquals(42, eval("@{x: 1} !: end; 42").int)
-    }
-
-    @Test
     fun prefixLabel() = runTest {
         assertEquals(1, eval("return@@ return!! 1").int)
         assertEquals(2, eval("outer @@ inner@@ outer!! 2").int)
@@ -1620,7 +1613,8 @@ class XarpiteTest {
         assertEquals(9, eval("found@@ found!! 9 >> SQRT").int)
         assertEquals(3.0, eval("(found@@ found!! 9) >> SQRT").double)
         assertFails { eval("1@@ 2") }
-        assertFails { eval("label@@ 1; label!! 2") }
+        val exception = assertFailsWith<IllegalArgumentException> { parse("label@@ 1; label!! 2") }
+        assertEquals("No such label: label", exception.message)
         assertEquals("1@@2", eval("""x := 1; "${'$'}x@@2"""").string)
 
         """
@@ -1659,6 +1653,17 @@ class XarpiteTest {
               n = n + i
             n
         """.let { assertEquals(4, eval(it).int) }
+    }
+
+    @Test
+    fun labelRunnerEnvironment() = runTest {
+        assertEquals(7, eval("x := 7; end@@ x := 1; x").int)
+        assertEquals(1, eval("x := 7; end@@ x = 1; x").int)
+        assertEquals(7, eval("@{x: 7}; end@@ @{x: 1}; x").int)
+        assertEquals("[0;1]", eval("x := 0; n := 0; end@@ x := (n = n + 1; 9); &[x; n]").string)
+        assertEquals("[0;1]", eval("@{x: 0}; n := 0; end@@ @{x: (n = n + 1; 9)}; &[x; n]").string)
+        assertEquals("[0;1]", eval("@{x: 0}; n := 0; @{x: (n = n + 1; 9)} !: end; &[x; n]").string)
+        assertEquals(1, eval("n := 0; end@@ x := (n = 1; end!! 9; n = 2); n").int)
     }
 
     @Test

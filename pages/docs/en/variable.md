@@ -624,7 +624,9 @@ $ xa '
 
 Mount is released when exiting the scope.
 
-The scope of a mount is the same as variables, from when it is mounted by the mount operator until exiting the parenthetical expression at that level.
+Like a variable, a mount is in effect from the point where it is introduced until the end of its scope.
+
+For example, a mount inside a labeled statement is released when the statement ends, even without parentheses.
 
 ```shell
 $ xa -q '

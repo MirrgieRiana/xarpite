@@ -97,7 +97,7 @@ class LabelRunner(
         }
     }
 
-    override val code get() = "LabelRunner[$frameIndex;$variableIndex;$name;${runners.code}]"
+    override val code get() = "LabelRunner[$frameIndex;$variableIndex;$name;$variableCount;$mountCount;${runners.code}]"
 }
 
 class MountRunner(private val frameIndex: Int, private val mountIndex: Int, private val getter: Getter) : Runner {

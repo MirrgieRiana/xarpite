@@ -315,13 +315,13 @@ class XarpiteGrammar(val location: String, val apiVersion: Int) {
         -"!:" map { ::InfixExclamationColonNode }, // !:
     )
     val assignmentOperator: Parser<(Node, Node, Position) -> InfixNode> = or(
-        -"@@" map { ::InfixAtAtNode }, // @@
         -'=' * !'>' * !':' map { ::InfixEqualNode }, // =
         -"=:" map { ::InfixEqualColonNode }, // =:
         -':' * !'=' * !':' map { ::InfixColonNode }, // :
         -":=" map { ::InfixColonEqualNode }, // :=
         -"<<" map { ::InfixLessLessNode }, // <<
         -"->" map { ::InfixMinusGreaterNode }, // ->
+        -"@@" map { ::InfixAtAtNode }, // @@
         -"+=" map { ::InfixPlusEqualNode }, // +=
         -"-=" map { ::InfixMinusEqualNode }, // -=
     )

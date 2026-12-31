@@ -30,7 +30,6 @@ import mirrg.xarpite.IndentBlockNode
 import mirrg.xarpite.InfixAmpersandAmpersandNode
 import mirrg.xarpite.InfixAmpersandNode
 import mirrg.xarpite.InfixAsteriskNode
-import mirrg.xarpite.InfixAtAtNode
 import mirrg.xarpite.InfixCircumflexNode
 import mirrg.xarpite.InfixColonColonNode
 import mirrg.xarpite.InfixColonEqualNode
@@ -38,13 +37,13 @@ import mirrg.xarpite.InfixColonNode
 import mirrg.xarpite.InfixEqualGreaterNode
 import mirrg.xarpite.InfixEqualNode
 import mirrg.xarpite.InfixEqualTildeNode
-import mirrg.xarpite.InfixExclamationColonNode
 import mirrg.xarpite.InfixExclamationIdentifierNode
 import mirrg.xarpite.InfixExclamationPercentPercentNode
 import mirrg.xarpite.InfixExclamationQuestionNode
 import mirrg.xarpite.InfixExclamationTildeNode
 import mirrg.xarpite.InfixGreaterGreaterNode
 import mirrg.xarpite.InfixIdentifierNode
+import mirrg.xarpite.InfixLabelNode
 import mirrg.xarpite.InfixLessEqualGreaterNode
 import mirrg.xarpite.InfixLessLessNode
 import mirrg.xarpite.InfixMinusEqualNode
@@ -509,8 +508,7 @@ private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
             }
         }
 
-        is InfixExclamationColonNode -> compileLabelToGetter(node.right, node.left)
-        is InfixAtAtNode -> compileLabelToGetter(node.left, node.right)
+        is InfixLabelNode -> compileLabelToGetter(node.label, node.formula)
 
         is InfixColonNode -> {
             val leftGetter = when (node.left) {

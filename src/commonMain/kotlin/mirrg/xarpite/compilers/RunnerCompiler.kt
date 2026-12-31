@@ -4,11 +4,10 @@ import mirrg.xarpite.BracketsLiteralArrowedRoundNode
 import mirrg.xarpite.EmptyNode
 import mirrg.xarpite.Frame
 import mirrg.xarpite.IdentifierNode
-import mirrg.xarpite.InfixAtAtNode
 import mirrg.xarpite.InfixColonEqualNode
 import mirrg.xarpite.InfixEqualNode
-import mirrg.xarpite.InfixExclamationColonNode
 import mirrg.xarpite.InfixExclamationQuestionNode
+import mirrg.xarpite.InfixLabelNode
 import mirrg.xarpite.Node
 import mirrg.xarpite.SemicolonsNode
 import mirrg.xarpite.UnaryAtNode
@@ -54,8 +53,7 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
             }
         }
 
-        is InfixExclamationColonNode -> listOf(compileLabelToRunner(node.right, node.left))
-        is InfixAtAtNode -> listOf(compileLabelToRunner(node.left, node.right))
+        is InfixLabelNode -> listOf(compileLabelToRunner(node.label, node.formula))
 
         is UnaryAtNode -> {
             val getter = compileToGetter(node.main)

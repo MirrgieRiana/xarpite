@@ -951,7 +951,7 @@ class LabelGetter(
         }
     }
 
-    override val code get() = "LabelGetter[$frameIndex;$variableIndex;$name;${getter.code}]"
+    override val code get() = "LabelGetter[$frameIndex;$variableIndex;$name;$variableCount;$mountCount;${getter.code}]"
 }
 
 class PipeGetter(private val streamGetter: Getter, private val newFrameIndex: Int, private val indexVariableIndex: Int?, private val valueVariableIndex: Int, private val contentGetter: Getter) : Getter {

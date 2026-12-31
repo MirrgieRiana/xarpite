@@ -50,7 +50,7 @@ The prefix label operator `label@@ formula` attaches a label to an expression ju
 
 `label` must be an identifier.
 
-With an indented block, you can specify the return target at the start of a lambda expression.
+To give each call its own return target, place the label at the start of the lambda body, immediately after `->`.
 
 ```shell
 $ xa '
@@ -61,6 +61,25 @@ $ xa '
 '
 # 0
 # 6
+```
+
+## Label Scope
+
+A labeled statement creates its own scope even without parentheses.
+
+Variable declarations and mounts directly on the right side of the prefix label operator go out of scope when the labeled statement ends.
+
+If you assign a value to an outer variable with `=`, the variable retains that value after the labeled statement ends.
+
+```shell
+$ xa 'x := 7; end@@ x := 1; x'
+# 7
+
+$ xa 'x := 7; end@@ x = 1; x'
+# 1
+
+$ xa '@{x: 7}; end@@ @{x: 1}; x'
+# 7
 ```
 
 ## Escaping from Loops
