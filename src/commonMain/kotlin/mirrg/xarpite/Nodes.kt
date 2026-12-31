@@ -85,6 +85,7 @@ class InfixColonEqualNode(left: Node, right: Node, position: Position) : InfixNo
 class InfixEqualGreaterNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixExclamationQuestionNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixExclamationColonNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
+class InfixAtAtNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixIdentifierNode(val left: Node, val infix: IdentifierNode, val right: Node, val position: Position) : Node()
 class InfixExclamationIdentifierNode(val left: Node, val infix: IdentifierNode, val right: Node, val position: Position) : Node()
 class ComparisonsNode(val nodes: List<Node>, val operators: List<Pair<ComparisonOperatorType, Position>>) : Node()

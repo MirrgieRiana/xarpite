@@ -4,6 +4,7 @@ import mirrg.xarpite.BracketsLiteralArrowedRoundNode
 import mirrg.xarpite.EmptyNode
 import mirrg.xarpite.Frame
 import mirrg.xarpite.IdentifierNode
+import mirrg.xarpite.InfixAtAtNode
 import mirrg.xarpite.InfixColonEqualNode
 import mirrg.xarpite.InfixEqualNode
 import mirrg.xarpite.InfixExclamationColonNode
@@ -53,12 +54,8 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
             }
         }
 
-        is InfixExclamationColonNode -> {
-            require(node.right is IdentifierNode)
-            val newFrame = Frame(this)
-            val variableIndex = newFrame.defineVariable("!:${node.right.string}")
-            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.right.string, newFrame.compileToRunner(node.left)))
-        }
+        is InfixExclamationColonNode -> listOf(compileLabelToRunner(node.right, node.left))
+        is InfixAtAtNode -> listOf(compileLabelToRunner(node.left, node.right))
 
         is UnaryAtNode -> {
             val getter = compileToGetter(node.main)
@@ -70,6 +67,14 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
 
         else -> listOf(GetterRunner(compileToGetter(node))) // 式文
     }
+}
+
+private fun Frame.compileLabelToRunner(label: Node, formula: Node): Runner {
+    require(label is IdentifierNode)
+    val newFrame = Frame(this)
+    val variableIndex = newFrame.defineVariable("!:${label.string}")
+    val runners = newFrame.compileToRunner(formula)
+    return LabelRunner(newFrame.frameIndex, variableIndex, label.string, newFrame.nextVariableIndex, newFrame.mountCount, runners)
 }
 
 fun Frame.compileToVariablesInitializer(definition: Node): (Getter) -> List<Runner> {

@@ -926,10 +926,17 @@ class TryCatchGetter(private val leftGetter: Getter, private val rightGetter: Ge
     override val code get() = "TryCatchGetter[${leftGetter.code};${rightGetter.code}]"
 }
 
-class LabelGetter(private val frameIndex: Int, private val variableIndex: Int, private val name: String, private val getter: Getter) : Getter {
+class LabelGetter(
+    private val frameIndex: Int,
+    private val variableIndex: Int,
+    private val name: String,
+    private val variableCount: Int,
+    private val mountCount: Int,
+    private val getter: Getter,
+) : Getter {
     override suspend fun evaluate(env: Environment): FluoriteValue {
         val label = Label(name)
-        val newEnv = Environment(env.context, env, 1, 0)
+        val newEnv = Environment(env.context, env, variableCount, mountCount)
         newEnv.variableTable[frameIndex][variableIndex] = label
         try {
             return getter.evaluate(newEnv).cache()

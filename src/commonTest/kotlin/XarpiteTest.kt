@@ -1,6 +1,13 @@
+import io.github.mirrgieriana.xarpeg.parseAll
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
+import mirrg.xarpite.IdentifierNode
+import mirrg.xarpite.InfixAtAtNode
+import mirrg.xarpite.IntegerNode
+import mirrg.xarpite.RuntimeContext
 import mirrg.xarpite.UnsupportedIoContext
+import mirrg.xarpite.XarpiteGrammar
+import mirrg.xarpite.XarpiteParseContext
 import mirrg.xarpite.compilers.objects.FluoriteNull
 import mirrg.xarpite.compilers.objects.FluoriteString
 import mirrg.xarpite.mounts.createCommonMounts
@@ -21,6 +28,7 @@ import mirrg.xarpite.withEvaluator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.test.fail
 
@@ -1585,11 +1593,32 @@ class XarpiteTest {
     }
 
     @Test
+    fun prefixLabelSyntax() {
+        val node = XarpiteGrammar("test", RuntimeContext.SUPPORTED_API_VERSIONS.first).rootParser
+            .parseAll("r@@ 1") { XarpiteParseContext(it) }.getOrThrow()
+        assertIs<InfixAtAtNode>(node)
+        assertEquals("r", assertIs<IdentifierNode>(node.left).string)
+        assertEquals("1", assertIs<IntegerNode>(node.right).string)
+        assertEquals(1, node.position.index)
+    }
+
+    @Test
+    fun labelRunnerEnvironment() = runTest {
+        assertEquals(42, eval("end@@ x := 1; 42").int)
+        assertEquals(42, eval("end@@ x := end!! 9; 42").int)
+        assertEquals(42, eval("end@@ @{x: 1}; 42").int)
+        assertEquals(42, eval("@{x: 1} !: end; 42").int)
+    }
+
+    @Test
     fun prefixLabel() = runTest {
         assertEquals(1, eval("return@@ return!! 1").int)
         assertEquals(2, eval("outer @@ inner@@ outer!! 2").int)
         assertEquals(3, eval("label@@ (label@@ label!! 1; 3)").int)
         assertEquals("1,2", eval("label@@ 1, 2").stream())
+        assertEquals(2, eval("label@@ 1, label!! 2").int)
+        assertEquals(9, eval("found@@ found!! 9 >> SQRT").int)
+        assertEquals(3.0, eval("(found@@ found!! 9) >> SQRT").double)
         assertFails { eval("1@@ 2") }
         assertFails { eval("label@@ 1; label!! 2") }
         assertEquals("1@@2", eval("""x := 1; "${'$'}x@@2"""").string)

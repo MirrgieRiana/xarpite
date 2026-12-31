@@ -47,6 +47,7 @@ The `!!` operator's appearance corresponds to the throw operator `!! value`, and
 ## Prefix Label Operator `label@@ formula`
 
 The prefix label operator `label@@ formula` attaches a label to an expression just like `formula !: label`.
+
 `label` must be an identifier.
 
 With an indented block, you can specify the return target at the start of a lambda expression.
@@ -241,7 +242,9 @@ $ xa '1 .. 100 | (_ %% 3 && _ %% 5) && found!! _ !: found | _ * 10'
 ---
 
 The prefix label operator `@@` belongs to the assignment group.
+
 Its right side can include pipes `|` and right-execution pipes `>>`.
+
 You can also insert a line break immediately after `@@`.
 
 Even a `>>` on a new line after an indented block is within the scope of the label, so the early return in this example skips the call to `SQRT`.

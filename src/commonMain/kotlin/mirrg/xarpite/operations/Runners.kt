@@ -70,10 +70,17 @@ class TryCatchRunner(private val leftRunners: List<Runner>, private val rightRun
     override val code get() = "TryCatchRunner[${leftRunners.code};${rightRunners.code}]"
 }
 
-class LabelRunner(private val frameIndex: Int, private val variableIndex: Int, private val name: String, private val runners: List<Runner>) : Runner {
+class LabelRunner(
+    private val frameIndex: Int,
+    private val variableIndex: Int,
+    private val name: String,
+    private val variableCount: Int,
+    private val mountCount: Int,
+    private val runners: List<Runner>,
+) : Runner {
     override suspend fun evaluate(env: Environment) {
         val label = Label(name)
-        val newEnv = Environment(env.context, env, 1, 0)
+        val newEnv = Environment(env.context, env, variableCount, mountCount)
         newEnv.variableTable[frameIndex][variableIndex] = label
         try {
             runners.forEach {

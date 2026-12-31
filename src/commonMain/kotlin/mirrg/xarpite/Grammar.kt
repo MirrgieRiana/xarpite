@@ -315,7 +315,7 @@ class XarpiteGrammar(val location: String, val apiVersion: Int) {
         -"!:" map { ::InfixExclamationColonNode }, // !:
     )
     val assignmentOperator: Parser<(Node, Node, Position) -> InfixNode> = or(
-        -"@@" map { { label, formula, position -> InfixExclamationColonNode(formula, label, position) } }, // @@
+        -"@@" map { ::InfixAtAtNode }, // @@
         -'=' * !'>' * !':' map { ::InfixEqualNode }, // =
         -"=:" map { ::InfixEqualColonNode }, // =:
         -':' * !'=' * !':' map { ::InfixColonNode }, // :

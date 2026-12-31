@@ -30,6 +30,7 @@ import mirrg.xarpite.IndentBlockNode
 import mirrg.xarpite.InfixAmpersandAmpersandNode
 import mirrg.xarpite.InfixAmpersandNode
 import mirrg.xarpite.InfixAsteriskNode
+import mirrg.xarpite.InfixAtAtNode
 import mirrg.xarpite.InfixCircumflexNode
 import mirrg.xarpite.InfixColonColonNode
 import mirrg.xarpite.InfixColonEqualNode
@@ -429,6 +430,14 @@ fun <T : BracketsRightNode> Frame.compileFunctionalAccessToGetter(node: T, isBin
     }
 }
 
+private fun Frame.compileLabelToGetter(label: Node, formula: Node): Getter {
+    require(label is IdentifierNode)
+    val newFrame = Frame(this)
+    val variableIndex = newFrame.defineVariable("!:${label.string}")
+    val getter = newFrame.compileToGetter(formula)
+    return LabelGetter(newFrame.frameIndex, variableIndex, label.string, newFrame.nextVariableIndex, newFrame.mountCount, getter)
+}
+
 private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
     return when (node) {
         is InfixPeriodNode -> {
@@ -500,12 +509,8 @@ private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
             }
         }
 
-        is InfixExclamationColonNode -> {
-            require(node.right is IdentifierNode)
-            val newFrame = Frame(this)
-            val variableIndex = newFrame.defineVariable("!:${node.right.string}")
-            LabelGetter(newFrame.frameIndex, variableIndex, node.right.string, newFrame.compileToGetter(node.left))
-        }
+        is InfixExclamationColonNode -> compileLabelToGetter(node.right, node.left)
+        is InfixAtAtNode -> compileLabelToGetter(node.left, node.right)
 
         is InfixColonNode -> {
             val leftGetter = when (node.left) {
