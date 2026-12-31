@@ -43,8 +43,10 @@ class DocShellParser(private val filePath: String, private val lines: List<Strin
         out("exit \$failed")
     }
 
+    val examples by lazy { parseDoc(Pointer()) }
+
     fun writeTestScript() {
-        parseDoc(Pointer()).forEach { docShell ->
+        examples.forEach { docShell ->
             out("")
 
             out("# $filePath (${docShell.lineNumber})")

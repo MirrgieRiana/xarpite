@@ -626,8 +626,6 @@ Mount is released when exiting the scope.
 
 Like a variable, a mount is in effect from the point where it is introduced until the end of its scope.
 
-For example, a mount inside a labeled statement is released when the statement ends, even without parentheses.
-
 ```shell
 $ xa -q '
   @{
@@ -650,6 +648,10 @@ $ xa -q '
 # banana
 # apple
 ```
+
+A mount directly under a label is released when the labeled statement ends.
+
+If the mount is inside a parenthesized expression within the labeled statement, it is released when that expression ends.
 
 ## Declared Variables Take Precedence Over Mounts
 

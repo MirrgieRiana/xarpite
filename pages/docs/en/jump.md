@@ -72,13 +72,25 @@ Variable declarations and mounts directly on the right side of the prefix label 
 If you assign a value to an outer variable with `=`, the variable retains that value after the labeled statement ends.
 
 ```shell
-$ xa 'x := 7; end@@ x := 1; x'
+$ xa '
+  x := 7
+  end@@ x := 1
+  x
+'
 # 7
 
-$ xa 'x := 7; end@@ x = 1; x'
+$ xa '
+  x := 7
+  end@@ x = 1
+  x
+'
 # 1
 
-$ xa '@{x: 7}; end@@ @{x: 1}; x'
+$ xa '
+  @{x: 7}
+  end@@ @{x: 1}
+  x
+'
 # 7
 ```
 
@@ -266,7 +278,7 @@ Its right side can include pipes `|` and right-execution pipes `>>`.
 
 You can also insert a line break immediately after `@@`.
 
-Even a `>>` on a new line after an indented block is within the scope of the label, so the early return in this example skips the call to `SQRT`.
+Even a `>>` on a new line after an indent block is within the scope of the label, so the early return in this example skips the call to `SQRT`.
 
 ```shell
 $ xa '
@@ -279,7 +291,7 @@ $ xa '
 # 9
 ```
 
-To apply `SQRT` to the returned value as well, enclose the entire labeled expression in parentheses or an indented block.
+To apply `SQRT` to the returned value as well, enclose the entire labeled expression in parentheses or an indent block.
 
 ```shell
 $ xa '
