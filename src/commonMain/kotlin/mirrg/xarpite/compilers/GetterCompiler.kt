@@ -430,11 +430,11 @@ fun <T : BracketsRightNode> Frame.compileFunctionalAccessToGetter(node: T, isBin
     }
 }
 
-private fun Frame.compileLabelToGetter(label: Node, formula: Node): Getter {
-    require(label is IdentifierNode)
+private fun Frame.compileLabelToGetter(labelNode: Node, formulaNode: Node): Getter {
+    require(labelNode is IdentifierNode)
     val newFrame = Frame(this)
-    val variableIndex = newFrame.defineVariable("!:${label.string}")
-    return LabelGetter(newFrame.frameIndex, variableIndex, label.string, newFrame.compileToGetter(formula))
+    val variableIndex = newFrame.defineVariable("!:${labelNode.string}")
+    return LabelGetter(newFrame.frameIndex, variableIndex, labelNode.string, newFrame.compileToGetter(formulaNode))
 }
 
 private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
