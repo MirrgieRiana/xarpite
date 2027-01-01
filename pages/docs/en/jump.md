@@ -63,37 +63,6 @@ $ xa '
 # 6
 ```
 
-## Prefix Label Scope
-
-The right operand of the prefix label operator has its own scope even without parentheses.
-
-Variable declarations and mounts directly in that operand go out of scope when the labeled statement ends.
-
-If you assign a value to an outer variable with `=`, the variable retains that value after the labeled statement ends.
-
-```shell
-$ xa '
-  x := 7
-  end@@ x := 1
-  x
-'
-# 7
-
-$ xa '
-  x := 7
-  end@@ x = 1
-  x
-'
-# 1
-
-$ xa '
-  @{x: 7}
-  end@@ @{x: 1}
-  x
-'
-# 7
-```
-
 ## Escaping from Loops
 
 Return can also be used to escape from loops mid-iteration.

@@ -1603,7 +1603,6 @@ class XarpiteTest {
 
         assertEquals(parse("1 !: r"), parse("r@@ 1"))
         assertEquals(parse("1 !: r; 0"), parse("r@@ 1; 0"))
-        assertEquals("LinesGetter[LabelRunner[1;0;r;2;0;AssignmentRunner[VariableDefinitionSetter[1;1];LiteralGetter[1]]];LiteralGetter[0]]", parse("r@@ x := 1; 0"))
     }
 
     @Test
@@ -1614,6 +1613,7 @@ class XarpiteTest {
         assertEquals(3, eval("outer@@ (inner@@ inner!! 2) + 1").int)
         assertEquals(2, eval("outer@@ (inner@@ outer!! 2; 3)").int)
         assertEquals(3, eval("label@@ (label@@ label!! 1; 3)").int)
+        assertEquals(1, eval("n := 0; end@@ (n = 1; end!! 9; n = 2); n").int)
 
         assertEquals("1,2", eval("label@@ 1, 2").stream())
         assertEquals(2, eval("label@@ 1, label!! 2").int)
@@ -1663,29 +1663,6 @@ class XarpiteTest {
                 n = n + i
             n
         """.let { assertEquals(4, eval(it).int) }
-    }
-
-    @Test
-    fun prefixLabelScope() = runTest {
-        assertEquals(7, eval("x := 7; end@@ x := 1; x").int)
-        assertEquals(1, eval("x := 7; end@@ x = 1; x").int)
-        assertEquals(7, eval("@{x: 7}; end@@ @{x: 1}; x").int)
-
-        """
-            @{x: 7}
-            a := 0
-            b := 0
-            end@@ (
-                (@{x: 1}; a = x)
-                b = x
-            )
-            &[a; b; x]
-        """.let { assertEquals("[1;7;7]", eval(it).string) }
-
-        // ラベル内の宣言やマウントの初期化式は1回だけ評価される
-        assertEquals("[0;1]", eval("x := 0; n := 0; end@@ x := (n = n + 1; 9); &[x; n]").string)
-        assertEquals("[0;1]", eval("@{x: 0}; n := 0; end@@ @{x: (n = n + 1; 9)}; &[x; n]").string)
-        assertEquals(1, eval("n := 0; end@@ x := (n = 1; end!! 9; n = 2); n").int)
     }
 
     @Test

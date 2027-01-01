@@ -622,7 +622,9 @@ $ xa '
 
 ## Mount Has the Same Scope as Variables
 
-Like a variable, a mount is in effect from the point where it is introduced until the end of its scope.
+Mount is released when exiting the scope.
+
+The scope of a mount is the same as variables, from when it is mounted by the mount operator until exiting the parenthetical expression at that level.
 
 ```shell
 $ xa -q '
@@ -646,10 +648,6 @@ $ xa -q '
 # banana
 # apple
 ```
-
-A mount directly on the right side of the prefix label operator `@@` is released when the labeled statement ends.
-
-If the mount is inside a parenthesized expression within the labeled statement, it is released when that expression ends.
 
 ## Declared Variables Take Precedence Over Mounts
 

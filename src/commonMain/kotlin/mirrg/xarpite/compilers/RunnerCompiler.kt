@@ -58,15 +58,14 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
             require(node.right is IdentifierNode)
             val newFrame = Frame(this)
             val variableIndex = newFrame.defineVariable("!:${node.right.string}")
-            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.right.string, 1, 0, newFrame.compileToRunner(node.left)))
+            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.right.string, newFrame.compileToRunner(node.left)))
         }
 
         is InfixAtAtNode -> {
             require(node.left is IdentifierNode)
             val newFrame = Frame(this)
             val variableIndex = newFrame.defineVariable("!:${node.left.string}")
-            val runners = newFrame.compileToRunner(node.right)
-            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.left.string, newFrame.nextVariableIndex, newFrame.mountCount, runners))
+            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.left.string, newFrame.compileToRunner(node.right)))
         }
 
         is UnaryAtNode -> {
