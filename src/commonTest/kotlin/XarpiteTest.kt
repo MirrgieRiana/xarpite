@@ -1600,6 +1600,10 @@ class XarpiteTest {
         assertEquals("r", (node.left as IdentifierNode).string)
         assertEquals("1", (node.right as IntegerNode).string)
         assertEquals(1, node.position.index)
+
+        assertEquals(parse("1 !: r"), parse("r@@ 1"))
+        assertEquals(parse("1 !: r; 0"), parse("r@@ 1; 0"))
+        assertEquals("LinesGetter[LabelRunner[1;0;r;2;0;AssignmentRunner[VariableDefinitionSetter[1;1];LiteralGetter[1]]];LiteralGetter[0]]", parse("r@@ x := 1; 0"))
     }
 
     @Test
