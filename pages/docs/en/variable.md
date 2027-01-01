@@ -622,8 +622,6 @@ $ xa '
 
 ## Mount Has the Same Scope as Variables
 
-Mount is released when exiting the scope.
-
 Like a variable, a mount is in effect from the point where it is introduced until the end of its scope.
 
 ```shell

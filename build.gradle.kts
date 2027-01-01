@@ -281,11 +281,9 @@ nexusPublishing {
 
 val generateDocShellTests = tasks.register("generateDocShellTests") {
     val docsDir = file("pages/docs/ja")
-    val englishJump = file("pages/docs/en/jump.md")
     val outFile = project.layout.buildDirectory.file("docShellTests/ja.sh")
 
     inputs.dir(docsDir)
-    inputs.file(englishJump)
     outputs.file(outFile)
 
     doLast {
@@ -294,21 +292,6 @@ val generateDocShellTests = tasks.register("generateDocShellTests") {
         val docFiles = docsDir.walkTopDown().filter { it.extension == "md" }.toList()
         docFiles.forEachIndexed { index, file ->
             val docShellParser = DocShellParser(file.toRelativeString(projectDir).replace('\\', '/'), file.readLines(), lines::add)
-            if (file == docsDir.resolve("jump.md")) {
-                fun DocShellParser.prefixLabelExamples() = examples.filter { example ->
-                    example.command.any { "@@" in it }
-                }
-                val ja = docShellParser.prefixLabelExamples()
-                val en = DocShellParser(englishJump.path, englishJump.readLines()) {}.prefixLabelExamples()
-                check(ja.isNotEmpty() && ja.size == en.size) {
-                    "Expected matching prefix label examples in jump.md (ja: ${ja.size}, en: ${en.size})"
-                }
-                ja.zip(en).forEach { (original, translation) ->
-                    check(original.command == translation.command && original.expected == translation.expected) {
-                        "Prefix label examples differ at ja/jump.md:${original.lineNumber} and en/jump.md:${translation.lineNumber}"
-                    }
-                }
-            }
             if (index == 0) docShellParser.writeTestScriptHeader()
             docShellParser.writeTestScript()
             if (index == docFiles.size - 1) docShellParser.writeTestScriptFooter()

@@ -84,18 +84,8 @@ class InfixLessLessNode(left: Node, right: Node, position: Position) : InfixNode
 class InfixColonEqualNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixEqualGreaterNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixExclamationQuestionNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
-sealed class InfixLabelNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position) {
-    abstract val label: Node
-    abstract val formula: Node
-}
-class InfixExclamationColonNode(left: Node, right: Node, position: Position) : InfixLabelNode(left, right, position) {
-    override val label get() = right
-    override val formula get() = left
-}
-class InfixAtAtNode(left: Node, right: Node, position: Position) : InfixLabelNode(left, right, position) {
-    override val label get() = left
-    override val formula get() = right
-}
+class InfixExclamationColonNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
+class InfixAtAtNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixIdentifierNode(val left: Node, val infix: IdentifierNode, val right: Node, val position: Position) : Node()
 class InfixExclamationIdentifierNode(val left: Node, val infix: IdentifierNode, val right: Node, val position: Position) : Node()
 class ComparisonsNode(val nodes: List<Node>, val operators: List<Pair<ComparisonOperatorType, Position>>) : Node()

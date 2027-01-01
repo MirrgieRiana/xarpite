@@ -44,7 +44,7 @@ The return operator `label!! value` provides decent readability when `label` is 
 
 The `!!` operator's appearance corresponds to the throw operator `!! value`, and their behaviors are also similar.
 
-## Prefix Label Operator `label@@ formula`
+## Prefix Label Operator
 
 The prefix label operator `label@@ formula` attaches a label to an expression just like `formula !: label`.
 

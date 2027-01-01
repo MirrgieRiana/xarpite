@@ -29,7 +29,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertFailsWith
-import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.test.fail
 
@@ -1597,9 +1596,9 @@ class XarpiteTest {
     fun prefixLabelSyntax() {
         val node = XarpiteGrammar("test", RuntimeContext.SUPPORTED_API_VERSIONS.first).rootParser
             .parseAll("r@@ 1") { XarpiteParseContext(it) }.getOrThrow()
-        assertIs<InfixAtAtNode>(node)
-        assertEquals("r", assertIs<IdentifierNode>(node.left).string)
-        assertEquals("1", assertIs<IntegerNode>(node.right).string)
+        assertTrue(node is InfixAtAtNode)
+        assertEquals("r", (node.left as IdentifierNode).string)
+        assertEquals("1", (node.right as IntegerNode).string)
         assertEquals(1, node.position.index)
     }
 
@@ -1611,36 +1610,39 @@ class XarpiteTest {
         assertEquals(3, eval("outer@@ (inner@@ inner!! 2) + 1").int)
         assertEquals(2, eval("outer@@ (inner@@ outer!! 2; 3)").int)
         assertEquals(3, eval("label@@ (label@@ label!! 1; 3)").int)
+
         assertEquals("1,2", eval("label@@ 1, 2").stream())
         assertEquals(2, eval("label@@ 1, label!! 2").int)
         assertEquals(9, eval("found@@ found!! 9 >> SQRT").int)
         assertEquals(3.0, eval("(found@@ found!! 9) >> SQRT").double)
+
         assertFailsWith<IllegalArgumentException> { parse("1@@ 2") }
         assertFailsWith<IllegalArgumentException> { parse("1@@ 2; 0") }
         val exception = assertFailsWith<IllegalArgumentException> { parse("label@@ 1; label!! 2") }
         assertEquals("No such label: label", exception.message)
+
         assertEquals("1@@2", eval("""x := 1; "${'$'}x@@2"""").string)
 
         """
             f := x -> return@@ :
-              x < 0 && return!! 0
-              x * 2
+                x < 0 && return!! 0
+                x * 2
             f(-1), f(3)
         """.let { assertEquals("0,6", eval(it).stream()) }
 
         """
             found@@
             :
-              1 .. 10 | _ == 9 && found!! _
-              16
+                1 .. 10 | _ == 9 && found!! _
+                16
             >> SQRT
         """.let { assertEquals(9, eval(it).int) }
 
         """
             :
-              found@@ :
-                1 .. 10 | _ == 9 && found!! _
-                16
+                found@@ :
+                    1 .. 10 | _ == 9 && found!! _
+                    16
             >> SQRT
         """.let { assertEquals(3.0, eval(it).double) }
 
@@ -1652,9 +1654,9 @@ class XarpiteTest {
         """
             n := 0
             break@@ 1 .. 5 | i => next@@ :
-              i == 2 && next!! 0
-              i == 4 && break!!
-              n = n + i
+                i == 2 && next!! 0
+                i == 4 && break!!
+                n = n + i
             n
         """.let { assertEquals(4, eval(it).int) }
     }
@@ -1664,7 +1666,19 @@ class XarpiteTest {
         assertEquals(7, eval("x := 7; end@@ x := 1; x").int)
         assertEquals(1, eval("x := 7; end@@ x = 1; x").int)
         assertEquals(7, eval("@{x: 7}; end@@ @{x: 1}; x").int)
-        assertEquals("[1;7;7]", eval("@{x: 7}; a := 0; b := 0; end@@ ((@{x: 1}; a = x); b = x); &[a; b; x]").string)
+
+        """
+            @{x: 7}
+            a := 0
+            b := 0
+            end@@ (
+                (@{x: 1}; a = x)
+                b = x
+            )
+            &[a; b; x]
+        """.let { assertEquals("[1;7;7]", eval(it).string) }
+
+        // ラベル内の宣言やマウントの初期化式は1回だけ評価される
         assertEquals("[0;1]", eval("x := 0; n := 0; end@@ x := (n = n + 1; 9); &[x; n]").string)
         assertEquals("[0;1]", eval("@{x: 0}; n := 0; end@@ @{x: (n = n + 1; 9)}; &[x; n]").string)
         assertEquals("[0;1]", eval("@{x: 0}; n := 0; @{x: (n = n + 1; 9)} !: end; &[x; n]").string)
