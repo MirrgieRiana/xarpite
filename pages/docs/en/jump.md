@@ -44,6 +44,25 @@ The return operator `label!! value` provides decent readability when `label` is 
 
 The `!!` operator's appearance corresponds to the throw operator `!! value`, and their behaviors are also similar.
 
+## Prefix Label Operator
+
+The prefix label operator `label@@ formula` also attaches a label to the expression `formula`.
+
+Only identifiers can be specified on the left side of the prefix label operator.
+
+In the following example, placing `return@@` immediately after the lambda operator `->` gives each call to the function `f` its own return target.
+
+```shell
+$ xa '
+  f := x -> return@@ :
+    x < 0 && return!! 0
+    x * 2
+  f(-1), f(3)
+'
+# 0
+# 6
+```
+
 ## Escaping from Loops
 
 Return can also be used to escape from loops mid-iteration.
@@ -174,7 +193,7 @@ $ xa '
 
 On the other hand, when co-occurring with a label operator, the return operator can reference the label by the outer label operator.
 
-This is because the binding precedence of the label operator is lower than the return operator and at the same level as the right-execution pipe.
+This is because the label operator `!:` has lower precedence than the return operator and the same precedence as the right-execution pipe.
 
 ```shell
 $ xa '
@@ -218,6 +237,40 @@ And the pipe on the right side can take the entire label operator.
 ```shell
 $ xa '1 .. 100 | (_ %% 3 && _ %% 5) && found!! _ !: found | _ * 10'
 # 150
+```
+
+---
+
+The prefix label operator `@@` has the same binding precedence level as the other operators in the assignment group.
+
+The right side can take a pipe `|` or a right-execution pipe `>>`.
+
+You can also insert a line break immediately after `@@`.
+
+In the following example, the right side of the prefix label operator `@@` includes the right-execution pipe `>>` on the line after the indent block, so the return `!!` skips the call to `SQRT`.
+
+```shell
+$ xa '
+  found@@
+  :
+    1 .. 10 | _ == 9 && found!! _
+    16
+  >> SQRT
+'
+# 9
+```
+
+To apply `SQRT` to the returned value as well, enclose the entire prefix label expression in parentheses or an indent block.
+
+```shell
+$ xa '
+  :
+    found@@ :
+      1 .. 10 | _ == 9 && found!! _
+      16
+  >> SQRT
+'
+# 3.0
 ```
 
 # Exception Mechanism

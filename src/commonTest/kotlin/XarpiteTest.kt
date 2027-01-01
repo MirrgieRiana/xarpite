@@ -1,6 +1,13 @@
+import io.github.mirrgieriana.xarpeg.parseAll
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
+import mirrg.xarpite.IdentifierNode
+import mirrg.xarpite.InfixAtAtNode
+import mirrg.xarpite.IntegerNode
+import mirrg.xarpite.RuntimeContext
 import mirrg.xarpite.UnsupportedIoContext
+import mirrg.xarpite.XarpiteGrammar
+import mirrg.xarpite.XarpiteParseContext
 import mirrg.xarpite.compilers.objects.FluoriteNull
 import mirrg.xarpite.compilers.objects.FluoriteString
 import mirrg.xarpite.mounts.createCommonMounts
@@ -21,6 +28,7 @@ import mirrg.xarpite.withEvaluator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlin.test.fail
 
@@ -1582,6 +1590,79 @@ class XarpiteTest {
         // ストリームの通常メソッド呼び出しは各要素のメソッド呼び出しの結合になる
         assertEquals("caa,aca,aac", eval(" 'baa', 'aba', 'aab'  | _::replace('b'; 'c')").stream())
         assertEquals("caa,aca,aac", eval("('baa', 'aba', 'aab')    ::replace('b'; 'c')").stream())
+    }
+
+    @Test
+    fun prefixLabelSyntax() {
+        val node = XarpiteGrammar("test", RuntimeContext.SUPPORTED_API_VERSIONS.first).rootParser
+            .parseAll("r@@ 1") { XarpiteParseContext(it) }.getOrThrow()
+        assertTrue(node is InfixAtAtNode)
+        assertEquals("r", (node.left as IdentifierNode).string)
+        assertEquals("1", (node.right as IntegerNode).string)
+        assertEquals(1, node.position.index)
+
+        assertEquals(parse("1 !: r"), parse("r@@ 1"))
+        assertEquals(parse("1 !: r; 0"), parse("r@@ 1; 0"))
+    }
+
+    @Test
+    fun prefixLabel() = runTest {
+        assertEquals(1, eval("return@@ return!! 1").int)
+        assertEquals(2, eval("outer @@ inner@@ outer!! 2").int)
+        assertEquals(2, eval("outer@@ (inner@@ outer!! 2) + 1").int)
+        assertEquals(3, eval("outer@@ (inner@@ inner!! 2) + 1").int)
+        assertEquals(2, eval("outer@@ (inner@@ outer!! 2; 3)").int)
+        assertEquals(3, eval("label@@ (label@@ label!! 1; 3)").int)
+        assertEquals(1, eval("n := 0; end@@ (n = 1; end!! 9; n = 2); n").int)
+
+        assertEquals("1,2", eval("label@@ 1, 2").stream())
+        assertEquals(2, eval("label@@ 1, label!! 2").int)
+        assertEquals(9, eval("found@@ found!! 9 >> SQRT").int)
+        assertEquals(3.0, eval("(found@@ found!! 9) >> SQRT").double)
+
+        assertFailsWith<IllegalArgumentException> { parse("1@@ 2") }
+        assertFailsWith<IllegalArgumentException> { parse("1@@ 2; 0") }
+        val exception = assertFailsWith<IllegalArgumentException> { parse("label@@ 1; label!! 2") }
+        assertEquals("No such label: label", exception.message)
+
+        assertEquals("1@@2", eval("""x := 1; "${'$'}x@@2"""").string)
+
+        """
+            f := x -> return@@ :
+                x < 0 && return!! 0
+                x * 2
+            f(-1), f(3)
+        """.let { assertEquals("0,6", eval(it).stream()) }
+
+        """
+            found@@
+            :
+                1 .. 10 | _ == 9 && found!! _
+                16
+            >> SQRT
+        """.let { assertEquals(9, eval(it).int) }
+
+        """
+            :
+                found@@ :
+                    1 .. 10 | _ == 9 && found!! _
+                    16
+            >> SQRT
+        """.let { assertEquals(3.0, eval(it).double) }
+
+        """
+            apply := f, x -> f(x)
+            found@@ 1 .. 3 | _ * 2 >> apply[x -> found!! 7] >> SQRT
+        """.let { assertEquals(7, eval(it).int) }
+
+        """
+            n := 0
+            break@@ 1 .. 5 | i => next@@ :
+                i == 2 && next!! 0
+                i == 4 && break!!
+                n = n + i
+            n
+        """.let { assertEquals(4, eval(it).int) }
     }
 
     @Test

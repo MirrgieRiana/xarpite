@@ -76,6 +76,7 @@ class InfixColonNode(left: Node, right: Node, position: Position) : InfixNode(le
 class InfixEqualNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixEqualColonNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixMinusGreaterNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
+class InfixAtAtNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixPlusEqualNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixMinusEqualNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
 class InfixPipeNode(left: Node, right: Node, position: Position) : InfixNode(left, right, position)
