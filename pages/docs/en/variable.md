@@ -647,7 +647,7 @@ $ xa -q '
 # apple
 ```
 
-A mount directly under a label is released when the labeled statement ends.
+A mount directly on the right side of the prefix label operator `@@` is released when the labeled statement ends.
 
 If the mount is inside a parenthesized expression within the labeled statement, it is released when that expression ends.
 

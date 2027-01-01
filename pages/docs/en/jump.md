@@ -63,11 +63,11 @@ $ xa '
 # 6
 ```
 
-## Label Scope
+## Prefix Label Scope
 
-A labeled statement creates its own scope even without parentheses.
+The right operand of the prefix label operator has its own scope even without parentheses.
 
-Variable declarations and mounts directly on the right side of the prefix label operator go out of scope when the labeled statement ends.
+Variable declarations and mounts directly in that operand go out of scope when the labeled statement ends.
 
 If you assign a value to an outer variable with `=`, the variable retains that value after the labeled statement ends.
 

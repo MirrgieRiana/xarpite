@@ -70,7 +70,7 @@ class TryCatchRunner(private val leftRunners: List<Runner>, private val rightRun
     override val code get() = "TryCatchRunner[${leftRunners.code};${rightRunners.code}]"
 }
 
-class LabelRunner(private val frameIndex: Int, private val variableIndex: Int, private val name: String, private val variableCount: Int, private val mountCount: Int, private val runners: List<Runner>) : Runner {
+class LabelRunner(private val frameIndex: Int, private val variableIndex: Int, private val name: String, private val runners: List<Runner>, private val variableCount: Int = 1, private val mountCount: Int = 0) : Runner {
     override suspend fun evaluate(env: Environment) {
         val label = Label(name)
         val newEnv = Environment(env.context, env, variableCount, mountCount)
@@ -90,7 +90,7 @@ class LabelRunner(private val frameIndex: Int, private val variableIndex: Int, p
         }
     }
 
-    override val code get() = "LabelRunner[$frameIndex;$variableIndex;$name;$variableCount;$mountCount;${runners.code}]"
+    override val code get() = "LabelRunner[$frameIndex;$variableIndex;$name;${runners.code}]"
 }
 
 class MountRunner(private val frameIndex: Int, private val mountIndex: Int, private val getter: Getter) : Runner {

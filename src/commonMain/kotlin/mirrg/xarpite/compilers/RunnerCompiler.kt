@@ -54,8 +54,20 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
             }
         }
 
-        is InfixExclamationColonNode -> listOf(compileLabelToRunner(node.right, node.left))
-        is InfixAtAtNode -> listOf(compileLabelToRunner(node.left, node.right))
+        is InfixExclamationColonNode -> {
+            require(node.right is IdentifierNode)
+            val newFrame = Frame(this)
+            val variableIndex = newFrame.defineVariable("!:${node.right.string}")
+            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.right.string, newFrame.compileToRunner(node.left)))
+        }
+
+        is InfixAtAtNode -> {
+            require(node.left is IdentifierNode)
+            val newFrame = Frame(this)
+            val variableIndex = newFrame.defineVariable("!:${node.left.string}")
+            val runners = newFrame.compileToRunner(node.right)
+            listOf(LabelRunner(newFrame.frameIndex, variableIndex, node.left.string, runners, newFrame.nextVariableIndex, newFrame.mountCount))
+        }
 
         is UnaryAtNode -> {
             val getter = compileToGetter(node.main)
@@ -67,14 +79,6 @@ fun Frame.compileToRunner(node: Node): List<Runner> {
 
         else -> listOf(GetterRunner(compileToGetter(node))) // 式文
     }
-}
-
-private fun Frame.compileLabelToRunner(label: Node, formula: Node): Runner {
-    require(label is IdentifierNode)
-    val newFrame = Frame(this)
-    val variableIndex = newFrame.defineVariable("!:${label.string}")
-    val runners = newFrame.compileToRunner(formula)
-    return LabelRunner(newFrame.frameIndex, variableIndex, label.string, newFrame.nextVariableIndex, newFrame.mountCount, runners)
 }
 
 fun Frame.compileToVariablesInitializer(definition: Node): (Getter) -> List<Runner> {

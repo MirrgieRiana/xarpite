@@ -434,8 +434,7 @@ private fun Frame.compileLabelToGetter(label: Node, formula: Node): Getter {
     require(label is IdentifierNode)
     val newFrame = Frame(this)
     val variableIndex = newFrame.defineVariable("!:${label.string}")
-    val getter = newFrame.compileToGetter(formula)
-    return LabelGetter(newFrame.frameIndex, variableIndex, label.string, newFrame.nextVariableIndex, newFrame.mountCount, getter)
+    return LabelGetter(newFrame.frameIndex, variableIndex, label.string, newFrame.compileToGetter(formula))
 }
 
 private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
@@ -510,7 +509,6 @@ private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
         }
 
         is InfixExclamationColonNode -> compileLabelToGetter(node.right, node.left)
-        is InfixAtAtNode -> compileLabelToGetter(node.left, node.right)
 
         is InfixColonNode -> {
             val leftGetter = when (node.left) {
@@ -540,6 +538,8 @@ private fun Frame.compileInfixOperatorToGetter(node: InfixNode): Getter {
             val getter = newFrame.compileToGetter(node.right)
             FunctionGetter(newFrame.frameIndex, argumentsVariableIndex, variableIndices, isLazy, getter)
         }
+
+        is InfixAtAtNode -> compileLabelToGetter(node.left, node.right)
 
         is InfixPlusEqualNode -> {
             val leftGetter = compileToGetter(node.left)
