@@ -46,11 +46,11 @@ The `!!` operator's appearance corresponds to the throw operator `!! value`, and
 
 ## Prefix Label Operator
 
-The prefix label operator `label@@ formula` attaches a label to an expression just like `formula !: label`.
+The prefix label operator `label@@ formula` also attaches a label to the expression `formula`.
 
-`label` must be an identifier.
+Only identifiers can be specified on the left side of the prefix label operator.
 
-To give each call its own return target, place the label at the start of the lambda body, immediately after `->`.
+In the following example, placing `return@@` immediately after the lambda operator `->` gives each call to the function `f` its own return target.
 
 ```shell
 $ xa '
@@ -241,13 +241,13 @@ $ xa '1 .. 100 | (_ %% 3 && _ %% 5) && found!! _ !: found | _ * 10'
 
 ---
 
-The prefix label operator `@@` belongs to the assignment group.
+The prefix label operator `@@` has the same binding precedence level as the other operators in the assignment group.
 
-Its right side can include pipes `|` and right-execution pipes `>>`.
+The right side can take a pipe `|` or a right-execution pipe `>>`.
 
 You can also insert a line break immediately after `@@`.
 
-Even a `>>` on a new line after an indent block is within the scope of the label, so the early return in this example skips the call to `SQRT`.
+In the following example, the right side of the prefix label operator `@@` includes the right-execution pipe `>>` on the line after the indent block, so the return `!!` skips the call to `SQRT`.
 
 ```shell
 $ xa '
@@ -260,7 +260,7 @@ $ xa '
 # 9
 ```
 
-To apply `SQRT` to the returned value as well, enclose the entire labeled expression in parentheses or an indent block.
+To apply `SQRT` to the returned value as well, enclose the entire prefix label expression in parentheses or an indent block.
 
 ```shell
 $ xa '
