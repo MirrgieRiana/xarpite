@@ -2,6 +2,40 @@
 
 <!-- INSERTION POINT -->
 
+## 4.109.0
+
+**Improvements:**
+
+- Added the strict equality operator `===` and the strict inequality operator `!==`.
+- 
+- Added support for the `BIG` type to the `<`, `>`, `<=`, `>=`, and `<=>` operators.
+- Added support for the `BIG` type to the `DIV` function and the `%` operator.
+- Added `MOD` and `REM` functions for remainders with the sign of the divisor and dividend, respectively.
+- Added the `FLOOR_DIV` function for division rounded toward negative infinity.
+- Changed the `/` and `%` operators and the `DIV`, `FLOOR_DIV`, `MOD`, and `REM` functions to reject integer zero divisors in API version 6.
+- Added `DOUBLE.of` to convert strings and numbers to `DOUBLE` values.
+- Added support for overriding the `==` and `!=` operators with the `_==_` method on `OBJECT` values.
+- Added `FOLD` and `FOLDR` functions to accumulate stream elements with an initial value.
+- Added the `INFINITY`, `NEGATIVE_INFINITY`, and `NAN` constants.
+- Added the `NOW` function to return the current Unix time in seconds.
+- Added the prefix label operator `label@@ formula`.
+- Added the staticization operator `$=expression` and its postfix form `expression.$=` to share an expression's result within each script execution.
+- Added equality comparison by class and time value for `INSTANT`, `OFFSET_TIME`, and `LOCAL_TIME`.
+- Added the `INSTANT`, `OFFSET_TIME`, and `LOCAL_TIME` classes.
+- Added `now`, `parse`, and `of` factory functions to the time classes.
+- Added `ofEpochSeconds`, `ofEpochMilliseconds`, and `ofEpochNanoseconds` factory functions to the time classes.
+- Added conversion methods between `INSTANT`, `OFFSET_TIME`, and `LOCAL_TIME`.
+- Added numeric conversion to fractional Unix seconds for the time classes.
+- Added ISO 8601 string conversion methods to the time classes.
+- Added the `year`, `month`, `day`, `dayOfWeek`, `hour`, `minute`, `second`, and `nanosecond` properties to the time classes.
+- Added the `epochSeconds`, `epochMilliseconds`, and `epochNanoseconds` properties to `INSTANT` and `OFFSET_TIME`.
+- Added the `MONDAY` through `SUNDAY` constants.
+
+**Fixes:**
+
+- Fixed precision loss when converting large `DOUBLE` values with `BIG.of`.
+- Fixed `BIG.of` to truncate fractional `DOUBLE` values toward zero.
+
 ## 4.108.0
 
 **Improvements:**
