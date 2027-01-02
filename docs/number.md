@@ -203,17 +203,79 @@ $ xa 'BIG.of("123456789012345678901234567890")'
 # 123456789012345678901234567890
 ```
 
-### Arithmetic on BIG
+---
 
-`BIG` values can be computed with the addition `+`, subtraction `-`, multiplication `*`, and division `/` operators.
+`DOUBLE` values with a fractional part are truncated toward zero.
 
-Addition, subtraction, and multiplication that mix `BIG` and `INT` produce a `BIG` value without losing precision.
+Integer-valued `DOUBLE` values are converted exactly.
+
+```shell
+$ xa 'BIG.of(-2.5)'
+# -2
+
+$ xa 'BIG.of(DOUBLE.of("1e23"))'
+# 99999999999999991611392
+```
+
+---
+
+Passing an infinity or `NaN` results in an error.
+
+### Arithmetic and Remainders on BIG
+
+`BIG` values can be computed with the addition `+`, subtraction `-`, multiplication `*`, division `/`, and modulo `%` operators.
+
+Addition, subtraction, multiplication, and modulo operations that mix `BIG` and `INT` produce a `BIG` value without losing precision.
+
 When a `DOUBLE` is mixed in, and for division, the result is a `DOUBLE` value.
 
 ```shell
 $ xa 'BIG.of("123456789012345678901234567890") + 1'
 # 123456789012345678901234567891
 ```
+
+## `DOUBLE`: Floating-Point Numbers
+
+The floating-point type `DOUBLE` represents 64-bit floating-point numbers.
+
+### `DOUBLE.of`: Creating a DOUBLE
+
+`DOUBLE.of(value: STRING | NUMBER): DOUBLE`
+
+Converts `value` to a `DOUBLE` value.
+
+```shell
+$ xa 'DOUBLE.of(123)'
+# 123.0
+
+$ xa 'DOUBLE.of("1.23e2")'
+# 123.0
+
+$ xa 'DOUBLE.of(BIG.of(123))'
+# 123.0
+```
+
+---
+
+Numbers that cannot be represented exactly by `DOUBLE` are rounded to its precision.
+
+Values with an absolute value that is too large become positive or negative infinity.
+
+Strings representing `Infinity`, `-Infinity`, and `NaN` can also be converted.
+
+Signed zeros retain their sign when converted.
+
+```shell
+$ xa 'DOUBLE.of("1e400")'
+# Infinity
+
+$ xa '1 / DOUBLE.of("-0")'
+# -Infinity
+```
+
+---
+
+An error occurs when a string cannot be parsed as a number, or when the value is neither a string nor a number.
 
 ## Addition/Subtraction Operators
 
@@ -331,6 +393,14 @@ $ xa '7 / 4'
 # 1.75
 ```
 
+---
+
+Up to API version 5, division by zero returns infinity or `NaN`.
+
+In API version 6 and later, division by an `INT` or `BIG` zero raises an error regardless of the numerator's numeric type.
+
+Division by a `DOUBLE` zero continues to return infinity or `NaN`.
+
 ### `number % number`: Modulo
 
 The modulo operator divides two values and returns the remainder.
@@ -375,6 +445,27 @@ It can also handle decimals.
 $ xa '1.75 % 0.5'
 # 0.25
 ```
+
+---
+
+When both operands are integers and at least one is `BIG`, returns a `BIG` remainder without losing precision.
+
+```shell
+$ xa 'BIG.of("5008005008005008005008005") % BIG.of("2003002003002003002003002")'
+# 1002001002001002001002001
+```
+
+---
+
+When a `DOUBLE` is included, computes the result using `DOUBLE` values.
+
+---
+
+Up to API version 5, the behavior of division by an integer zero depends on the execution environment and the operand types.
+
+In API version 6 and later, an `INT` or `BIG` zero on the right raises an error regardless of the left operand's numeric type.
+
+Division by a `DOUBLE` zero returns `NaN`.
 
 ### `integer %% integer`: Divisibility
 
@@ -450,10 +541,30 @@ $ xa '$#-10'
 
 Numeric built-in constants.
 
-| Constant | Meaning         |
-|----------|-----------------|
-| `MATH.PI` | Pi (π)          |
-| `MATH.E`  | Euler's number (e) |
+| Constant            | Type     | Meaning           |
+|---------------------|----------|-------------------|
+| `MATH.PI`           | `DOUBLE` | Pi (π)            |
+| `MATH.E`            | `DOUBLE` | Euler's number (e) |
+| `INFINITY`          | `DOUBLE` | Positive infinity |
+| `NEGATIVE_INFINITY` | `DOUBLE` | Negative infinity |
+| `NAN`               | `DOUBLE` | Not-a-number      |
+
+```shell
+$ xa 'MATH.PI'
+# 3.141592653589793
+
+$ xa 'MATH.E'
+# 2.718281828459045
+
+$ xa 'INFINITY'
+# Infinity
+
+$ xa 'NEGATIVE_INFINITY'
+# -Infinity
+
+$ xa 'NAN'
+# NaN
+```
 
 ## Built-in Functions
 
@@ -486,9 +597,116 @@ $ xa 'FLOOR(1.5)'
 Divides `x` by `y` and returns the integer part of the result.
 
 ```shell
-$ xa 'DIV(10; 3)'
-# 3
+$ xa '7 DIV 3'
+# 2
+
+$ xa '-7 DIV 3'
+# -2
+
+$ xa 'BIG.of(7) DIV -3'
+# -2
 ```
+
+---
+
+Returns an `INT` when both arguments are `INT`, or a `BIG` without losing precision when both arguments are integers and at least one is `BIG`.
+
+When a `DOUBLE` is included, computes the result using `DOUBLE` arguments and returns a `DOUBLE`.
+
+```shell
+$ xa 'DIV(BIG.of("123456789012345678901234567890"); 10)'
+# 12345678901234567890123456789
+```
+
+---
+
+Up to API version 5, the behavior of division by an integer zero depends on the execution environment and the argument types.
+
+In API version 6 and later, division by an `INT` or `BIG` zero raises an error regardless of the numerator's numeric type.
+
+Division by a `DOUBLE` zero returns `NaN`.
+
+```shell
+$ xa -A 6 'DIV(1.0; 0) !? (error => error)'
+# Division by zero
+```
+
+### `FLOOR_DIV`: Floor Division
+
+`FLOOR_DIV(x: NUMBER; y: NUMBER): NUMBER`
+
+Divides `x` by `y` and rounds the result down toward negative infinity.
+
+Dividing by zero raises an error when both arguments are integers.
+
+When a `DOUBLE` is included, dividing by zero returns `NaN`, positive infinity, or negative infinity.
+
+In API version 6 and later, division by an `INT` or `BIG` zero raises an error regardless of the numerator's numeric type.
+
+The remainder corresponding to the quotient returned by this function can be obtained with `MOD`.
+
+```shell
+$ xa '7 FLOOR_DIV 3'
+# 2
+
+$ xa '-7 FLOOR_DIV 3'
+# -3
+
+$ xa 'BIG.of(7) FLOOR_DIV -3'
+# -3
+```
+
+---
+
+The return type follows the same rules as `DIV`.
+
+### `MOD`: Remainder with the Sign of the Divisor
+
+`MOD(x: NUMBER; y: NUMBER): NUMBER`
+
+Returns the remainder of dividing `x` by `y`.
+
+Has the same behavior as the `%` operator.
+
+The remainder is either 0 or has the same sign as `y`.
+
+```shell
+$ xa '7 MOD 3'
+# 1
+
+$ xa '-7 MOD 3'
+# 2
+
+$ xa 'BIG.of(7) MOD -3'
+# -2
+```
+
+---
+
+The return type and handling of division by zero follow the same rules as `DIV`.
+
+### `REM`: Remainder with the Sign of the Dividend
+
+`REM(x: NUMBER; y: NUMBER): NUMBER`
+
+Returns the remainder of dividing `x` by `y`.
+
+The remainder is either 0 or has the same sign as `x`.
+
+```shell
+$ xa '7 REM 3'
+# 1
+
+$ xa '-7 REM 3'
+# -1
+
+$ xa 'BIG.of(7) REM -3'
+# 1
+```
+
+---
+
+The return type and handling of division by zero follow the same rules as `DIV`.
 
 ### `SQRT`: Get Square Root
 

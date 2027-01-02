@@ -41,31 +41,31 @@ initMetadataForObject(UrlEncoderUtil, 'UrlEncoderUtil');
 //endregion
 function Character() {
   Character_instance = this;
-  this.a1s_1 = 1114111;
-  this.b1s_1 = 65536;
-  this.c1s_1 = -56613888;
-  this.d1s_1 = _Char___init__impl__6a9atx(55232);
+  this.t1s_1 = 1114111;
+  this.u1s_1 = 65536;
+  this.v1s_1 = -56613888;
+  this.w1s_1 = _Char___init__impl__6a9atx(55232);
 }
-protoOf(Character).e1s = function (codePoint) {
+protoOf(Character).x1s = function (codePoint) {
   return 65536 <= codePoint ? codePoint <= 1114111 : false;
 };
-protoOf(Character).f1s = function (highSurrogate, lowSurrogate) {
+protoOf(Character).y1s = function (highSurrogate, lowSurrogate) {
   // Inline function 'kotlin.code' call
   var tmp = Char__toInt_impl_vasixd(highSurrogate) << 10;
   // Inline function 'kotlin.code' call
   return (tmp + Char__toInt_impl_vasixd(lowSurrogate) | 0) + -56613888 | 0;
 };
-protoOf(Character).g1s = function (codePoint) {
+protoOf(Character).z1s = function (codePoint) {
   return (codePoint >>> 16 | 0) === 0;
 };
-protoOf(Character).h1s = function (codePoint) {
+protoOf(Character).a1t = function (codePoint) {
   var tmp = codePoint >>> 10 | 0;
   // Inline function 'kotlin.code' call
   var this_0 = _Char___init__impl__6a9atx(55232);
   var tmp$ret$0 = Char__toInt_impl_vasixd(this_0);
   return numberToChar(tmp + tmp$ret$0 | 0);
 };
-protoOf(Character).i1s = function (codePoint) {
+protoOf(Character).b1t = function (codePoint) {
   var tmp = codePoint & 1023;
   // Inline function 'kotlin.code' call
   var this_0 = _Char___init__impl__6a9atx(56320);
@@ -83,14 +83,14 @@ function isUnreserved($this, _this__u8e3s4) {
   if (Char__compareTo_impl_ypi4mb(_this__u8e3s4, _Char___init__impl__6a9atx(122)) <= 0) {
     // Inline function 'kotlin.code' call
     var tmp$ret$0 = Char__toInt_impl_vasixd(_this__u8e3s4);
-    tmp = $this.k1s_1[tmp$ret$0];
+    tmp = $this.d1t_1[tmp$ret$0];
   } else {
     tmp = false;
   }
   return tmp;
 }
 function appendEncodedDigit($this, _this__u8e3s4, digit) {
-  _this__u8e3s4.u($this.j1s_1[digit & 15]);
+  _this__u8e3s4.u($this.c1t_1[digit & 15]);
 }
 function appendEncodedByte($this, _this__u8e3s4, ch) {
   _this__u8e3s4.s('%');
@@ -111,7 +111,7 @@ function codePointAt($this, _this__u8e3s4, index) {
       tmp = isLowSurrogate(nextChar);
     }
     if (tmp === true) {
-      return Character_getInstance().f1s(firstChar, nextChar);
+      return Character_getInstance().y1s(firstChar, nextChar);
     }
   }
   // Inline function 'kotlin.code' call
@@ -119,7 +119,7 @@ function codePointAt($this, _this__u8e3s4, index) {
 }
 function UrlEncoderUtil() {
   UrlEncoderUtil_instance = this;
-  this.j1s_1 = toCharArray('0123456789ABCDEF');
+  this.c1t_1 = toCharArray('0123456789ABCDEF');
   var tmp = this;
   // Inline function 'kotlin.code' call
   var this_0 = _Char___init__impl__6a9atx(122);
@@ -162,9 +162,9 @@ function UrlEncoderUtil() {
       this_1[Char__toInt_impl_vasixd(c_1)] = true;
     }
      while (inductionVariable_1 <= _Char___init__impl__6a9atx(122));
-  tmp.k1s_1 = this_1;
+  tmp.d1t_1 = this_1;
 }
-protoOf(UrlEncoderUtil).l1s = function (source, plusToSpace) {
+protoOf(UrlEncoderUtil).e1t = function (source, plusToSpace) {
   // Inline function 'kotlin.text.isEmpty' call
   if (charSequenceLength(source) === 0) {
     return source;
@@ -179,7 +179,7 @@ protoOf(UrlEncoderUtil).l1s = function (source, plusToSpace) {
     var ch = charCodeAt(source, i);
     if (ch === _Char___init__impl__6a9atx(37)) {
       if (!started) {
-        out.wd(source, 0, i);
+        out.xd(source, 0, i);
         started = true;
       }
       if (bytesBuffer == null) {
@@ -220,7 +220,7 @@ protoOf(UrlEncoderUtil).l1s = function (source, plusToSpace) {
       }
       if (plusToSpace && ch === _Char___init__impl__6a9atx(43)) {
         if (!started) {
-          out.wd(source, 0, i);
+          out.xd(source, 0, i);
           started = true;
         }
         out.s(' ');
@@ -235,7 +235,7 @@ protoOf(UrlEncoderUtil).l1s = function (source, plusToSpace) {
   }
   return !started ? source : out.toString();
 };
-protoOf(UrlEncoderUtil).m1s = function (source, allow, spaceToPlus) {
+protoOf(UrlEncoderUtil).f1t = function (source, allow, spaceToPlus) {
   // Inline function 'kotlin.text.isEmpty' call
   if (charSequenceLength(source) === 0) {
     return source;
@@ -254,7 +254,7 @@ protoOf(UrlEncoderUtil).m1s = function (source, allow, spaceToPlus) {
     } else {
       if (out == null) {
         out = StringBuilder_init_$Create$(source.length);
-        out.wd(source, 0, i);
+        out.xd(source, 0, i);
       }
       var cp = codePointAt(this, source, i);
       if (cp < 128) {
@@ -264,7 +264,7 @@ protoOf(UrlEncoderUtil).m1s = function (source, allow, spaceToPlus) {
           appendEncodedByte(this, out, cp);
         }
         i = i + 1 | 0;
-      } else if (Character_getInstance().g1s(cp)) {
+      } else if (Character_getInstance().z1s(cp)) {
         var indexedObject = encodeToByteArray(toString(ch));
         var inductionVariable = 0;
         var last = indexedObject.length;
@@ -274,9 +274,9 @@ protoOf(UrlEncoderUtil).m1s = function (source, allow, spaceToPlus) {
           appendEncodedByte(this, out, b);
         }
         i = i + 1 | 0;
-      } else if (Character_getInstance().e1s(cp)) {
-        var high = Character_getInstance().h1s(cp);
-        var low = Character_getInstance().i1s(cp);
+      } else if (Character_getInstance().x1s(cp)) {
+        var high = Character_getInstance().a1t(cp);
+        var low = Character_getInstance().b1t(cp);
         // Inline function 'kotlin.charArrayOf' call
         var tmp$ret$1 = charArrayOf([high, low]);
         var indexedObject_0 = encodeToByteArray(concatToString(tmp$ret$1));

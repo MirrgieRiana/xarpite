@@ -258,77 +258,77 @@ function Default_getInstance() {
 }
 function Json(configuration, serializersModule) {
   Default_getInstance();
-  this.v1a_1 = configuration;
-  this.w1a_1 = serializersModule;
-  this.x1a_1 = new DescriptorSchemaCache();
+  this.o1b_1 = configuration;
+  this.p1b_1 = serializersModule;
+  this.q1b_1 = new DescriptorSchemaCache();
 }
-protoOf(Json).mu = function () {
-  return this.w1a_1;
+protoOf(Json).fv = function () {
+  return this.p1b_1;
 };
-protoOf(Json).y1a = function (serializer, value) {
+protoOf(Json).r1b = function (serializer, value) {
   var result = new JsonToStringWriter();
   try {
     encodeByWriter(this, result, serializer, value);
     return result.toString();
   }finally {
-    result.b1b();
+    result.u1b();
   }
 };
-protoOf(Json).z1a = function (deserializer, string) {
+protoOf(Json).s1b = function (deserializer, string) {
   var lexer = StringJsonLexer_0(this, string);
-  var input = new StreamingJsonDecoder(this, WriteMode_OBJ_getInstance(), lexer, deserializer.xq(), null);
-  var result = input.xt(deserializer);
-  lexer.o1b();
+  var input = new StreamingJsonDecoder(this, WriteMode_OBJ_getInstance(), lexer, deserializer.ir(), null);
+  var result = input.qu(deserializer);
+  lexer.h1c();
   return result;
 };
 function Json_0(from, builderAction) {
   from = from === VOID ? Default_getInstance() : from;
   var builder = new JsonBuilder(from);
   builderAction(builder);
-  var conf = builder.h1c();
-  return new JsonImpl(conf, builder.g1c_1);
+  var conf = builder.a1d();
+  return new JsonImpl(conf, builder.z1c_1);
 }
 function JsonBuilder(json) {
-  this.p1b_1 = json.v1a_1.i1c_1;
-  this.q1b_1 = json.v1a_1.n1c_1;
-  this.r1b_1 = json.v1a_1.j1c_1;
-  this.s1b_1 = json.v1a_1.k1c_1;
-  this.t1b_1 = json.v1a_1.m1c_1;
-  this.u1b_1 = json.v1a_1.o1c_1;
-  this.v1b_1 = json.v1a_1.p1c_1;
-  this.w1b_1 = json.v1a_1.r1c_1;
-  this.x1b_1 = json.v1a_1.y1c_1;
-  this.y1b_1 = json.v1a_1.t1c_1;
-  this.z1b_1 = json.v1a_1.u1c_1;
-  this.a1c_1 = json.v1a_1.v1c_1;
-  this.b1c_1 = json.v1a_1.w1c_1;
-  this.c1c_1 = json.v1a_1.x1c_1;
-  this.d1c_1 = json.v1a_1.s1c_1;
-  this.e1c_1 = json.v1a_1.l1c_1;
-  this.f1c_1 = json.v1a_1.q1c_1;
-  this.g1c_1 = json.mu();
+  this.i1c_1 = json.o1b_1.b1d_1;
+  this.j1c_1 = json.o1b_1.g1d_1;
+  this.k1c_1 = json.o1b_1.c1d_1;
+  this.l1c_1 = json.o1b_1.d1d_1;
+  this.m1c_1 = json.o1b_1.f1d_1;
+  this.n1c_1 = json.o1b_1.h1d_1;
+  this.o1c_1 = json.o1b_1.i1d_1;
+  this.p1c_1 = json.o1b_1.k1d_1;
+  this.q1c_1 = json.o1b_1.r1d_1;
+  this.r1c_1 = json.o1b_1.m1d_1;
+  this.s1c_1 = json.o1b_1.n1d_1;
+  this.t1c_1 = json.o1b_1.o1d_1;
+  this.u1c_1 = json.o1b_1.p1d_1;
+  this.v1c_1 = json.o1b_1.q1d_1;
+  this.w1c_1 = json.o1b_1.l1d_1;
+  this.x1c_1 = json.o1b_1.e1d_1;
+  this.y1c_1 = json.o1b_1.j1d_1;
+  this.z1c_1 = json.fv();
 }
-protoOf(JsonBuilder).h1c = function () {
-  if (this.f1c_1) {
+protoOf(JsonBuilder).a1d = function () {
+  if (this.y1c_1) {
     // Inline function 'kotlin.require' call
-    if (!(this.w1b_1 === 'type')) {
+    if (!(this.p1c_1 === 'type')) {
       var message = 'Class discriminator should not be specified when array polymorphism is specified';
       throw IllegalArgumentException_init_$Create$(toString(message));
     }
     // Inline function 'kotlin.require' call
-    if (!this.x1b_1.equals(ClassDiscriminatorMode_POLYMORPHIC_getInstance())) {
+    if (!this.q1c_1.equals(ClassDiscriminatorMode_POLYMORPHIC_getInstance())) {
       var message_0 = 'useArrayPolymorphism option can only be used if classDiscriminatorMode in a default POLYMORPHIC state.';
       throw IllegalArgumentException_init_$Create$(toString(message_0));
     }
   }
-  if (!this.t1b_1) {
+  if (!this.m1c_1) {
     // Inline function 'kotlin.require' call
-    if (!(this.u1b_1 === '    ')) {
+    if (!(this.n1c_1 === '    ')) {
       var message_1 = 'Indent should not be specified when default printing mode is used';
       throw IllegalArgumentException_init_$Create$(toString(message_1));
     }
-  } else if (!(this.u1b_1 === '    ')) {
-    var tmp0 = this.u1b_1;
+  } else if (!(this.n1c_1 === '    ')) {
+    var tmp0 = this.n1c_1;
     var tmp$ret$7;
     $l$block: {
       // Inline function 'kotlin.text.all' call
@@ -346,17 +346,17 @@ protoOf(JsonBuilder).h1c = function () {
     var allWhitespaces = tmp$ret$7;
     // Inline function 'kotlin.require' call
     if (!allWhitespaces) {
-      var message_2 = 'Only whitespace, tab, newline and carriage return are allowed as pretty print symbols. Had ' + this.u1b_1;
+      var message_2 = 'Only whitespace, tab, newline and carriage return are allowed as pretty print symbols. Had ' + this.n1c_1;
       throw IllegalArgumentException_init_$Create$(toString(message_2));
     }
   }
-  return new JsonConfiguration(this.p1b_1, this.r1b_1, this.s1b_1, this.e1c_1, this.t1b_1, this.q1b_1, this.u1b_1, this.v1b_1, this.f1c_1, this.w1b_1, this.d1c_1, this.y1b_1, this.z1b_1, this.a1c_1, this.b1c_1, this.c1c_1, this.x1b_1);
+  return new JsonConfiguration(this.i1c_1, this.k1c_1, this.l1c_1, this.x1c_1, this.m1c_1, this.j1c_1, this.n1c_1, this.o1c_1, this.y1c_1, this.p1c_1, this.w1c_1, this.r1c_1, this.s1c_1, this.t1c_1, this.u1c_1, this.v1c_1, this.q1c_1);
 };
 function validateConfiguration($this) {
-  if (equals($this.mu(), EmptySerializersModule()))
+  if (equals($this.fv(), EmptySerializersModule()))
     return Unit_instance;
-  var collector = new JsonSerializersModuleValidator($this.v1a_1);
-  $this.mu().d1a(collector);
+  var collector = new JsonSerializersModuleValidator($this.o1b_1);
+  $this.fv().w1a(collector);
 }
 function JsonImpl(configuration, module_0) {
   Json.call(this, configuration, module_0);
@@ -386,26 +386,26 @@ function JsonConfiguration(encodeDefaults, ignoreUnknownKeys, isLenient, allowSt
   allowTrailingComma = allowTrailingComma === VOID ? false : allowTrailingComma;
   allowComments = allowComments === VOID ? false : allowComments;
   classDiscriminatorMode = classDiscriminatorMode === VOID ? ClassDiscriminatorMode_POLYMORPHIC_getInstance() : classDiscriminatorMode;
-  this.i1c_1 = encodeDefaults;
-  this.j1c_1 = ignoreUnknownKeys;
-  this.k1c_1 = isLenient;
-  this.l1c_1 = allowStructuredMapKeys;
-  this.m1c_1 = prettyPrint;
-  this.n1c_1 = explicitNulls;
-  this.o1c_1 = prettyPrintIndent;
-  this.p1c_1 = coerceInputValues;
-  this.q1c_1 = useArrayPolymorphism;
-  this.r1c_1 = classDiscriminator;
-  this.s1c_1 = allowSpecialFloatingPointValues;
-  this.t1c_1 = useAlternativeNames;
-  this.u1c_1 = namingStrategy;
-  this.v1c_1 = decodeEnumsCaseInsensitive;
-  this.w1c_1 = allowTrailingComma;
-  this.x1c_1 = allowComments;
-  this.y1c_1 = classDiscriminatorMode;
+  this.b1d_1 = encodeDefaults;
+  this.c1d_1 = ignoreUnknownKeys;
+  this.d1d_1 = isLenient;
+  this.e1d_1 = allowStructuredMapKeys;
+  this.f1d_1 = prettyPrint;
+  this.g1d_1 = explicitNulls;
+  this.h1d_1 = prettyPrintIndent;
+  this.i1d_1 = coerceInputValues;
+  this.j1d_1 = useArrayPolymorphism;
+  this.k1d_1 = classDiscriminator;
+  this.l1d_1 = allowSpecialFloatingPointValues;
+  this.m1d_1 = useAlternativeNames;
+  this.n1d_1 = namingStrategy;
+  this.o1d_1 = decodeEnumsCaseInsensitive;
+  this.p1d_1 = allowTrailingComma;
+  this.q1d_1 = allowComments;
+  this.r1d_1 = classDiscriminatorMode;
 }
 protoOf(JsonConfiguration).toString = function () {
-  return 'JsonConfiguration(encodeDefaults=' + this.i1c_1 + ', ignoreUnknownKeys=' + this.j1c_1 + ', isLenient=' + this.k1c_1 + ', ' + ('allowStructuredMapKeys=' + this.l1c_1 + ', prettyPrint=' + this.m1c_1 + ', explicitNulls=' + this.n1c_1 + ', ') + ("prettyPrintIndent='" + this.o1c_1 + "', coerceInputValues=" + this.p1c_1 + ', useArrayPolymorphism=' + this.q1c_1 + ', ') + ("classDiscriminator='" + this.r1c_1 + "', allowSpecialFloatingPointValues=" + this.s1c_1 + ', ') + ('useAlternativeNames=' + this.t1c_1 + ', namingStrategy=' + toString_0(this.u1c_1) + ', decodeEnumsCaseInsensitive=' + this.v1c_1 + ', ') + ('allowTrailingComma=' + this.w1c_1 + ', allowComments=' + this.x1c_1 + ', classDiscriminatorMode=' + this.y1c_1.toString() + ')');
+  return 'JsonConfiguration(encodeDefaults=' + this.b1d_1 + ', ignoreUnknownKeys=' + this.c1d_1 + ', isLenient=' + this.d1d_1 + ', ' + ('allowStructuredMapKeys=' + this.e1d_1 + ', prettyPrint=' + this.f1d_1 + ', explicitNulls=' + this.g1d_1 + ', ') + ("prettyPrintIndent='" + this.h1d_1 + "', coerceInputValues=" + this.i1d_1 + ', useArrayPolymorphism=' + this.j1d_1 + ', ') + ("classDiscriminator='" + this.k1d_1 + "', allowSpecialFloatingPointValues=" + this.l1d_1 + ', ') + ('useAlternativeNames=' + this.m1d_1 + ', namingStrategy=' + toString_0(this.n1d_1) + ', decodeEnumsCaseInsensitive=' + this.o1d_1 + ', ') + ('allowTrailingComma=' + this.p1d_1 + ', allowComments=' + this.q1d_1 + ', classDiscriminatorMode=' + this.r1d_1.toString() + ')');
 };
 var ClassDiscriminatorMode_NONE_instance;
 var ClassDiscriminatorMode_ALL_JSON_OBJECTS_instance;
@@ -455,7 +455,7 @@ function JsonPrimitive() {
   JsonElement.call(this);
 }
 protoOf(JsonPrimitive).toString = function () {
-  return this.c1d();
+  return this.v1d();
 };
 function Companion_1() {
 }
@@ -478,48 +478,48 @@ function JsonObject$toString$lambda(_destruct__k2r9zo) {
 }
 function JsonObject(content) {
   JsonElement.call(this);
-  this.d1d_1 = content;
+  this.w1d_1 = content;
 }
 protoOf(JsonObject).equals = function (other) {
-  return equals(this.d1d_1, other);
+  return equals(this.w1d_1, other);
 };
 protoOf(JsonObject).hashCode = function () {
-  return hashCode(this.d1d_1);
+  return hashCode(this.w1d_1);
 };
 protoOf(JsonObject).toString = function () {
-  var tmp = this.d1d_1.b2();
+  var tmp = this.w1d_1.b2();
   return joinToString(tmp, ',', '{', '}', VOID, VOID, JsonObject$toString$lambda);
 };
 protoOf(JsonObject).t = function () {
-  return this.d1d_1.t();
+  return this.w1d_1.t();
 };
-protoOf(JsonObject).e1d = function (key) {
-  return this.d1d_1.k3(key);
+protoOf(JsonObject).x1d = function (key) {
+  return this.w1d_1.k3(key);
 };
 protoOf(JsonObject).k3 = function (key) {
   if (!(!(key == null) ? typeof key === 'string' : false))
     return false;
-  return this.e1d((!(key == null) ? typeof key === 'string' : false) ? key : THROW_CCE());
+  return this.x1d((!(key == null) ? typeof key === 'string' : false) ? key : THROW_CCE());
 };
-protoOf(JsonObject).hf = function (key) {
-  return this.d1d_1.m3(key);
+protoOf(JsonObject).if = function (key) {
+  return this.w1d_1.m3(key);
 };
 protoOf(JsonObject).m3 = function (key) {
   if (!(!(key == null) ? typeof key === 'string' : false))
     return null;
-  return this.hf((!(key == null) ? typeof key === 'string' : false) ? key : THROW_CCE());
+  return this.if((!(key == null) ? typeof key === 'string' : false) ? key : THROW_CCE());
 };
 protoOf(JsonObject).u1 = function () {
-  return this.d1d_1.u1();
+  return this.w1d_1.u1();
 };
 protoOf(JsonObject).i3 = function () {
-  return this.d1d_1.i3();
+  return this.w1d_1.i3();
 };
 protoOf(JsonObject).j3 = function () {
-  return this.d1d_1.j3();
+  return this.w1d_1.j3();
 };
 protoOf(JsonObject).b2 = function () {
-  return this.d1d_1.b2();
+  return this.w1d_1.b2();
 };
 function Companion_2() {
 }
@@ -529,73 +529,73 @@ function Companion_getInstance_6() {
 }
 function JsonArray(content) {
   JsonElement.call(this);
-  this.f1d_1 = content;
+  this.y1d_1 = content;
 }
 protoOf(JsonArray).equals = function (other) {
-  return equals(this.f1d_1, other);
+  return equals(this.y1d_1, other);
 };
 protoOf(JsonArray).hashCode = function () {
-  return hashCode(this.f1d_1);
+  return hashCode(this.y1d_1);
 };
 protoOf(JsonArray).toString = function () {
-  return joinToString(this.f1d_1, ',', '[', ']');
+  return joinToString(this.y1d_1, ',', '[', ']');
 };
 protoOf(JsonArray).t = function () {
-  return this.f1d_1.t();
+  return this.y1d_1.t();
 };
-protoOf(JsonArray).g1d = function (element) {
-  return this.f1d_1.a3(element);
+protoOf(JsonArray).z1d = function (element) {
+  return this.y1d_1.a3(element);
 };
 protoOf(JsonArray).a3 = function (element) {
   if (!(element instanceof JsonElement))
     return false;
-  return this.g1d(element instanceof JsonElement ? element : THROW_CCE());
+  return this.z1d(element instanceof JsonElement ? element : THROW_CCE());
 };
 protoOf(JsonArray).v = function () {
-  return this.f1d_1.v();
+  return this.y1d_1.v();
 };
-protoOf(JsonArray).h1d = function (elements) {
-  return this.f1d_1.b3(elements);
+protoOf(JsonArray).a1e = function (elements) {
+  return this.y1d_1.b3(elements);
 };
 protoOf(JsonArray).b3 = function (elements) {
-  return this.h1d(elements);
+  return this.a1e(elements);
 };
 protoOf(JsonArray).v1 = function (index) {
-  return this.f1d_1.v1(index);
+  return this.y1d_1.v1(index);
 };
-protoOf(JsonArray).i1d = function (element) {
-  return this.f1d_1.c3(element);
+protoOf(JsonArray).b1e = function (element) {
+  return this.y1d_1.c3(element);
 };
 protoOf(JsonArray).c3 = function (element) {
   if (!(element instanceof JsonElement))
     return -1;
-  return this.i1d(element instanceof JsonElement ? element : THROW_CCE());
+  return this.b1e(element instanceof JsonElement ? element : THROW_CCE());
 };
 protoOf(JsonArray).w1 = function (index) {
-  return this.f1d_1.w1(index);
+  return this.y1d_1.w1(index);
 };
 protoOf(JsonArray).d3 = function (fromIndex, toIndex) {
-  return this.f1d_1.d3(fromIndex, toIndex);
+  return this.y1d_1.d3(fromIndex, toIndex);
 };
 protoOf(JsonArray).u1 = function () {
-  return this.f1d_1.u1();
+  return this.y1d_1.u1();
 };
 function JsonNull() {
   JsonNull_instance = this;
   JsonPrimitive.call(this);
-  this.j1d_1 = 'null';
+  this.c1e_1 = 'null';
 }
-protoOf(JsonNull).b1d = function () {
+protoOf(JsonNull).u1d = function () {
   return false;
 };
-protoOf(JsonNull).c1d = function () {
-  return this.j1d_1;
+protoOf(JsonNull).v1d = function () {
+  return this.c1e_1;
 };
-protoOf(JsonNull).k1d = function () {
+protoOf(JsonNull).d1e = function () {
   return JsonNullSerializer_getInstance();
 };
-protoOf(JsonNull).k12 = function (typeParamsSerializers) {
-  return this.k1d();
+protoOf(JsonNull).d13 = function (typeParamsSerializers) {
+  return this.d1e();
 };
 var JsonNull_instance;
 function JsonNull_getInstance() {
@@ -606,34 +606,34 @@ function JsonNull_getInstance() {
 function JsonLiteral(body, isString, coerceToInlineType) {
   coerceToInlineType = coerceToInlineType === VOID ? null : coerceToInlineType;
   JsonPrimitive.call(this);
-  this.l1d_1 = isString;
-  this.m1d_1 = coerceToInlineType;
-  this.n1d_1 = toString(body);
-  if (!(this.m1d_1 == null)) {
+  this.e1e_1 = isString;
+  this.f1e_1 = coerceToInlineType;
+  this.g1e_1 = toString(body);
+  if (!(this.f1e_1 == null)) {
     // Inline function 'kotlin.require' call
     // Inline function 'kotlin.require' call
-    if (!this.m1d_1.gs()) {
+    if (!this.f1e_1.zs()) {
       var message = 'Failed requirement.';
       throw IllegalArgumentException_init_$Create$(toString(message));
     }
   }
 }
-protoOf(JsonLiteral).b1d = function () {
-  return this.l1d_1;
+protoOf(JsonLiteral).u1d = function () {
+  return this.e1e_1;
 };
-protoOf(JsonLiteral).c1d = function () {
-  return this.n1d_1;
+protoOf(JsonLiteral).v1d = function () {
+  return this.g1e_1;
 };
 protoOf(JsonLiteral).toString = function () {
   var tmp;
-  if (this.l1d_1) {
+  if (this.e1e_1) {
     // Inline function 'kotlin.text.buildString' call
     // Inline function 'kotlin.apply' call
     var this_0 = StringBuilder_init_$Create$();
-    printQuoted(this_0, this.n1d_1);
+    printQuoted(this_0, this.g1e_1);
     tmp = this_0.toString();
   } else {
-    tmp = this.n1d_1;
+    tmp = this.g1e_1;
   }
   return tmp;
 };
@@ -644,36 +644,36 @@ protoOf(JsonLiteral).equals = function (other) {
     return false;
   if (!(other instanceof JsonLiteral))
     THROW_CCE();
-  if (!(this.l1d_1 === other.l1d_1))
+  if (!(this.e1e_1 === other.e1e_1))
     return false;
-  if (!(this.n1d_1 === other.n1d_1))
+  if (!(this.g1e_1 === other.g1e_1))
     return false;
   return true;
 };
 protoOf(JsonLiteral).hashCode = function () {
-  var result = getBooleanHashCode(this.l1d_1);
-  result = imul(31, result) + getStringHashCode(this.n1d_1) | 0;
+  var result = getBooleanHashCode(this.e1e_1);
+  result = imul(31, result) + getStringHashCode(this.g1e_1) | 0;
   return result;
 };
 function get_booleanOrNull(_this__u8e3s4) {
   _init_properties_JsonElement_kt__7cbdc2();
-  return toBooleanStrictOrNull_0(_this__u8e3s4.c1d());
+  return toBooleanStrictOrNull_0(_this__u8e3s4.v1d());
 }
 function parseLongImpl(_this__u8e3s4) {
   _init_properties_JsonElement_kt__7cbdc2();
-  return (new StringJsonLexer(_this__u8e3s4.c1d())).o1d();
+  return (new StringJsonLexer(_this__u8e3s4.v1d())).h1e();
 }
 function get_float(_this__u8e3s4) {
   _init_properties_JsonElement_kt__7cbdc2();
   // Inline function 'kotlin.text.toFloat' call
-  var this_0 = _this__u8e3s4.c1d();
+  var this_0 = _this__u8e3s4.v1d();
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   return toDouble(this_0);
 }
 function get_double(_this__u8e3s4) {
   _init_properties_JsonElement_kt__7cbdc2();
-  return toDouble(_this__u8e3s4.c1d());
+  return toDouble(_this__u8e3s4.v1d());
 }
 function get_contentOrNull(_this__u8e3s4) {
   _init_properties_JsonElement_kt__7cbdc2();
@@ -681,7 +681,7 @@ function get_contentOrNull(_this__u8e3s4) {
   if (_this__u8e3s4 instanceof JsonNull) {
     tmp = null;
   } else {
-    tmp = _this__u8e3s4.c1d();
+    tmp = _this__u8e3s4.v1d();
   }
   return tmp;
 }
@@ -723,7 +723,7 @@ function JsonUnquotedLiteral(value) {
   var tmp;
   if (value == null) {
     tmp = JsonNull_getInstance();
-  } else if (value === JsonNull_getInstance().j1d_1) {
+  } else if (value === JsonNull_getInstance().c1e_1) {
     throw new JsonEncodingException("Creating a literal unquoted value of 'null' is forbidden. If you want to create JSON null literal, use JsonNull object, otherwise, use JsonPrimitive");
   } else {
     tmp = new JsonLiteral(value, false, get_jsonUnquotedLiteralDescriptor());
@@ -738,59 +738,59 @@ function _init_properties_JsonElement_kt__7cbdc2() {
   }
 }
 function JsonElementSerializer$descriptor$lambda($this$buildSerialDescriptor) {
-  $this$buildSerialDescriptor.lr('JsonPrimitive', defer(JsonElementSerializer$descriptor$lambda$lambda));
-  $this$buildSerialDescriptor.lr('JsonNull', defer(JsonElementSerializer$descriptor$lambda$lambda_0));
-  $this$buildSerialDescriptor.lr('JsonLiteral', defer(JsonElementSerializer$descriptor$lambda$lambda_1));
-  $this$buildSerialDescriptor.lr('JsonObject', defer(JsonElementSerializer$descriptor$lambda$lambda_2));
-  $this$buildSerialDescriptor.lr('JsonArray', defer(JsonElementSerializer$descriptor$lambda$lambda_3));
+  $this$buildSerialDescriptor.wr('JsonPrimitive', defer(JsonElementSerializer$descriptor$lambda$lambda));
+  $this$buildSerialDescriptor.wr('JsonNull', defer(JsonElementSerializer$descriptor$lambda$lambda_0));
+  $this$buildSerialDescriptor.wr('JsonLiteral', defer(JsonElementSerializer$descriptor$lambda$lambda_1));
+  $this$buildSerialDescriptor.wr('JsonObject', defer(JsonElementSerializer$descriptor$lambda$lambda_2));
+  $this$buildSerialDescriptor.wr('JsonArray', defer(JsonElementSerializer$descriptor$lambda$lambda_3));
   return Unit_instance;
 }
 function JsonElementSerializer$descriptor$lambda$lambda() {
-  return JsonPrimitiveSerializer_getInstance().p1d_1;
+  return JsonPrimitiveSerializer_getInstance().i1e_1;
 }
 function JsonElementSerializer$descriptor$lambda$lambda_0() {
-  return JsonNullSerializer_getInstance().q1d_1;
+  return JsonNullSerializer_getInstance().j1e_1;
 }
 function JsonElementSerializer$descriptor$lambda$lambda_1() {
-  return JsonLiteralSerializer_getInstance().r1d_1;
+  return JsonLiteralSerializer_getInstance().k1e_1;
 }
 function JsonElementSerializer$descriptor$lambda$lambda_2() {
-  return JsonObjectSerializer_getInstance().s1d_1;
+  return JsonObjectSerializer_getInstance().l1e_1;
 }
 function JsonElementSerializer$descriptor$lambda$lambda_3() {
-  return JsonArraySerializer_getInstance().t1d_1;
+  return JsonArraySerializer_getInstance().m1e_1;
 }
 function JsonElementSerializer() {
   JsonElementSerializer_instance = this;
   var tmp = this;
   var tmp_0 = SEALED_getInstance();
-  tmp.u1d_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonElement', tmp_0, [], JsonElementSerializer$descriptor$lambda);
+  tmp.n1e_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonElement', tmp_0, [], JsonElementSerializer$descriptor$lambda);
 }
-protoOf(JsonElementSerializer).xq = function () {
-  return this.u1d_1;
+protoOf(JsonElementSerializer).ir = function () {
+  return this.n1e_1;
 };
-protoOf(JsonElementSerializer).v1d = function (encoder, value) {
+protoOf(JsonElementSerializer).o1e = function (encoder, value) {
   verify(encoder);
   if (value instanceof JsonPrimitive) {
-    encoder.pv(JsonPrimitiveSerializer_getInstance(), value);
+    encoder.iw(JsonPrimitiveSerializer_getInstance(), value);
   } else {
     if (value instanceof JsonObject) {
-      encoder.pv(JsonObjectSerializer_getInstance(), value);
+      encoder.iw(JsonObjectSerializer_getInstance(), value);
     } else {
       if (value instanceof JsonArray) {
-        encoder.pv(JsonArraySerializer_getInstance(), value);
+        encoder.iw(JsonArraySerializer_getInstance(), value);
       } else {
         noWhenBranchMatchedException();
       }
     }
   }
 };
-protoOf(JsonElementSerializer).yq = function (encoder, value) {
-  return this.v1d(encoder, value instanceof JsonElement ? value : THROW_CCE());
+protoOf(JsonElementSerializer).jr = function (encoder, value) {
+  return this.o1e(encoder, value instanceof JsonElement ? value : THROW_CCE());
 };
-protoOf(JsonElementSerializer).zq = function (decoder) {
+protoOf(JsonElementSerializer).kr = function (decoder) {
   var input = asJsonDecoder(decoder);
-  return input.a1d();
+  return input.t1d();
 };
 var JsonElementSerializer_instance;
 function JsonElementSerializer_getInstance() {
@@ -803,29 +803,29 @@ function defer(deferred) {
 }
 function JsonPrimitiveSerializer() {
   JsonPrimitiveSerializer_instance = this;
-  this.p1d_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonPrimitive', STRING_getInstance(), []);
+  this.i1e_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonPrimitive', STRING_getInstance(), []);
 }
-protoOf(JsonPrimitiveSerializer).xq = function () {
-  return this.p1d_1;
+protoOf(JsonPrimitiveSerializer).ir = function () {
+  return this.i1e_1;
 };
-protoOf(JsonPrimitiveSerializer).w1d = function (encoder, value) {
+protoOf(JsonPrimitiveSerializer).p1e = function (encoder, value) {
   verify(encoder);
   var tmp;
   if (value instanceof JsonNull) {
-    encoder.pv(JsonNullSerializer_getInstance(), JsonNull_getInstance());
+    encoder.iw(JsonNullSerializer_getInstance(), JsonNull_getInstance());
     tmp = Unit_instance;
   } else {
     var tmp_0 = JsonLiteralSerializer_getInstance();
-    encoder.pv(tmp_0, value instanceof JsonLiteral ? value : THROW_CCE());
+    encoder.iw(tmp_0, value instanceof JsonLiteral ? value : THROW_CCE());
     tmp = Unit_instance;
   }
   return tmp;
 };
-protoOf(JsonPrimitiveSerializer).yq = function (encoder, value) {
-  return this.w1d(encoder, value instanceof JsonPrimitive ? value : THROW_CCE());
+protoOf(JsonPrimitiveSerializer).jr = function (encoder, value) {
+  return this.p1e(encoder, value instanceof JsonPrimitive ? value : THROW_CCE());
 };
-protoOf(JsonPrimitiveSerializer).zq = function (decoder) {
-  var result = asJsonDecoder(decoder).a1d();
+protoOf(JsonPrimitiveSerializer).kr = function (decoder) {
+  var result = asJsonDecoder(decoder).t1d();
   if (!(result instanceof JsonPrimitive))
     throw JsonDecodingException_0(-1, 'Unexpected JSON element, expected JsonPrimitive, had ' + toString(getKClassFromExpression(result)), toString(result));
   return result;
@@ -838,24 +838,24 @@ function JsonPrimitiveSerializer_getInstance() {
 }
 function JsonNullSerializer() {
   JsonNullSerializer_instance = this;
-  this.q1d_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonNull', ENUM_getInstance(), []);
+  this.j1e_1 = buildSerialDescriptor('kotlinx.serialization.json.JsonNull', ENUM_getInstance(), []);
 }
-protoOf(JsonNullSerializer).xq = function () {
-  return this.q1d_1;
+protoOf(JsonNullSerializer).ir = function () {
+  return this.j1e_1;
 };
-protoOf(JsonNullSerializer).x1d = function (encoder, value) {
+protoOf(JsonNullSerializer).q1e = function (encoder, value) {
   verify(encoder);
-  encoder.su();
+  encoder.lv();
 };
-protoOf(JsonNullSerializer).yq = function (encoder, value) {
-  return this.x1d(encoder, value instanceof JsonNull ? value : THROW_CCE());
+protoOf(JsonNullSerializer).jr = function (encoder, value) {
+  return this.q1e(encoder, value instanceof JsonNull ? value : THROW_CCE());
 };
-protoOf(JsonNullSerializer).zq = function (decoder) {
+protoOf(JsonNullSerializer).kr = function (decoder) {
   verify_0(decoder);
-  if (decoder.jt()) {
+  if (decoder.cu()) {
     throw new JsonDecodingException("Expected 'null' literal");
   }
-  decoder.kt();
+  decoder.du();
   return JsonNull_getInstance();
 };
 var JsonNullSerializer_instance;
@@ -866,27 +866,27 @@ function JsonNullSerializer_getInstance() {
 }
 function JsonLiteralSerializer() {
   JsonLiteralSerializer_instance = this;
-  this.r1d_1 = PrimitiveSerialDescriptor('kotlinx.serialization.json.JsonLiteral', STRING_getInstance());
+  this.k1e_1 = PrimitiveSerialDescriptor('kotlinx.serialization.json.JsonLiteral', STRING_getInstance());
 }
-protoOf(JsonLiteralSerializer).xq = function () {
-  return this.r1d_1;
+protoOf(JsonLiteralSerializer).ir = function () {
+  return this.k1e_1;
 };
-protoOf(JsonLiteralSerializer).y1d = function (encoder, value) {
+protoOf(JsonLiteralSerializer).r1e = function (encoder, value) {
   verify(encoder);
-  if (value.l1d_1) {
-    return encoder.bv(value.n1d_1);
+  if (value.e1e_1) {
+    return encoder.uv(value.g1e_1);
   }
-  if (!(value.m1d_1 == null)) {
-    return encoder.dv(value.m1d_1).bv(value.n1d_1);
+  if (!(value.f1e_1 == null)) {
+    return encoder.wv(value.f1e_1).uv(value.g1e_1);
   }
-  var tmp0_safe_receiver = toLongOrNull(value.n1d_1);
+  var tmp0_safe_receiver = toLongOrNull(value.g1e_1);
   if (tmp0_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    return encoder.xu(tmp0_safe_receiver);
+    return encoder.qv(tmp0_safe_receiver);
   }
-  var tmp1_safe_receiver = toULongOrNull(value.n1d_1);
+  var tmp1_safe_receiver = toULongOrNull(value.g1e_1);
   var tmp = tmp1_safe_receiver;
   if ((tmp == null ? null : new ULong(tmp)) == null)
     null;
@@ -894,33 +894,33 @@ protoOf(JsonLiteralSerializer).y1d = function (encoder, value) {
     var tmp_0 = tmp1_safe_receiver;
     // Inline function 'kotlin.let' call
     var it = (tmp_0 == null ? null : new ULong(tmp_0)).n2_1;
-    var tmp_1 = encoder.dv(serializer_0(Companion_getInstance()).xq());
+    var tmp_1 = encoder.wv(serializer_0(Companion_getInstance()).ir());
     // Inline function 'kotlin.ULong.toLong' call
     var tmp$ret$1 = _ULong___get_data__impl__fggpzb(it);
-    tmp_1.xu(tmp$ret$1);
+    tmp_1.qv(tmp$ret$1);
     return Unit_instance;
   }
-  var tmp2_safe_receiver = toDoubleOrNull(value.n1d_1);
+  var tmp2_safe_receiver = toDoubleOrNull(value.g1e_1);
   if (tmp2_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    return encoder.zu(tmp2_safe_receiver);
+    return encoder.sv(tmp2_safe_receiver);
   }
-  var tmp3_safe_receiver = toBooleanStrictOrNull(value.n1d_1);
+  var tmp3_safe_receiver = toBooleanStrictOrNull(value.g1e_1);
   if (tmp3_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    return encoder.tu(tmp3_safe_receiver);
+    return encoder.mv(tmp3_safe_receiver);
   }
-  encoder.bv(value.n1d_1);
+  encoder.uv(value.g1e_1);
 };
-protoOf(JsonLiteralSerializer).yq = function (encoder, value) {
-  return this.y1d(encoder, value instanceof JsonLiteral ? value : THROW_CCE());
+protoOf(JsonLiteralSerializer).jr = function (encoder, value) {
+  return this.r1e(encoder, value instanceof JsonLiteral ? value : THROW_CCE());
 };
-protoOf(JsonLiteralSerializer).zq = function (decoder) {
-  var result = asJsonDecoder(decoder).a1d();
+protoOf(JsonLiteralSerializer).kr = function (decoder) {
+  var result = asJsonDecoder(decoder).t1d();
   if (!(result instanceof JsonLiteral))
     throw JsonDecodingException_0(-1, 'Unexpected JSON element, expected JsonLiteral, had ' + toString(getKClassFromExpression(result)), toString(result));
   return result;
@@ -933,41 +933,41 @@ function JsonLiteralSerializer_getInstance() {
 }
 function JsonObjectDescriptor() {
   JsonObjectDescriptor_instance = this;
-  this.z1d_1 = MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).xq();
-  this.a1e_1 = 'kotlinx.serialization.json.JsonObject';
+  this.s1e_1 = MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).ir();
+  this.t1e_1 = 'kotlinx.serialization.json.JsonObject';
 }
-protoOf(JsonObjectDescriptor).es = function () {
-  return this.a1e_1;
+protoOf(JsonObjectDescriptor).js = function () {
+  return this.t1e_1;
 };
-protoOf(JsonObjectDescriptor).js = function (index) {
-  return this.z1d_1.js(index);
+protoOf(JsonObjectDescriptor).ct = function (index) {
+  return this.s1e_1.ct(index);
 };
-protoOf(JsonObjectDescriptor).ks = function (name) {
-  return this.z1d_1.ks(name);
+protoOf(JsonObjectDescriptor).dt = function (name) {
+  return this.s1e_1.dt(name);
 };
-protoOf(JsonObjectDescriptor).ls = function (index) {
-  return this.z1d_1.ls(index);
+protoOf(JsonObjectDescriptor).et = function (index) {
+  return this.s1e_1.et(index);
 };
-protoOf(JsonObjectDescriptor).ms = function (index) {
-  return this.z1d_1.ms(index);
+protoOf(JsonObjectDescriptor).ft = function (index) {
+  return this.s1e_1.ft(index);
 };
-protoOf(JsonObjectDescriptor).ns = function (index) {
-  return this.z1d_1.ns(index);
+protoOf(JsonObjectDescriptor).gt = function (index) {
+  return this.s1e_1.gt(index);
 };
-protoOf(JsonObjectDescriptor).fs = function () {
-  return this.z1d_1.fs();
+protoOf(JsonObjectDescriptor).ys = function () {
+  return this.s1e_1.ys();
 };
-protoOf(JsonObjectDescriptor).xr = function () {
-  return this.z1d_1.xr();
+protoOf(JsonObjectDescriptor).rs = function () {
+  return this.s1e_1.rs();
 };
-protoOf(JsonObjectDescriptor).gs = function () {
-  return this.z1d_1.gs();
+protoOf(JsonObjectDescriptor).zs = function () {
+  return this.s1e_1.zs();
 };
-protoOf(JsonObjectDescriptor).hs = function () {
-  return this.z1d_1.hs();
+protoOf(JsonObjectDescriptor).at = function () {
+  return this.s1e_1.at();
 };
-protoOf(JsonObjectDescriptor).is = function () {
-  return this.z1d_1.is();
+protoOf(JsonObjectDescriptor).bt = function () {
+  return this.s1e_1.bt();
 };
 var JsonObjectDescriptor_instance;
 function JsonObjectDescriptor_getInstance() {
@@ -977,21 +977,21 @@ function JsonObjectDescriptor_getInstance() {
 }
 function JsonObjectSerializer() {
   JsonObjectSerializer_instance = this;
-  this.s1d_1 = JsonObjectDescriptor_getInstance();
+  this.l1e_1 = JsonObjectDescriptor_getInstance();
 }
-protoOf(JsonObjectSerializer).xq = function () {
-  return this.s1d_1;
+protoOf(JsonObjectSerializer).ir = function () {
+  return this.l1e_1;
 };
-protoOf(JsonObjectSerializer).b1e = function (encoder, value) {
+protoOf(JsonObjectSerializer).u1e = function (encoder, value) {
   verify(encoder);
-  MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).yq(encoder, value);
+  MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).jr(encoder, value);
 };
-protoOf(JsonObjectSerializer).yq = function (encoder, value) {
-  return this.b1e(encoder, value instanceof JsonObject ? value : THROW_CCE());
+protoOf(JsonObjectSerializer).jr = function (encoder, value) {
+  return this.u1e(encoder, value instanceof JsonObject ? value : THROW_CCE());
 };
-protoOf(JsonObjectSerializer).zq = function (decoder) {
+protoOf(JsonObjectSerializer).kr = function (decoder) {
   verify_0(decoder);
-  return new JsonObject(MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).zq(decoder));
+  return new JsonObject(MapSerializer(serializer(StringCompanionObject_instance), JsonElementSerializer_getInstance()).kr(decoder));
 };
 var JsonObjectSerializer_instance;
 function JsonObjectSerializer_getInstance() {
@@ -1001,41 +1001,41 @@ function JsonObjectSerializer_getInstance() {
 }
 function JsonArrayDescriptor() {
   JsonArrayDescriptor_instance = this;
-  this.c1e_1 = ListSerializer(JsonElementSerializer_getInstance()).xq();
-  this.d1e_1 = 'kotlinx.serialization.json.JsonArray';
+  this.v1e_1 = ListSerializer(JsonElementSerializer_getInstance()).ir();
+  this.w1e_1 = 'kotlinx.serialization.json.JsonArray';
 }
-protoOf(JsonArrayDescriptor).es = function () {
-  return this.d1e_1;
+protoOf(JsonArrayDescriptor).js = function () {
+  return this.w1e_1;
 };
-protoOf(JsonArrayDescriptor).js = function (index) {
-  return this.c1e_1.js(index);
+protoOf(JsonArrayDescriptor).ct = function (index) {
+  return this.v1e_1.ct(index);
 };
-protoOf(JsonArrayDescriptor).ks = function (name) {
-  return this.c1e_1.ks(name);
+protoOf(JsonArrayDescriptor).dt = function (name) {
+  return this.v1e_1.dt(name);
 };
-protoOf(JsonArrayDescriptor).ls = function (index) {
-  return this.c1e_1.ls(index);
+protoOf(JsonArrayDescriptor).et = function (index) {
+  return this.v1e_1.et(index);
 };
-protoOf(JsonArrayDescriptor).ms = function (index) {
-  return this.c1e_1.ms(index);
+protoOf(JsonArrayDescriptor).ft = function (index) {
+  return this.v1e_1.ft(index);
 };
-protoOf(JsonArrayDescriptor).ns = function (index) {
-  return this.c1e_1.ns(index);
+protoOf(JsonArrayDescriptor).gt = function (index) {
+  return this.v1e_1.gt(index);
 };
-protoOf(JsonArrayDescriptor).fs = function () {
-  return this.c1e_1.fs();
+protoOf(JsonArrayDescriptor).ys = function () {
+  return this.v1e_1.ys();
 };
-protoOf(JsonArrayDescriptor).xr = function () {
-  return this.c1e_1.xr();
+protoOf(JsonArrayDescriptor).rs = function () {
+  return this.v1e_1.rs();
 };
-protoOf(JsonArrayDescriptor).gs = function () {
-  return this.c1e_1.gs();
+protoOf(JsonArrayDescriptor).zs = function () {
+  return this.v1e_1.zs();
 };
-protoOf(JsonArrayDescriptor).hs = function () {
-  return this.c1e_1.hs();
+protoOf(JsonArrayDescriptor).at = function () {
+  return this.v1e_1.at();
 };
-protoOf(JsonArrayDescriptor).is = function () {
-  return this.c1e_1.is();
+protoOf(JsonArrayDescriptor).bt = function () {
+  return this.v1e_1.bt();
 };
 var JsonArrayDescriptor_instance;
 function JsonArrayDescriptor_getInstance() {
@@ -1045,21 +1045,21 @@ function JsonArrayDescriptor_getInstance() {
 }
 function JsonArraySerializer() {
   JsonArraySerializer_instance = this;
-  this.t1d_1 = JsonArrayDescriptor_getInstance();
+  this.m1e_1 = JsonArrayDescriptor_getInstance();
 }
-protoOf(JsonArraySerializer).xq = function () {
-  return this.t1d_1;
+protoOf(JsonArraySerializer).ir = function () {
+  return this.m1e_1;
 };
-protoOf(JsonArraySerializer).e1e = function (encoder, value) {
+protoOf(JsonArraySerializer).x1e = function (encoder, value) {
   verify(encoder);
-  ListSerializer(JsonElementSerializer_getInstance()).yq(encoder, value);
+  ListSerializer(JsonElementSerializer_getInstance()).jr(encoder, value);
 };
-protoOf(JsonArraySerializer).yq = function (encoder, value) {
-  return this.e1e(encoder, value instanceof JsonArray ? value : THROW_CCE());
+protoOf(JsonArraySerializer).jr = function (encoder, value) {
+  return this.x1e(encoder, value instanceof JsonArray ? value : THROW_CCE());
 };
-protoOf(JsonArraySerializer).zq = function (decoder) {
+protoOf(JsonArraySerializer).kr = function (decoder) {
   verify_0(decoder);
-  return new JsonArray(ListSerializer(JsonElementSerializer_getInstance()).zq(decoder));
+  return new JsonArray(ListSerializer(JsonElementSerializer_getInstance()).kr(decoder));
 };
 var JsonArraySerializer_instance;
 function JsonArraySerializer_getInstance() {
@@ -1094,7 +1094,7 @@ function asJsonEncoder(_this__u8e3s4) {
   return tmp;
 }
 function _get_original__l7ku1m($this) {
-  var tmp0 = $this.f1e_1;
+  var tmp0 = $this.y1e_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('original', 1, tmp, defer$o$_get_original_$ref_3cje7k(), null);
@@ -1106,184 +1106,184 @@ function defer$o$_get_original_$ref_3cje7k() {
   };
 }
 function defer$1($deferred) {
-  this.f1e_1 = lazy($deferred);
+  this.y1e_1 = lazy($deferred);
 }
-protoOf(defer$1).es = function () {
-  return _get_original__l7ku1m(this).es();
+protoOf(defer$1).js = function () {
+  return _get_original__l7ku1m(this).js();
 };
-protoOf(defer$1).fs = function () {
-  return _get_original__l7ku1m(this).fs();
+protoOf(defer$1).ys = function () {
+  return _get_original__l7ku1m(this).ys();
 };
-protoOf(defer$1).hs = function () {
-  return _get_original__l7ku1m(this).hs();
+protoOf(defer$1).at = function () {
+  return _get_original__l7ku1m(this).at();
 };
-protoOf(defer$1).js = function (index) {
-  return _get_original__l7ku1m(this).js(index);
+protoOf(defer$1).ct = function (index) {
+  return _get_original__l7ku1m(this).ct(index);
 };
-protoOf(defer$1).ks = function (name) {
-  return _get_original__l7ku1m(this).ks(name);
+protoOf(defer$1).dt = function (name) {
+  return _get_original__l7ku1m(this).dt(name);
 };
-protoOf(defer$1).ls = function (index) {
-  return _get_original__l7ku1m(this).ls(index);
+protoOf(defer$1).et = function (index) {
+  return _get_original__l7ku1m(this).et(index);
 };
-protoOf(defer$1).ms = function (index) {
-  return _get_original__l7ku1m(this).ms(index);
+protoOf(defer$1).ft = function (index) {
+  return _get_original__l7ku1m(this).ft(index);
 };
-protoOf(defer$1).ns = function (index) {
-  return _get_original__l7ku1m(this).ns(index);
+protoOf(defer$1).gt = function (index) {
+  return _get_original__l7ku1m(this).gt(index);
 };
 function JsonEncoder() {
 }
 function Composer(writer) {
-  this.g1e_1 = writer;
-  this.h1e_1 = true;
+  this.z1e_1 = writer;
+  this.a1f_1 = true;
 }
-protoOf(Composer).i1e = function () {
-  this.h1e_1 = true;
+protoOf(Composer).b1f = function () {
+  this.a1f_1 = true;
 };
-protoOf(Composer).j1e = function () {
+protoOf(Composer).c1f = function () {
   return Unit_instance;
 };
-protoOf(Composer).k1e = function () {
-  this.h1e_1 = false;
+protoOf(Composer).d1f = function () {
+  this.a1f_1 = false;
 };
-protoOf(Composer).l1e = function () {
-  this.h1e_1 = false;
+protoOf(Composer).e1f = function () {
+  this.a1f_1 = false;
 };
-protoOf(Composer).m1e = function () {
+protoOf(Composer).f1f = function () {
   return Unit_instance;
 };
-protoOf(Composer).n1e = function (v) {
-  return this.g1e_1.o1e(v);
+protoOf(Composer).g1f = function (v) {
+  return this.z1e_1.h1f(v);
 };
-protoOf(Composer).p1e = function (v) {
-  return this.g1e_1.q1e(v);
+protoOf(Composer).i1f = function (v) {
+  return this.z1e_1.j1f(v);
 };
-protoOf(Composer).r1e = function (v) {
-  return this.g1e_1.q1e(v.toString());
+protoOf(Composer).k1f = function (v) {
+  return this.z1e_1.j1f(v.toString());
 };
-protoOf(Composer).s1e = function (v) {
-  return this.g1e_1.q1e(v.toString());
+protoOf(Composer).l1f = function (v) {
+  return this.z1e_1.j1f(v.toString());
 };
-protoOf(Composer).t1e = function (v) {
-  return this.g1e_1.u1e(fromInt(v));
+protoOf(Composer).m1f = function (v) {
+  return this.z1e_1.n1f(fromInt(v));
 };
-protoOf(Composer).v1e = function (v) {
-  return this.g1e_1.u1e(fromInt(v));
+protoOf(Composer).o1f = function (v) {
+  return this.z1e_1.n1f(fromInt(v));
 };
-protoOf(Composer).w1e = function (v) {
-  return this.g1e_1.u1e(fromInt(v));
+protoOf(Composer).p1f = function (v) {
+  return this.z1e_1.n1f(fromInt(v));
 };
-protoOf(Composer).x1e = function (v) {
-  return this.g1e_1.u1e(v);
+protoOf(Composer).q1f = function (v) {
+  return this.z1e_1.n1f(v);
 };
-protoOf(Composer).y1e = function (v) {
-  return this.g1e_1.q1e(v.toString());
+protoOf(Composer).r1f = function (v) {
+  return this.z1e_1.j1f(v.toString());
 };
-protoOf(Composer).z1e = function (value) {
-  return this.g1e_1.a1f(value);
+protoOf(Composer).s1f = function (value) {
+  return this.z1e_1.t1f(value);
 };
 function Composer_0(sb, json) {
-  return json.v1a_1.m1c_1 ? new ComposerWithPrettyPrint(sb, json) : new Composer(sb);
+  return json.o1b_1.f1d_1 ? new ComposerWithPrettyPrint(sb, json) : new Composer(sb);
 }
 function ComposerForUnsignedNumbers(writer, forceQuoting) {
   Composer.call(this, writer);
-  this.d1f_1 = forceQuoting;
+  this.w1f_1 = forceQuoting;
 }
-protoOf(ComposerForUnsignedNumbers).w1e = function (v) {
-  if (this.d1f_1) {
+protoOf(ComposerForUnsignedNumbers).p1f = function (v) {
+  if (this.w1f_1) {
     // Inline function 'kotlin.toUInt' call
     var tmp$ret$0 = _UInt___init__impl__l7qpdl(v);
-    this.z1e(UInt__toString_impl_dbgl21(tmp$ret$0));
+    this.s1f(UInt__toString_impl_dbgl21(tmp$ret$0));
   } else {
     // Inline function 'kotlin.toUInt' call
     var tmp$ret$1 = _UInt___init__impl__l7qpdl(v);
-    this.p1e(UInt__toString_impl_dbgl21(tmp$ret$1));
+    this.i1f(UInt__toString_impl_dbgl21(tmp$ret$1));
   }
 };
-protoOf(ComposerForUnsignedNumbers).x1e = function (v) {
-  if (this.d1f_1) {
+protoOf(ComposerForUnsignedNumbers).q1f = function (v) {
+  if (this.w1f_1) {
     // Inline function 'kotlin.toULong' call
     var tmp$ret$0 = _ULong___init__impl__c78o9k(v);
-    this.z1e(ULong__toString_impl_f9au7k(tmp$ret$0));
+    this.s1f(ULong__toString_impl_f9au7k(tmp$ret$0));
   } else {
     // Inline function 'kotlin.toULong' call
     var tmp$ret$1 = _ULong___init__impl__c78o9k(v);
-    this.p1e(ULong__toString_impl_f9au7k(tmp$ret$1));
+    this.i1f(ULong__toString_impl_f9au7k(tmp$ret$1));
   }
 };
-protoOf(ComposerForUnsignedNumbers).t1e = function (v) {
-  if (this.d1f_1) {
+protoOf(ComposerForUnsignedNumbers).m1f = function (v) {
+  if (this.w1f_1) {
     // Inline function 'kotlin.toUByte' call
     var tmp$ret$0 = _UByte___init__impl__g9hnc4(v);
-    this.z1e(UByte__toString_impl_v72jg(tmp$ret$0));
+    this.s1f(UByte__toString_impl_v72jg(tmp$ret$0));
   } else {
     // Inline function 'kotlin.toUByte' call
     var tmp$ret$1 = _UByte___init__impl__g9hnc4(v);
-    this.p1e(UByte__toString_impl_v72jg(tmp$ret$1));
+    this.i1f(UByte__toString_impl_v72jg(tmp$ret$1));
   }
 };
-protoOf(ComposerForUnsignedNumbers).v1e = function (v) {
-  if (this.d1f_1) {
+protoOf(ComposerForUnsignedNumbers).o1f = function (v) {
+  if (this.w1f_1) {
     // Inline function 'kotlin.toUShort' call
     var tmp$ret$0 = _UShort___init__impl__jigrne(v);
-    this.z1e(UShort__toString_impl_edaoee(tmp$ret$0));
+    this.s1f(UShort__toString_impl_edaoee(tmp$ret$0));
   } else {
     // Inline function 'kotlin.toUShort' call
     var tmp$ret$1 = _UShort___init__impl__jigrne(v);
-    this.p1e(UShort__toString_impl_edaoee(tmp$ret$1));
+    this.i1f(UShort__toString_impl_edaoee(tmp$ret$1));
   }
 };
 function ComposerForUnquotedLiterals(writer, forceQuoting) {
   Composer.call(this, writer);
-  this.g1f_1 = forceQuoting;
+  this.z1f_1 = forceQuoting;
 }
-protoOf(ComposerForUnquotedLiterals).z1e = function (value) {
-  if (this.g1f_1) {
-    protoOf(Composer).z1e.call(this, value);
+protoOf(ComposerForUnquotedLiterals).s1f = function (value) {
+  if (this.z1f_1) {
+    protoOf(Composer).s1f.call(this, value);
   } else {
-    protoOf(Composer).p1e.call(this, value);
+    protoOf(Composer).i1f.call(this, value);
   }
 };
 function ComposerWithPrettyPrint(writer, json) {
   Composer.call(this, writer);
-  this.j1f_1 = json;
-  this.k1f_1 = 0;
+  this.c1g_1 = json;
+  this.d1g_1 = 0;
 }
-protoOf(ComposerWithPrettyPrint).i1e = function () {
-  this.h1e_1 = true;
-  this.k1f_1 = this.k1f_1 + 1 | 0;
+protoOf(ComposerWithPrettyPrint).b1f = function () {
+  this.a1f_1 = true;
+  this.d1g_1 = this.d1g_1 + 1 | 0;
 };
-protoOf(ComposerWithPrettyPrint).j1e = function () {
-  this.k1f_1 = this.k1f_1 - 1 | 0;
+protoOf(ComposerWithPrettyPrint).c1f = function () {
+  this.d1g_1 = this.d1g_1 - 1 | 0;
 };
-protoOf(ComposerWithPrettyPrint).k1e = function () {
-  this.h1e_1 = false;
-  this.p1e('\n');
+protoOf(ComposerWithPrettyPrint).d1f = function () {
+  this.a1f_1 = false;
+  this.i1f('\n');
   // Inline function 'kotlin.repeat' call
-  var times = this.k1f_1;
+  var times = this.d1g_1;
   var inductionVariable = 0;
   if (inductionVariable < times)
     do {
       var index = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      this.p1e(this.j1f_1.v1a_1.o1c_1);
+      this.i1f(this.c1g_1.o1b_1.h1d_1);
     }
      while (inductionVariable < times);
 };
-protoOf(ComposerWithPrettyPrint).l1e = function () {
-  if (this.h1e_1)
-    this.h1e_1 = false;
+protoOf(ComposerWithPrettyPrint).e1f = function () {
+  if (this.a1f_1)
+    this.a1f_1 = false;
   else {
-    this.k1e();
+    this.d1f();
   }
 };
-protoOf(ComposerWithPrettyPrint).m1e = function () {
-  this.n1e(_Char___init__impl__6a9atx(32));
+protoOf(ComposerWithPrettyPrint).f1f = function () {
+  this.g1f(_Char___init__impl__6a9atx(32));
 };
 function readIfAbsent($this, descriptor, index) {
-  $this.m1f_1 = (!descriptor.ns(index) && descriptor.ms(index).xr());
-  return $this.m1f_1;
+  $this.f1g_1 = (!descriptor.gt(index) && descriptor.ft(index).rs());
+  return $this.f1g_1;
 }
 function JsonElementMarker$readIfAbsent$ref(p0) {
   var l = function (_this__u8e3s4, p0_0) {
@@ -1295,14 +1295,14 @@ function JsonElementMarker$readIfAbsent$ref(p0) {
 }
 function JsonElementMarker(descriptor) {
   var tmp = this;
-  tmp.l1f_1 = new ElementMarker(descriptor, JsonElementMarker$readIfAbsent$ref(this));
-  this.m1f_1 = false;
+  tmp.e1g_1 = new ElementMarker(descriptor, JsonElementMarker$readIfAbsent$ref(this));
+  this.f1g_1 = false;
 }
-protoOf(JsonElementMarker).n1f = function (index) {
-  this.l1f_1.c10(index);
+protoOf(JsonElementMarker).g1g = function (index) {
+  this.e1g_1.v10(index);
 };
-protoOf(JsonElementMarker).o1f = function () {
-  return this.l1f_1.d10();
+protoOf(JsonElementMarker).h1g = function () {
+  return this.e1g_1.w10();
 };
 function JsonDecodingException(message) {
   JsonException.call(this, message);
@@ -1341,10 +1341,10 @@ function minify(_this__u8e3s4, offset) {
 }
 function invalidTrailingComma(_this__u8e3s4, entity) {
   entity = entity === VOID ? 'object' : entity;
-  _this__u8e3s4.p1f('Trailing comma before the end of JSON ' + entity, _this__u8e3s4.k1b_1 - 1 | 0, "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingComma = true' in 'Json {}' builder to support them.");
+  _this__u8e3s4.i1g('Trailing comma before the end of JSON ' + entity, _this__u8e3s4.d1c_1 - 1 | 0, "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingComma = true' in 'Json {}' builder to support them.");
 }
 function throwInvalidFloatingPointDecoded(_this__u8e3s4, result) {
-  _this__u8e3s4.q1f('Unexpected special floating-point value ' + toString(result) + '. By default, ' + 'non-finite floating point values are prohibited because they do not conform JSON specification', VOID, "It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'");
+  _this__u8e3s4.j1g('Unexpected special floating-point value ' + toString(result) + '. By default, ' + 'non-finite floating point values are prohibited because they do not conform JSON specification', VOID, "It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'");
 }
 function JsonEncodingException(message) {
   JsonException.call(this, message);
@@ -1357,7 +1357,7 @@ function InvalidFloatingPointDecoded(value, key, output) {
   return JsonDecodingException_1(-1, unexpectedFpErrorMessage(value, key, output));
 }
 function InvalidKeyKindException(keyDescriptor) {
-  return new JsonEncodingException("Value of type '" + keyDescriptor.es() + "' can't be used in JSON as a key in the map. " + ("It should have either primitive or enum kind, but its kind is '" + keyDescriptor.fs().toString() + "'.\n") + "Use 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+  return new JsonEncodingException("Value of type '" + keyDescriptor.js() + "' can't be used in JSON as a key in the map. " + ("It should have either primitive or enum kind, but its kind is '" + keyDescriptor.ys().toString() + "'.\n") + "Use 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
 }
 function unexpectedFpErrorMessage(value, key, output) {
   return 'Unexpected special floating-point value ' + toString(value) + ' with key ' + key + '. By default, ' + "non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\n" + ('Current output: ' + toString(minify(output)));
@@ -1375,10 +1375,10 @@ var JsonSerializationNamesKey;
 function ignoreUnknownKeys(_this__u8e3s4, json) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
   var tmp;
-  if (json.v1a_1.j1c_1) {
+  if (json.o1b_1.c1d_1) {
     tmp = true;
   } else {
-    var tmp0 = _this__u8e3s4.is();
+    var tmp0 = _this__u8e3s4.bt();
     var tmp$ret$0;
     $l$block_0: {
       // Inline function 'kotlin.collections.any' call
@@ -1417,10 +1417,10 @@ function getJsonNameIndex(_this__u8e3s4, json, name) {
   var strategy = namingStrategy(_this__u8e3s4, json);
   if (!(strategy == null))
     return getJsonNameIndexSlowPath(_this__u8e3s4, json, name);
-  var index = _this__u8e3s4.ks(name);
+  var index = _this__u8e3s4.dt(name);
   if (!(index === -3))
     return index;
-  if (!json.v1a_1.t1c_1)
+  if (!json.o1b_1.m1d_1)
     return index;
   return getJsonNameIndexSlowPath(_this__u8e3s4, json, name);
 }
@@ -1429,27 +1429,27 @@ function getJsonNameIndexOrThrow(_this__u8e3s4, json, name, suffix) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
   var index = getJsonNameIndex(_this__u8e3s4, json, name);
   if (index === -3)
-    throw SerializationException_init_$Create$(_this__u8e3s4.es() + " does not contain element with name '" + name + "'" + suffix);
+    throw SerializationException_init_$Create$(_this__u8e3s4.js() + " does not contain element with name '" + name + "'" + suffix);
   return index;
 }
 function getJsonElementName(_this__u8e3s4, json, index) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
   var strategy = namingStrategy(_this__u8e3s4, json);
-  return strategy == null ? _this__u8e3s4.js(index) : serializationNamesIndices(_this__u8e3s4, json, strategy)[index];
+  return strategy == null ? _this__u8e3s4.ct(index) : serializationNamesIndices(_this__u8e3s4, json, strategy)[index];
 }
 function namingStrategy(_this__u8e3s4, json) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
-  return equals(_this__u8e3s4.fs(), CLASS_getInstance()) ? json.v1a_1.u1c_1 : null;
+  return equals(_this__u8e3s4.ys(), CLASS_getInstance()) ? json.o1b_1.n1d_1 : null;
 }
 function deserializationNamesMap(_this__u8e3s4, descriptor) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
   var tmp = get_schemaCache(_this__u8e3s4);
   var tmp_0 = get_JsonDeserializationNamesKey();
-  return tmp.s1f(descriptor, tmp_0, deserializationNamesMap$lambda(descriptor, _this__u8e3s4));
+  return tmp.l1g(descriptor, tmp_0, deserializationNamesMap$lambda(descriptor, _this__u8e3s4));
 }
 function decodeCaseInsensitive(_this__u8e3s4, descriptor) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
-  return _this__u8e3s4.v1a_1.v1c_1 && equals(descriptor.fs(), ENUM_getInstance());
+  return _this__u8e3s4.o1b_1.o1d_1 && equals(descriptor.ys(), ENUM_getInstance());
 }
 function getJsonNameIndexSlowPath(_this__u8e3s4, json, name) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
@@ -1460,7 +1460,7 @@ function serializationNamesIndices(_this__u8e3s4, json, strategy) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
   var tmp = get_schemaCache(json);
   var tmp_0 = get_JsonSerializationNamesKey();
-  return tmp.s1f(_this__u8e3s4, tmp_0, serializationNamesIndices$lambda(_this__u8e3s4, strategy));
+  return tmp.l1g(_this__u8e3s4, tmp_0, serializationNamesIndices$lambda(_this__u8e3s4, strategy));
 }
 function buildDeserializationNamesMap(_this__u8e3s4, json) {
   _init_properties_JsonNamesMap_kt__cbbp0k();
@@ -1469,24 +1469,24 @@ function buildDeserializationNamesMap(_this__u8e3s4, json) {
   var useLowercaseEnums = decodeCaseInsensitive(json, _this__u8e3s4);
   var strategyForClasses = namingStrategy(_this__u8e3s4, json);
   var inductionVariable = 0;
-  var last = _this__u8e3s4.hs();
+  var last = _this__u8e3s4.at();
   if (inductionVariable < last)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       // Inline function 'kotlin.collections.filterIsInstance' call
-      var tmp0 = _this__u8e3s4.ls(i);
+      var tmp0 = _this__u8e3s4.et(i);
       // Inline function 'kotlin.collections.filterIsInstanceTo' call
       var destination = ArrayList_init_$Create$();
       var _iterator__ex2g4s = tmp0.v();
       while (_iterator__ex2g4s.f()) {
         var element = _iterator__ex2g4s.e();
         if (element instanceof JsonNames) {
-          destination.b1(element);
+          destination.e1(element);
         }
       }
       var tmp0_safe_receiver = singleOrNull(destination);
-      var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.t1f_1;
+      var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.m1g_1;
       if (tmp1_safe_receiver == null)
         null;
       else {
@@ -1511,9 +1511,9 @@ function buildDeserializationNamesMap(_this__u8e3s4, json) {
       if (useLowercaseEnums) {
         // Inline function 'kotlin.text.lowercase' call
         // Inline function 'kotlin.js.asDynamic' call
-        tmp_0 = _this__u8e3s4.js(i).toLowerCase();
+        tmp_0 = _this__u8e3s4.ct(i).toLowerCase();
       } else if (!(strategyForClasses == null)) {
-        tmp_0 = strategyForClasses.u1f(_this__u8e3s4, i, _this__u8e3s4.js(i));
+        tmp_0 = strategyForClasses.n1g(_this__u8e3s4, i, _this__u8e3s4.ct(i));
       } else {
         tmp_0 = null;
       }
@@ -1543,24 +1543,24 @@ function deserializationNamesMap$lambda($descriptor, $this_deserializationNamesM
 function serializationNamesIndices$lambda($this_serializationNamesIndices, $strategy) {
   return function () {
     var tmp = 0;
-    var tmp_0 = $this_serializationNamesIndices.hs();
+    var tmp_0 = $this_serializationNamesIndices.at();
     // Inline function 'kotlin.arrayOfNulls' call
     var tmp_1 = Array(tmp_0);
     while (tmp < tmp_0) {
       var tmp_2 = tmp;
-      var baseName = $this_serializationNamesIndices.js(tmp_2);
-      tmp_1[tmp_2] = $strategy.u1f($this_serializationNamesIndices, tmp_2, baseName);
+      var baseName = $this_serializationNamesIndices.ct(tmp_2);
+      tmp_1[tmp_2] = $strategy.n1g($this_serializationNamesIndices, tmp_2, baseName);
       tmp = tmp + 1 | 0;
     }
     return tmp_1;
   };
 }
 function buildDeserializationNamesMap$putOrThrow(_this__u8e3s4, $this_buildDeserializationNamesMap, name, index) {
-  var entity = equals($this_buildDeserializationNamesMap.fs(), ENUM_getInstance()) ? 'enum value' : 'property';
+  var entity = equals($this_buildDeserializationNamesMap.ys(), ENUM_getInstance()) ? 'enum value' : 'property';
   // Inline function 'kotlin.collections.contains' call
   // Inline function 'kotlin.collections.containsKey' call
   if ((isInterface(_this__u8e3s4, KtMap) ? _this__u8e3s4 : THROW_CCE()).k3(name)) {
-    throw new JsonException("The suggested name '" + name + "' for " + entity + ' ' + $this_buildDeserializationNamesMap.js(index) + ' is already one of the names for ' + entity + ' ' + ($this_buildDeserializationNamesMap.js(getValue(_this__u8e3s4, name)) + ' in ' + toString($this_buildDeserializationNamesMap)));
+    throw new JsonException("The suggested name '" + name + "' for " + entity + ' ' + $this_buildDeserializationNamesMap.ct(index) + ' is already one of the names for ' + entity + ' ' + ($this_buildDeserializationNamesMap.ct(getValue(_this__u8e3s4, name)) + ' in ' + toString($this_buildDeserializationNamesMap)));
   }
   // Inline function 'kotlin.collections.set' call
   _this__u8e3s4.e3(name, index);
@@ -1580,8 +1580,8 @@ function Tombstone_getInstance() {
   return Tombstone_instance;
 }
 function resize($this) {
-  var newSize = imul($this.x1f_1, 2);
-  $this.v1f_1 = copyOf($this.v1f_1, newSize);
+  var newSize = imul($this.q1g_1, 2);
+  $this.o1g_1 = copyOf($this.o1g_1, newSize);
   var tmp = 0;
   var tmp_0 = new Int32Array(newSize);
   while (tmp < newSize) {
@@ -1590,7 +1590,7 @@ function resize($this) {
   }
   var newIndices = tmp_0;
   // Inline function 'kotlin.collections.copyInto' call
-  var this_0 = $this.w1f_1;
+  var this_0 = $this.p1g_1;
   var endIndex = this_0.length;
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
@@ -1598,12 +1598,12 @@ function resize($this) {
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   arrayCopy(tmp_1, newIndices, 0, 0, endIndex);
-  $this.w1f_1 = newIndices;
+  $this.p1g_1 = newIndices;
 }
 function JsonPath() {
   var tmp = this;
   // Inline function 'kotlin.arrayOfNulls' call
-  tmp.v1f_1 = Array(8);
+  tmp.o1g_1 = Array(8);
   var tmp_0 = this;
   var tmp_1 = 0;
   var tmp_2 = new Int32Array(8);
@@ -1611,74 +1611,74 @@ function JsonPath() {
     tmp_2[tmp_1] = -1;
     tmp_1 = tmp_1 + 1 | 0;
   }
-  tmp_0.w1f_1 = tmp_2;
-  this.x1f_1 = -1;
+  tmp_0.p1g_1 = tmp_2;
+  this.q1g_1 = -1;
 }
-protoOf(JsonPath).y1f = function (sd) {
-  this.x1f_1 = this.x1f_1 + 1 | 0;
-  var depth = this.x1f_1;
-  if (depth === this.v1f_1.length) {
+protoOf(JsonPath).r1g = function (sd) {
+  this.q1g_1 = this.q1g_1 + 1 | 0;
+  var depth = this.q1g_1;
+  if (depth === this.o1g_1.length) {
     resize(this);
   }
-  this.v1f_1[depth] = sd;
+  this.o1g_1[depth] = sd;
 };
-protoOf(JsonPath).z1f = function (index) {
-  this.w1f_1[this.x1f_1] = index;
+protoOf(JsonPath).s1g = function (index) {
+  this.p1g_1[this.q1g_1] = index;
 };
-protoOf(JsonPath).a1g = function (key) {
+protoOf(JsonPath).t1g = function (key) {
   var tmp;
-  if (!(this.w1f_1[this.x1f_1] === -2)) {
-    this.x1f_1 = this.x1f_1 + 1 | 0;
-    tmp = this.x1f_1 === this.v1f_1.length;
+  if (!(this.p1g_1[this.q1g_1] === -2)) {
+    this.q1g_1 = this.q1g_1 + 1 | 0;
+    tmp = this.q1g_1 === this.o1g_1.length;
   } else {
     tmp = false;
   }
   if (tmp) {
     resize(this);
   }
-  this.v1f_1[this.x1f_1] = key;
-  this.w1f_1[this.x1f_1] = -2;
+  this.o1g_1[this.q1g_1] = key;
+  this.p1g_1[this.q1g_1] = -2;
 };
-protoOf(JsonPath).b1g = function () {
-  if (this.w1f_1[this.x1f_1] === -2) {
-    this.v1f_1[this.x1f_1] = Tombstone_instance;
+protoOf(JsonPath).u1g = function () {
+  if (this.p1g_1[this.q1g_1] === -2) {
+    this.o1g_1[this.q1g_1] = Tombstone_instance;
   }
 };
-protoOf(JsonPath).c1g = function () {
-  var depth = this.x1f_1;
-  if (this.w1f_1[depth] === -2) {
-    this.w1f_1[depth] = -1;
-    this.x1f_1 = this.x1f_1 - 1 | 0;
+protoOf(JsonPath).v1g = function () {
+  var depth = this.q1g_1;
+  if (this.p1g_1[depth] === -2) {
+    this.p1g_1[depth] = -1;
+    this.q1g_1 = this.q1g_1 - 1 | 0;
   }
-  if (!(this.x1f_1 === -1)) {
-    this.x1f_1 = this.x1f_1 - 1 | 0;
+  if (!(this.q1g_1 === -1)) {
+    this.q1g_1 = this.q1g_1 - 1 | 0;
   }
 };
-protoOf(JsonPath).d1g = function () {
+protoOf(JsonPath).w1g = function () {
   // Inline function 'kotlin.text.buildString' call
   // Inline function 'kotlin.apply' call
   var this_0 = StringBuilder_init_$Create$();
   this_0.s('$');
   // Inline function 'kotlin.repeat' call
-  var times = this.x1f_1 + 1 | 0;
+  var times = this.q1g_1 + 1 | 0;
   var inductionVariable = 0;
   if (inductionVariable < times)
     do {
       var index = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var element = this.v1f_1[index];
+      var element = this.o1g_1[index];
       if (!(element == null) ? isInterface(element, SerialDescriptor) : false) {
-        if (equals(element.fs(), LIST_getInstance())) {
-          if (!(this.w1f_1[index] === -1)) {
+        if (equals(element.ys(), LIST_getInstance())) {
+          if (!(this.p1g_1[index] === -1)) {
             this_0.s('[');
-            this_0.yd(this.w1f_1[index]);
+            this_0.zd(this.p1g_1[index]);
             this_0.s(']');
           }
         } else {
-          var idx = this.w1f_1[index];
+          var idx = this.p1g_1[index];
           if (idx >= 0) {
             this_0.s('.');
-            this_0.s(element.js(idx));
+            this_0.s(element.ct(idx));
           }
         }
       } else {
@@ -1695,10 +1695,10 @@ protoOf(JsonPath).d1g = function () {
   return this_0.toString();
 };
 protoOf(JsonPath).toString = function () {
-  return this.d1g();
+  return this.w1g();
 };
 function checkKind($this, descriptor, actualClass) {
-  var kind = descriptor.fs();
+  var kind = descriptor.ys();
   var tmp;
   if (kind instanceof PolymorphicKind) {
     tmp = true;
@@ -1708,9 +1708,9 @@ function checkKind($this, descriptor, actualClass) {
   if (tmp) {
     throw IllegalArgumentException_init_$Create$('Serializer for ' + actualClass.q() + " can't be registered as a subclass for polymorphic serialization " + ('because its kind ' + kind.toString() + ' is not concrete. To work with multiple hierarchies, register it as a base class.'));
   }
-  if ($this.f1g_1)
+  if ($this.y1g_1)
     return Unit_instance;
-  if (!$this.g1g_1)
+  if (!$this.z1g_1)
     return Unit_instance;
   var tmp_0;
   var tmp_1;
@@ -1730,35 +1730,35 @@ function checkKind($this, descriptor, actualClass) {
 }
 function checkDiscriminatorCollisions($this, descriptor, actualClass) {
   var inductionVariable = 0;
-  var last = descriptor.hs();
+  var last = descriptor.at();
   if (inductionVariable < last)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var name = descriptor.js(i);
-      if (name === $this.e1g_1) {
+      var name = descriptor.ct(i);
+      if (name === $this.x1g_1) {
         throw IllegalArgumentException_init_$Create$('Polymorphic serializer for ' + toString(actualClass) + " has property '" + name + "' that conflicts " + 'with JSON class discriminator. You can either change class discriminator in JsonConfiguration, rename property with @SerialName annotation or fall back to array polymorphism');
       }
     }
      while (inductionVariable < last);
 }
 function JsonSerializersModuleValidator(configuration) {
-  this.e1g_1 = configuration.r1c_1;
-  this.f1g_1 = configuration.q1c_1;
-  this.g1g_1 = !configuration.y1c_1.equals(ClassDiscriminatorMode_NONE_getInstance());
+  this.x1g_1 = configuration.k1d_1;
+  this.y1g_1 = configuration.j1d_1;
+  this.z1g_1 = !configuration.r1d_1.equals(ClassDiscriminatorMode_NONE_getInstance());
 }
-protoOf(JsonSerializersModuleValidator).m1a = function (kClass, provider) {
+protoOf(JsonSerializersModuleValidator).f1b = function (kClass, provider) {
 };
-protoOf(JsonSerializersModuleValidator).p1a = function (baseClass, actualClass, actualSerializer) {
-  var descriptor = actualSerializer.xq();
+protoOf(JsonSerializersModuleValidator).i1b = function (baseClass, actualClass, actualSerializer) {
+  var descriptor = actualSerializer.ir();
   checkKind(this, descriptor, actualClass);
-  if (!this.f1g_1 && this.g1g_1) {
+  if (!this.y1g_1 && this.z1g_1) {
     checkDiscriminatorCollisions(this, descriptor, actualClass);
   }
 };
-protoOf(JsonSerializersModuleValidator).q1a = function (baseClass, defaultSerializerProvider) {
+protoOf(JsonSerializersModuleValidator).j1b = function (baseClass, defaultSerializerProvider) {
 };
-protoOf(JsonSerializersModuleValidator).r1a = function (baseClass, defaultDeserializerProvider) {
+protoOf(JsonSerializersModuleValidator).k1b = function (baseClass, defaultDeserializerProvider) {
 };
 function encodeByWriter(json, writer, serializer, value) {
   var tmp = WriteMode_OBJ_getInstance();
@@ -1766,85 +1766,85 @@ function encodeByWriter(json, writer, serializer, value) {
   var size = get_entries().u1();
   var tmp$ret$0 = Array(size);
   var encoder = StreamingJsonEncoder_init_$Create$(writer, json, tmp, tmp$ret$0);
-  encoder.pv(serializer, value);
+  encoder.iw(serializer, value);
 }
 function readObject($this) {
   // Inline function 'kotlinx.serialization.json.internal.JsonTreeReader.readObjectImpl' call
-  var lastToken = $this.q1g_1.u1g(6);
-  if ($this.q1g_1.v1g() === 4) {
-    $this.q1g_1.q1f('Unexpected leading comma');
+  var lastToken = $this.j1h_1.n1h(6);
+  if ($this.j1h_1.o1h() === 4) {
+    $this.j1h_1.j1g('Unexpected leading comma');
   }
   // Inline function 'kotlin.collections.linkedMapOf' call
   var result = LinkedHashMap_init_$Create$();
-  $l$loop: while ($this.q1g_1.w1g()) {
-    var key = $this.r1g_1 ? $this.q1g_1.y1g() : $this.q1g_1.x1g();
-    $this.q1g_1.u1g(5);
-    var element = $this.z1g();
+  $l$loop: while ($this.j1h_1.p1h()) {
+    var key = $this.k1h_1 ? $this.j1h_1.r1h() : $this.j1h_1.q1h();
+    $this.j1h_1.n1h(5);
+    var element = $this.s1h();
     // Inline function 'kotlin.collections.set' call
     result.e3(key, element);
-    lastToken = $this.q1g_1.a1h();
+    lastToken = $this.j1h_1.t1h();
     var tmp0_subject = lastToken;
     if (tmp0_subject !== 4)
       if (tmp0_subject === 7)
         break $l$loop;
       else {
-        $this.q1g_1.q1f('Expected end of the object or comma');
+        $this.j1h_1.j1g('Expected end of the object or comma');
       }
   }
   if (lastToken === 6) {
-    $this.q1g_1.u1g(7);
+    $this.j1h_1.n1h(7);
   } else if (lastToken === 4) {
-    if (!$this.s1g_1) {
-      invalidTrailingComma($this.q1g_1);
+    if (!$this.l1h_1) {
+      invalidTrailingComma($this.j1h_1);
     }
-    $this.q1g_1.u1g(7);
+    $this.j1h_1.n1h(7);
   }
   return new JsonObject(result);
 }
 function readObject_0($this, _this__u8e3s4, $completion) {
   var tmp = new $readObjectCOROUTINE$($this, _this__u8e3s4, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 }
 function readArray($this) {
-  var lastToken = $this.q1g_1.a1h();
-  if ($this.q1g_1.v1g() === 4) {
-    $this.q1g_1.q1f('Unexpected leading comma');
+  var lastToken = $this.j1h_1.t1h();
+  if ($this.j1h_1.o1h() === 4) {
+    $this.j1h_1.j1g('Unexpected leading comma');
   }
   // Inline function 'kotlin.collections.arrayListOf' call
   var result = ArrayList_init_$Create$();
-  while ($this.q1g_1.w1g()) {
-    var element = $this.z1g();
-    result.b1(element);
-    lastToken = $this.q1g_1.a1h();
+  while ($this.j1h_1.p1h()) {
+    var element = $this.s1h();
+    result.e1(element);
+    lastToken = $this.j1h_1.t1h();
     if (!(lastToken === 4)) {
-      var tmp0 = $this.q1g_1;
+      var tmp0 = $this.j1h_1;
       // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.require' call
       var condition = lastToken === 9;
-      var position = tmp0.k1b_1;
+      var position = tmp0.d1c_1;
       if (!condition) {
         var tmp$ret$1 = 'Expected end of the array or comma';
-        tmp0.q1f(tmp$ret$1, position);
+        tmp0.j1g(tmp$ret$1, position);
       }
     }
   }
   if (lastToken === 8) {
-    $this.q1g_1.u1g(9);
+    $this.j1h_1.n1h(9);
   } else if (lastToken === 4) {
-    if (!$this.s1g_1) {
-      invalidTrailingComma($this.q1g_1, 'array');
+    if (!$this.l1h_1) {
+      invalidTrailingComma($this.j1h_1, 'array');
     }
-    $this.q1g_1.u1g(9);
+    $this.j1h_1.n1h(9);
   }
   return new JsonArray(result);
 }
 function readValue($this, isString) {
   var tmp;
-  if ($this.r1g_1 || !isString) {
-    tmp = $this.q1g_1.y1g();
+  if ($this.k1h_1 || !isString) {
+    tmp = $this.j1h_1.r1h();
   } else {
-    tmp = $this.q1g_1.x1g();
+    tmp = $this.j1h_1.q1h();
   }
   var string = tmp;
   if (!isString && string === 'null')
@@ -1855,53 +1855,53 @@ function readDeepRecursive($this) {
   return invoke(new DeepRecursiveFunction(JsonTreeReader$readDeepRecursive$slambda_0($this, null)), Unit_instance);
 }
 function JsonTreeReader$readDeepRecursive$slambda(this$0, resultContinuation) {
-  this.x1h_1 = this$0;
+  this.q1i_1 = this$0;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(JsonTreeReader$readDeepRecursive$slambda).b1i = function ($this$DeepRecursiveFunction, it, $completion) {
-  var tmp = this.c1i($this$DeepRecursiveFunction, it, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(JsonTreeReader$readDeepRecursive$slambda).u1i = function ($this$DeepRecursiveFunction, it, $completion) {
+  var tmp = this.v1i($this$DeepRecursiveFunction, it, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(JsonTreeReader$readDeepRecursive$slambda).gb = function (p1, p2, $completion) {
+protoOf(JsonTreeReader$readDeepRecursive$slambda).hb = function (p1, p2, $completion) {
   var tmp = p1 instanceof DeepRecursiveScope ? p1 : THROW_CCE();
-  return this.b1i(tmp, p2 instanceof Unit ? p2 : THROW_CCE(), $completion);
+  return this.u1i(tmp, p2 instanceof Unit ? p2 : THROW_CCE(), $completion);
 };
-protoOf(JsonTreeReader$readDeepRecursive$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(JsonTreeReader$readDeepRecursive$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 3;
-          var tmp0_subject = this.x1h_1.q1g_1.v1g();
+          this.na_1 = 3;
+          var tmp0_subject = this.q1i_1.j1h_1.o1h();
           if (tmp0_subject === 1) {
-            this.a1i_1 = readValue(this.x1h_1, true);
-            this.la_1 = 2;
+            this.t1i_1 = readValue(this.q1i_1, true);
+            this.ma_1 = 2;
             continue $sm;
           } else {
             if (tmp0_subject === 0) {
-              this.a1i_1 = readValue(this.x1h_1, false);
-              this.la_1 = 2;
+              this.t1i_1 = readValue(this.q1i_1, false);
+              this.ma_1 = 2;
               continue $sm;
             } else {
               if (tmp0_subject === 6) {
-                this.la_1 = 1;
-                suspendResult = readObject_0(this.x1h_1, this.y1h_1, this);
+                this.ma_1 = 1;
+                suspendResult = readObject_0(this.q1i_1, this.r1i_1, this);
                 if (suspendResult === get_COROUTINE_SUSPENDED()) {
                   return suspendResult;
                 }
                 continue $sm;
               } else {
                 if (tmp0_subject === 8) {
-                  this.a1i_1 = readArray(this.x1h_1);
-                  this.la_1 = 2;
+                  this.t1i_1 = readArray(this.q1i_1);
+                  this.ma_1 = 2;
                   continue $sm;
                 } else {
                   var tmp_0 = this;
-                  this.x1h_1.q1g_1.q1f("Can't begin reading element, unexpected token");
+                  this.q1i_1.j1h_1.j1g("Can't begin reading element, unexpected token");
                 }
               }
             }
@@ -1909,72 +1909,72 @@ protoOf(JsonTreeReader$readDeepRecursive$slambda).ta = function () {
 
           break;
         case 1:
-          this.a1i_1 = suspendResult;
-          this.la_1 = 2;
+          this.t1i_1 = suspendResult;
+          this.ma_1 = 2;
           continue $sm;
         case 2:
-          return this.a1i_1;
+          return this.t1i_1;
         case 3:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 3) {
+      if (this.na_1 === 3) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(JsonTreeReader$readDeepRecursive$slambda).c1i = function ($this$DeepRecursiveFunction, it, completion) {
-  var i = new JsonTreeReader$readDeepRecursive$slambda(this.x1h_1, completion);
-  i.y1h_1 = $this$DeepRecursiveFunction;
-  i.z1h_1 = it;
+protoOf(JsonTreeReader$readDeepRecursive$slambda).v1i = function ($this$DeepRecursiveFunction, it, completion) {
+  var i = new JsonTreeReader$readDeepRecursive$slambda(this.q1i_1, completion);
+  i.r1i_1 = $this$DeepRecursiveFunction;
+  i.s1i_1 = it;
   return i;
 };
 function JsonTreeReader$readDeepRecursive$slambda_0(this$0, resultContinuation) {
   var i = new JsonTreeReader$readDeepRecursive$slambda(this$0, resultContinuation);
   var l = function ($this$DeepRecursiveFunction, it, $completion) {
-    return i.b1i($this$DeepRecursiveFunction, it, $completion);
+    return i.u1i($this$DeepRecursiveFunction, it, $completion);
   };
   l.$arity = 2;
   return l;
 }
 function $readObjectCOROUTINE$(_this__u8e3s4, _this__u8e3s4_0, resultContinuation) {
   CoroutineImpl.call(this, resultContinuation);
-  this.j1h_1 = _this__u8e3s4;
-  this.k1h_1 = _this__u8e3s4_0;
+  this.c1i_1 = _this__u8e3s4;
+  this.d1i_1 = _this__u8e3s4_0;
 }
-protoOf($readObjectCOROUTINE$).ta = function () {
-  var suspendResult = this.na_1;
+protoOf($readObjectCOROUTINE$).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 5;
-          this.m1h_1 = this.j1h_1;
-          this.n1h_1 = this.m1h_1.q1g_1.u1g(6);
-          if (this.m1h_1.q1g_1.v1g() === 4) {
-            this.m1h_1.q1g_1.q1f('Unexpected leading comma');
+          this.na_1 = 5;
+          this.f1i_1 = this.c1i_1;
+          this.g1i_1 = this.f1i_1.j1h_1.n1h(6);
+          if (this.f1i_1.j1h_1.o1h() === 4) {
+            this.f1i_1.j1h_1.j1g('Unexpected leading comma');
           }
 
           var tmp_0 = this;
-          tmp_0.l1h_1 = LinkedHashMap_init_$Create$();
-          this.la_1 = 1;
+          tmp_0.e1i_1 = LinkedHashMap_init_$Create$();
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          if (!this.m1h_1.q1g_1.w1g()) {
-            this.la_1 = 4;
+          if (!this.f1i_1.j1h_1.p1h()) {
+            this.ma_1 = 4;
             continue $sm;
           }
 
-          this.o1h_1 = this.m1h_1.r1g_1 ? this.m1h_1.q1g_1.y1g() : this.m1h_1.q1g_1.x1g();
-          this.m1h_1.q1g_1.u1g(5);
-          this.la_1 = 2;
-          suspendResult = this.k1h_1.lo(Unit_instance, this);
+          this.h1i_1 = this.f1i_1.k1h_1 ? this.f1i_1.j1h_1.r1h() : this.f1i_1.j1h_1.q1h();
+          this.f1i_1.j1h_1.n1h(5);
+          this.ma_1 = 2;
+          suspendResult = this.d1i_1.wo(Unit_instance, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1982,60 +1982,60 @@ protoOf($readObjectCOROUTINE$).ta = function () {
           continue $sm;
         case 2:
           var element = suspendResult;
-          var tmp0 = this.l1h_1;
-          var key = this.o1h_1;
+          var tmp0 = this.e1i_1;
+          var key = this.h1i_1;
           tmp0.e3(key, element);
-          this.n1h_1 = this.m1h_1.q1g_1.a1h();
-          var tmp0_subject = this.n1h_1;
+          this.g1i_1 = this.f1i_1.j1h_1.t1h();
+          var tmp0_subject = this.g1i_1;
           if (tmp0_subject === 4) {
-            this.la_1 = 3;
+            this.ma_1 = 3;
             continue $sm;
           } else {
             if (tmp0_subject === 7) {
-              this.la_1 = 4;
+              this.ma_1 = 4;
               continue $sm;
             } else {
-              this.m1h_1.q1g_1.q1f('Expected end of the object or comma');
+              this.f1i_1.j1h_1.j1g('Expected end of the object or comma');
             }
           }
 
           break;
         case 3:
-          this.la_1 = 1;
+          this.ma_1 = 1;
           continue $sm;
         case 4:
-          if (this.n1h_1 === 6) {
-            this.m1h_1.q1g_1.u1g(7);
-          } else if (this.n1h_1 === 4) {
-            if (!this.m1h_1.s1g_1) {
-              invalidTrailingComma(this.m1h_1.q1g_1);
+          if (this.g1i_1 === 6) {
+            this.f1i_1.j1h_1.n1h(7);
+          } else if (this.g1i_1 === 4) {
+            if (!this.f1i_1.l1h_1) {
+              invalidTrailingComma(this.f1i_1.j1h_1);
             }
-            this.m1h_1.q1g_1.u1g(7);
+            this.f1i_1.j1h_1.n1h(7);
           }
 
-          return new JsonObject(this.l1h_1);
+          return new JsonObject(this.e1i_1);
         case 5:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 5) {
+      if (this.na_1 === 5) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
 function JsonTreeReader(configuration, lexer) {
-  this.q1g_1 = lexer;
-  this.r1g_1 = configuration.k1c_1;
-  this.s1g_1 = configuration.w1c_1;
-  this.t1g_1 = 0;
+  this.j1h_1 = lexer;
+  this.k1h_1 = configuration.d1d_1;
+  this.l1h_1 = configuration.p1d_1;
+  this.m1h_1 = 0;
 }
-protoOf(JsonTreeReader).z1g = function () {
-  var token = this.q1g_1.v1g();
+protoOf(JsonTreeReader).s1h = function () {
+  var token = this.j1h_1.o1h();
   var tmp;
   if (token === 1) {
     tmp = readValue(this, true);
@@ -2043,37 +2043,37 @@ protoOf(JsonTreeReader).z1g = function () {
     tmp = readValue(this, false);
   } else if (token === 6) {
     var tmp_0;
-    this.t1g_1 = this.t1g_1 + 1 | 0;
-    if (this.t1g_1 === 200) {
+    this.m1h_1 = this.m1h_1 + 1 | 0;
+    if (this.m1h_1 === 200) {
       tmp_0 = readDeepRecursive(this);
     } else {
       tmp_0 = readObject(this);
     }
     var result = tmp_0;
-    this.t1g_1 = this.t1g_1 - 1 | 0;
+    this.m1h_1 = this.m1h_1 - 1 | 0;
     tmp = result;
   } else if (token === 8) {
     tmp = readArray(this);
   } else {
-    this.q1g_1.q1f('Cannot read Json element because of unexpected ' + tokenDescription(token));
+    this.j1h_1.j1g('Cannot read Json element because of unexpected ' + tokenDescription(token));
   }
   return tmp;
 };
 function classDiscriminator(_this__u8e3s4, json) {
-  var _iterator__ex2g4s = _this__u8e3s4.is().v();
+  var _iterator__ex2g4s = _this__u8e3s4.bt().v();
   while (_iterator__ex2g4s.f()) {
     var annotation = _iterator__ex2g4s.e();
     if (annotation instanceof JsonClassDiscriminator)
-      return annotation.d1i_1;
+      return annotation.w1i_1;
   }
-  return json.v1a_1.r1c_1;
+  return json.o1b_1.k1d_1;
 }
 function validateIfSealed(serializer, actualSerializer, classDiscriminator) {
   if (!(serializer instanceof SealedClassSerializer))
     return Unit_instance;
-  if (jsonCachedSerialNames(actualSerializer.xq()).a3(classDiscriminator)) {
-    var baseName = serializer.xq().es();
-    var actualName = actualSerializer.xq().es();
+  if (jsonCachedSerialNames(actualSerializer.ir()).a3(classDiscriminator)) {
+    var baseName = serializer.ir().js();
+    var actualName = actualSerializer.ir().js();
     // Inline function 'kotlin.error' call
     var message = "Sealed class '" + actualName + "' cannot be serialized as base class '" + baseName + "' because" + (" it has property name that conflicts with JSON class discriminator '" + classDiscriminator + "'. ") + 'You can either change class discriminator in JsonConfiguration, rename property with @SerialName annotation or fall back to array polymorphism';
     throw IllegalStateException_init_$Create$(toString(message));
@@ -2102,11 +2102,11 @@ function access$validateIfSealed$tPolymorphicKt(serializer, actualSerializer, cl
 function Key() {
 }
 function DescriptorSchemaCache() {
-  this.r1f_1 = createMapForCache(16);
+  this.k1g_1 = createMapForCache(16);
 }
-protoOf(DescriptorSchemaCache).e1i = function (descriptor, key, value) {
+protoOf(DescriptorSchemaCache).x1i = function (descriptor, key, value) {
   // Inline function 'kotlin.collections.getOrPut' call
-  var this_0 = this.r1f_1;
+  var this_0 = this.k1g_1;
   var value_0 = this_0.m3(descriptor);
   var tmp;
   if (value_0 == null) {
@@ -2122,8 +2122,8 @@ protoOf(DescriptorSchemaCache).e1i = function (descriptor, key, value) {
   var value_1 = !(value == null) ? value : THROW_CCE();
   tmp0.e3(tmp2, value_1);
 };
-protoOf(DescriptorSchemaCache).s1f = function (descriptor, key, defaultValue) {
-  var tmp0_safe_receiver = this.f1i(descriptor, key);
+protoOf(DescriptorSchemaCache).l1g = function (descriptor, key, defaultValue) {
+  var tmp0_safe_receiver = this.y1i(descriptor, key);
   if (tmp0_safe_receiver == null)
     null;
   else {
@@ -2131,11 +2131,11 @@ protoOf(DescriptorSchemaCache).s1f = function (descriptor, key, defaultValue) {
     return tmp0_safe_receiver;
   }
   var value = defaultValue();
-  this.e1i(descriptor, key, value);
+  this.x1i(descriptor, key, value);
   return value;
 };
-protoOf(DescriptorSchemaCache).f1i = function (descriptor, key) {
-  var tmp0_safe_receiver = this.r1f_1.m3(descriptor);
+protoOf(DescriptorSchemaCache).y1i = function (descriptor, key) {
+  var tmp0_safe_receiver = this.k1g_1.m3(descriptor);
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
@@ -2146,79 +2146,79 @@ protoOf(DescriptorSchemaCache).f1i = function (descriptor, key) {
   return !(tmp_0 == null) ? tmp_0 : null;
 };
 function DiscriminatorHolder(discriminatorToSkip) {
-  this.g1i_1 = discriminatorToSkip;
+  this.z1i_1 = discriminatorToSkip;
 }
 function trySkip($this, _this__u8e3s4, unknownKey) {
   if (_this__u8e3s4 == null)
     return false;
-  if (_this__u8e3s4.g1i_1 === unknownKey) {
-    _this__u8e3s4.g1i_1 = null;
+  if (_this__u8e3s4.z1i_1 === unknownKey) {
+    _this__u8e3s4.z1i_1 = null;
     return true;
   }
   return false;
 }
 function skipLeftoverElements($this, descriptor) {
-  while (!($this.ou(descriptor) === -1)) {
+  while (!($this.hv(descriptor) === -1)) {
   }
 }
 function checkLeadingComma($this) {
-  if ($this.e1b_1.v1g() === 4) {
-    $this.e1b_1.q1f('Unexpected leading comma');
+  if ($this.x1b_1.o1h() === 4) {
+    $this.x1b_1.j1g('Unexpected leading comma');
   }
 }
 function decodeMapIndex($this) {
   var hasComma = false;
-  var decodingKey = !(($this.g1b_1 % 2 | 0) === 0);
+  var decodingKey = !(($this.z1b_1 % 2 | 0) === 0);
   if (decodingKey) {
-    if (!($this.g1b_1 === -1)) {
-      hasComma = $this.e1b_1.i1i();
+    if (!($this.z1b_1 === -1)) {
+      hasComma = $this.x1b_1.b1j();
     }
   } else {
-    $this.e1b_1.h1i(_Char___init__impl__6a9atx(58));
+    $this.x1b_1.a1j(_Char___init__impl__6a9atx(58));
   }
   var tmp;
-  if ($this.e1b_1.w1g()) {
+  if ($this.x1b_1.p1h()) {
     if (decodingKey) {
-      if ($this.g1b_1 === -1) {
-        var tmp0 = $this.e1b_1;
+      if ($this.z1b_1 === -1) {
+        var tmp0 = $this.x1b_1;
         // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.require' call
         var condition = !hasComma;
-        var position = tmp0.k1b_1;
+        var position = tmp0.d1c_1;
         if (!condition) {
           var tmp$ret$0 = 'Unexpected leading comma';
-          tmp0.q1f(tmp$ret$0, position);
+          tmp0.j1g(tmp$ret$0, position);
         }
       } else {
-        var tmp0_0 = $this.e1b_1;
+        var tmp0_0 = $this.x1b_1;
         // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.require' call
         var condition_0 = hasComma;
-        var position_0 = tmp0_0.k1b_1;
+        var position_0 = tmp0_0.d1c_1;
         if (!condition_0) {
           var tmp$ret$2 = 'Expected comma after the key-value pair';
-          tmp0_0.q1f(tmp$ret$2, position_0);
+          tmp0_0.j1g(tmp$ret$2, position_0);
         }
       }
     }
-    $this.g1b_1 = $this.g1b_1 + 1 | 0;
-    tmp = $this.g1b_1;
+    $this.z1b_1 = $this.z1b_1 + 1 | 0;
+    tmp = $this.z1b_1;
   } else {
-    if (hasComma && !$this.c1b_1.v1a_1.w1c_1) {
-      invalidTrailingComma($this.e1b_1);
+    if (hasComma && !$this.v1b_1.o1b_1.p1d_1) {
+      invalidTrailingComma($this.x1b_1);
     }
     tmp = -1;
   }
   return tmp;
 }
 function coerceInputValue($this, descriptor, index) {
-  var tmp0 = $this.c1b_1;
+  var tmp0 = $this.v1b_1;
   var tmp$ret$1;
   $l$block_2: {
     // Inline function 'kotlinx.serialization.json.internal.tryCoerceValue' call
-    var isOptional = descriptor.ns(index);
-    var elementDescriptor = descriptor.ms(index);
+    var isOptional = descriptor.gt(index);
+    var elementDescriptor = descriptor.ft(index);
     var tmp;
-    if (isOptional && !elementDescriptor.xr()) {
-      tmp = $this.e1b_1.j1i(true);
+    if (isOptional && !elementDescriptor.rs()) {
+      tmp = $this.x1b_1.c1j(true);
     } else {
       tmp = false;
     }
@@ -2226,10 +2226,10 @@ function coerceInputValue($this, descriptor, index) {
       tmp$ret$1 = true;
       break $l$block_2;
     }
-    if (equals(elementDescriptor.fs(), ENUM_getInstance())) {
+    if (equals(elementDescriptor.ys(), ENUM_getInstance())) {
       var tmp_0;
-      if (elementDescriptor.xr()) {
-        tmp_0 = $this.e1b_1.j1i(false);
+      if (elementDescriptor.rs()) {
+        tmp_0 = $this.x1b_1.c1j(false);
       } else {
         tmp_0 = false;
       }
@@ -2237,7 +2237,7 @@ function coerceInputValue($this, descriptor, index) {
         tmp$ret$1 = false;
         break $l$block_2;
       }
-      var tmp0_elvis_lhs = $this.e1b_1.k1i($this.i1b_1.k1c_1);
+      var tmp0_elvis_lhs = $this.x1b_1.d1j($this.b1c_1.d1d_1);
       var tmp_1;
       if (tmp0_elvis_lhs == null) {
         tmp$ret$1 = false;
@@ -2247,9 +2247,9 @@ function coerceInputValue($this, descriptor, index) {
       }
       var enumValue = tmp_1;
       var enumIndex = getJsonNameIndex(elementDescriptor, tmp0, enumValue);
-      var coerceToNull = !tmp0.v1a_1.n1c_1 && elementDescriptor.xr();
+      var coerceToNull = !tmp0.o1b_1.g1d_1 && elementDescriptor.rs();
       if (enumIndex === -3 && (isOptional || coerceToNull)) {
-        $this.e1b_1.x1g();
+        $this.x1b_1.q1h();
         tmp$ret$1 = true;
         break $l$block_2;
       }
@@ -2259,24 +2259,24 @@ function coerceInputValue($this, descriptor, index) {
   return tmp$ret$1;
 }
 function decodeObjectIndex($this, descriptor) {
-  var hasComma = $this.e1b_1.i1i();
-  while ($this.e1b_1.w1g()) {
+  var hasComma = $this.x1b_1.b1j();
+  while ($this.x1b_1.p1h()) {
     hasComma = false;
     var key = decodeStringKey($this);
-    $this.e1b_1.h1i(_Char___init__impl__6a9atx(58));
-    var index = getJsonNameIndex(descriptor, $this.c1b_1, key);
+    $this.x1b_1.a1j(_Char___init__impl__6a9atx(58));
+    var index = getJsonNameIndex(descriptor, $this.v1b_1, key);
     var tmp;
     if (!(index === -3)) {
       var tmp_0;
-      if ($this.i1b_1.p1c_1 && coerceInputValue($this, descriptor, index)) {
-        hasComma = $this.e1b_1.i1i();
+      if ($this.b1c_1.i1d_1 && coerceInputValue($this, descriptor, index)) {
+        hasComma = $this.x1b_1.b1j();
         tmp_0 = false;
       } else {
-        var tmp0_safe_receiver = $this.j1b_1;
+        var tmp0_safe_receiver = $this.c1c_1;
         if (tmp0_safe_receiver == null)
           null;
         else {
-          tmp0_safe_receiver.n1f(index);
+          tmp0_safe_receiver.g1g(index);
         }
         return index;
       }
@@ -2289,34 +2289,34 @@ function decodeObjectIndex($this, descriptor) {
       hasComma = handleUnknown($this, descriptor, key);
     }
   }
-  if (hasComma && !$this.c1b_1.v1a_1.w1c_1) {
-    invalidTrailingComma($this.e1b_1);
+  if (hasComma && !$this.v1b_1.o1b_1.p1d_1) {
+    invalidTrailingComma($this.x1b_1);
   }
-  var tmp1_safe_receiver = $this.j1b_1;
-  var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.o1f();
+  var tmp1_safe_receiver = $this.c1c_1;
+  var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.h1g();
   return tmp2_elvis_lhs == null ? -1 : tmp2_elvis_lhs;
 }
 function handleUnknown($this, descriptor, key) {
-  if (ignoreUnknownKeys(descriptor, $this.c1b_1) || trySkip($this, $this.h1b_1, key)) {
-    $this.e1b_1.m1i($this.i1b_1.k1c_1);
+  if (ignoreUnknownKeys(descriptor, $this.v1b_1) || trySkip($this, $this.a1c_1, key)) {
+    $this.x1b_1.f1j($this.b1c_1.d1d_1);
   } else {
-    $this.e1b_1.l1b_1.c1g();
-    $this.e1b_1.l1i(key);
+    $this.x1b_1.e1c_1.v1g();
+    $this.x1b_1.e1j(key);
   }
-  return $this.e1b_1.i1i();
+  return $this.x1b_1.b1j();
 }
 function decodeListIndex($this) {
-  var hasComma = $this.e1b_1.i1i();
+  var hasComma = $this.x1b_1.b1j();
   var tmp;
-  if ($this.e1b_1.w1g()) {
-    if (!($this.g1b_1 === -1) && !hasComma) {
-      $this.e1b_1.q1f('Expected end of the array or comma');
+  if ($this.x1b_1.p1h()) {
+    if (!($this.z1b_1 === -1) && !hasComma) {
+      $this.x1b_1.j1g('Expected end of the array or comma');
     }
-    $this.g1b_1 = $this.g1b_1 + 1 | 0;
-    tmp = $this.g1b_1;
+    $this.z1b_1 = $this.z1b_1 + 1 | 0;
+    tmp = $this.z1b_1;
   } else {
-    if (hasComma && !$this.c1b_1.v1a_1.w1c_1) {
-      invalidTrailingComma($this.e1b_1, 'array');
+    if (hasComma && !$this.v1b_1.o1b_1.p1d_1) {
+      invalidTrailingComma($this.x1b_1, 'array');
     }
     tmp = -1;
   }
@@ -2324,46 +2324,46 @@ function decodeListIndex($this) {
 }
 function decodeStringKey($this) {
   var tmp;
-  if ($this.i1b_1.k1c_1) {
-    tmp = $this.e1b_1.o1i();
+  if ($this.b1c_1.d1d_1) {
+    tmp = $this.x1b_1.h1j();
   } else {
-    tmp = $this.e1b_1.n1i();
+    tmp = $this.x1b_1.g1j();
   }
   return tmp;
 }
 function StreamingJsonDecoder(json, mode, lexer, descriptor, discriminatorHolder) {
   AbstractDecoder.call(this);
-  this.c1b_1 = json;
-  this.d1b_1 = mode;
-  this.e1b_1 = lexer;
-  this.f1b_1 = this.c1b_1.mu();
-  this.g1b_1 = -1;
-  this.h1b_1 = discriminatorHolder;
-  this.i1b_1 = this.c1b_1.v1a_1;
-  this.j1b_1 = this.i1b_1.n1c_1 ? null : new JsonElementMarker(descriptor);
+  this.v1b_1 = json;
+  this.w1b_1 = mode;
+  this.x1b_1 = lexer;
+  this.y1b_1 = this.v1b_1.fv();
+  this.z1b_1 = -1;
+  this.a1c_1 = discriminatorHolder;
+  this.b1c_1 = this.v1b_1.o1b_1;
+  this.c1c_1 = this.b1c_1.g1d_1 ? null : new JsonElementMarker(descriptor);
 }
-protoOf(StreamingJsonDecoder).z1c = function () {
-  return this.c1b_1;
+protoOf(StreamingJsonDecoder).s1d = function () {
+  return this.v1b_1;
 };
-protoOf(StreamingJsonDecoder).mu = function () {
-  return this.f1b_1;
+protoOf(StreamingJsonDecoder).fv = function () {
+  return this.y1b_1;
 };
-protoOf(StreamingJsonDecoder).a1d = function () {
-  return (new JsonTreeReader(this.c1b_1.v1a_1, this.e1b_1)).z1g();
+protoOf(StreamingJsonDecoder).t1d = function () {
+  return (new JsonTreeReader(this.v1b_1.o1b_1, this.x1b_1)).s1h();
 };
-protoOf(StreamingJsonDecoder).xt = function (deserializer) {
+protoOf(StreamingJsonDecoder).qu = function (deserializer) {
   try {
     var tmp;
     if (!(deserializer instanceof AbstractPolymorphicSerializer)) {
       tmp = true;
     } else {
-      tmp = this.c1b_1.v1a_1.q1c_1;
+      tmp = this.v1b_1.o1b_1.j1d_1;
     }
     if (tmp) {
-      return deserializer.zq(this);
+      return deserializer.kr(this);
     }
-    var discriminator = classDiscriminator(deserializer.xq(), this.c1b_1);
-    var tmp0_elvis_lhs = this.e1b_1.p1i(discriminator, this.i1b_1.k1c_1);
+    var discriminator = classDiscriminator(deserializer.ir(), this.v1b_1);
+    var tmp0_elvis_lhs = this.x1b_1.i1j(discriminator, this.b1c_1.d1d_1);
     var tmp_0;
     if (tmp0_elvis_lhs == null) {
       var tmp2 = isInterface(deserializer, DeserializationStrategy) ? deserializer : THROW_CCE();
@@ -2374,24 +2374,24 @@ protoOf(StreamingJsonDecoder).xt = function (deserializer) {
         if (!(tmp2 instanceof AbstractPolymorphicSerializer)) {
           tmp_1 = true;
         } else {
-          tmp_1 = this.z1c().v1a_1.q1c_1;
+          tmp_1 = this.s1d().o1b_1.j1d_1;
         }
         if (tmp_1) {
-          tmp$ret$0 = tmp2.zq(this);
+          tmp$ret$0 = tmp2.kr(this);
           break $l$block;
         }
-        var discriminator_0 = classDiscriminator(tmp2.xq(), this.z1c());
-        var tmp0 = this.a1d();
+        var discriminator_0 = classDiscriminator(tmp2.ir(), this.s1d());
+        var tmp0 = this.t1d();
         // Inline function 'kotlinx.serialization.json.internal.cast' call
-        var serialName = tmp2.xq().es();
+        var serialName = tmp2.ir().js();
         if (!(tmp0 instanceof JsonObject)) {
           var tmp_2 = getKClass(JsonObject).q();
           var tmp_3 = getKClassFromExpression(tmp0).q();
-          var tmp$ret$1 = this.e1b_1.l1b_1.d1g();
+          var tmp$ret$1 = this.x1b_1.e1c_1.w1g();
           throw JsonDecodingException_0(-1, 'Expected ' + tmp_2 + ', but had ' + tmp_3 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$1, toString(tmp0));
         }
         var jsonTree = tmp0;
-        var tmp0_safe_receiver = jsonTree.hf(discriminator_0);
+        var tmp0_safe_receiver = jsonTree.if(discriminator_0);
         var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : get_jsonPrimitive(tmp0_safe_receiver);
         var type = tmp1_safe_receiver == null ? null : get_contentOrNull(tmp1_safe_receiver);
         var tmp_4;
@@ -2408,7 +2408,7 @@ protoOf(StreamingJsonDecoder).xt = function (deserializer) {
         }
         var tmp_6 = tmp_4;
         var actualSerializer = isInterface(tmp_6, DeserializationStrategy) ? tmp_6 : THROW_CCE();
-        tmp$ret$0 = readPolymorphicJson(this.z1c(), discriminator_0, jsonTree, actualSerializer);
+        tmp$ret$0 = readPolymorphicJson(this.s1d(), discriminator_0, jsonTree, actualSerializer);
       }
       return tmp$ret$0;
     } else {
@@ -2424,7 +2424,7 @@ protoOf(StreamingJsonDecoder).xt = function (deserializer) {
         var it_0 = $p;
         var message = removeSuffix(substringBefore(ensureNotNull(it_0.message), _Char___init__impl__6a9atx(10)), '.');
         var hint = substringAfter(ensureNotNull(it_0.message), _Char___init__impl__6a9atx(10), '');
-        this.e1b_1.q1f(message, VOID, hint);
+        this.x1b_1.j1g(message, VOID, hint);
       } else {
         throw $p;
       }
@@ -2432,37 +2432,37 @@ protoOf(StreamingJsonDecoder).xt = function (deserializer) {
     }
     var tmp_9 = tmp_7;
     var actualSerializer_0 = isInterface(tmp_9, DeserializationStrategy) ? tmp_9 : THROW_CCE();
-    this.h1b_1 = new DiscriminatorHolder(discriminator);
-    return actualSerializer_0.zq(this);
+    this.a1c_1 = new DiscriminatorHolder(discriminator);
+    return actualSerializer_0.kr(this);
   } catch ($p) {
     if ($p instanceof MissingFieldException) {
       var e = $p;
       if (contains(ensureNotNull(e.message), 'at path'))
         throw e;
-      throw new MissingFieldException(e.rr_1, plus(e.message, ' at path: ') + this.e1b_1.l1b_1.d1g(), e);
+      throw new MissingFieldException(e.ls_1, plus(e.message, ' at path: ') + this.x1b_1.e1c_1.w1g(), e);
     } else {
       throw $p;
     }
   }
 };
-protoOf(StreamingJsonDecoder).yt = function (descriptor) {
-  var newMode = switchMode(this.c1b_1, descriptor);
-  this.e1b_1.l1b_1.y1f(descriptor);
-  this.e1b_1.h1i(newMode.s1i_1);
+protoOf(StreamingJsonDecoder).ru = function (descriptor) {
+  var newMode = switchMode(this.v1b_1, descriptor);
+  this.x1b_1.e1c_1.r1g(descriptor);
+  this.x1b_1.a1j(newMode.l1j_1);
   checkLeadingComma(this);
   var tmp;
   switch (newMode.a1_1) {
     case 1:
     case 2:
     case 3:
-      tmp = new StreamingJsonDecoder(this.c1b_1, newMode, this.e1b_1, descriptor, this.h1b_1);
+      tmp = new StreamingJsonDecoder(this.v1b_1, newMode, this.x1b_1, descriptor, this.a1c_1);
       break;
     default:
       var tmp_0;
-      if (this.d1b_1.equals(newMode) && this.c1b_1.v1a_1.n1c_1) {
+      if (this.w1b_1.equals(newMode) && this.v1b_1.o1b_1.g1d_1) {
         tmp_0 = this;
       } else {
-        tmp_0 = new StreamingJsonDecoder(this.c1b_1, newMode, this.e1b_1, descriptor, this.h1b_1);
+        tmp_0 = new StreamingJsonDecoder(this.v1b_1, newMode, this.x1b_1, descriptor, this.a1c_1);
       }
 
       tmp = tmp_0;
@@ -2470,44 +2470,44 @@ protoOf(StreamingJsonDecoder).yt = function (descriptor) {
   }
   return tmp;
 };
-protoOf(StreamingJsonDecoder).zt = function (descriptor) {
-  if (descriptor.hs() === 0 && ignoreUnknownKeys(descriptor, this.c1b_1)) {
+protoOf(StreamingJsonDecoder).su = function (descriptor) {
+  if (descriptor.at() === 0 && ignoreUnknownKeys(descriptor, this.v1b_1)) {
     skipLeftoverElements(this, descriptor);
   }
-  if (this.e1b_1.i1i() && !this.c1b_1.v1a_1.w1c_1) {
-    invalidTrailingComma(this.e1b_1, '');
+  if (this.x1b_1.b1j() && !this.v1b_1.o1b_1.p1d_1) {
+    invalidTrailingComma(this.x1b_1, '');
   }
-  this.e1b_1.h1i(this.d1b_1.t1i_1);
-  this.e1b_1.l1b_1.c1g();
+  this.x1b_1.a1j(this.w1b_1.m1j_1);
+  this.x1b_1.e1c_1.v1g();
 };
-protoOf(StreamingJsonDecoder).jt = function () {
+protoOf(StreamingJsonDecoder).cu = function () {
   var tmp;
-  var tmp0_safe_receiver = this.j1b_1;
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.m1f_1;
+  var tmp0_safe_receiver = this.c1c_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.f1g_1;
   if (!(tmp1_elvis_lhs == null ? false : tmp1_elvis_lhs)) {
-    tmp = !this.e1b_1.u1i();
+    tmp = !this.x1b_1.n1j();
   } else {
     tmp = false;
   }
   return tmp;
 };
-protoOf(StreamingJsonDecoder).kt = function () {
+protoOf(StreamingJsonDecoder).du = function () {
   return null;
 };
-protoOf(StreamingJsonDecoder).ku = function (descriptor, index, deserializer, previousValue) {
-  var isMapKey = this.d1b_1.equals(WriteMode_MAP_getInstance()) && (index & 1) === 0;
+protoOf(StreamingJsonDecoder).dv = function (descriptor, index, deserializer, previousValue) {
+  var isMapKey = this.w1b_1.equals(WriteMode_MAP_getInstance()) && (index & 1) === 0;
   if (isMapKey) {
-    this.e1b_1.l1b_1.b1g();
+    this.x1b_1.e1c_1.u1g();
   }
-  var value = protoOf(AbstractDecoder).ku.call(this, descriptor, index, deserializer, previousValue);
+  var value = protoOf(AbstractDecoder).dv.call(this, descriptor, index, deserializer, previousValue);
   if (isMapKey) {
-    this.e1b_1.l1b_1.a1g(value);
+    this.x1b_1.e1c_1.t1g(value);
   }
   return value;
 };
-protoOf(StreamingJsonDecoder).ou = function (descriptor) {
+protoOf(StreamingJsonDecoder).hv = function (descriptor) {
   var index;
-  switch (this.d1b_1.a1_1) {
+  switch (this.w1b_1.a1_1) {
     case 0:
       index = decodeObjectIndex(this, descriptor);
       break;
@@ -2518,44 +2518,44 @@ protoOf(StreamingJsonDecoder).ou = function (descriptor) {
       index = decodeListIndex(this);
       break;
   }
-  if (!this.d1b_1.equals(WriteMode_MAP_getInstance())) {
-    this.e1b_1.l1b_1.z1f(index);
+  if (!this.w1b_1.equals(WriteMode_MAP_getInstance())) {
+    this.x1b_1.e1c_1.s1g(index);
   }
   return index;
 };
-protoOf(StreamingJsonDecoder).lt = function () {
-  return this.e1b_1.v1i();
+protoOf(StreamingJsonDecoder).eu = function () {
+  return this.x1b_1.o1j();
 };
-protoOf(StreamingJsonDecoder).mt = function () {
-  var value = this.e1b_1.w1i();
+protoOf(StreamingJsonDecoder).fu = function () {
+  var value = this.x1b_1.p1j();
   if (!equalsLong(value, fromInt(convertToByte(value)))) {
-    this.e1b_1.q1f("Failed to parse byte for input '" + value.toString() + "'");
+    this.x1b_1.j1g("Failed to parse byte for input '" + value.toString() + "'");
   }
   return convertToByte(value);
 };
-protoOf(StreamingJsonDecoder).nt = function () {
-  var value = this.e1b_1.w1i();
+protoOf(StreamingJsonDecoder).gu = function () {
+  var value = this.x1b_1.p1j();
   if (!equalsLong(value, fromInt(convertToShort(value)))) {
-    this.e1b_1.q1f("Failed to parse short for input '" + value.toString() + "'");
+    this.x1b_1.j1g("Failed to parse short for input '" + value.toString() + "'");
   }
   return convertToShort(value);
 };
-protoOf(StreamingJsonDecoder).ot = function () {
-  var value = this.e1b_1.w1i();
+protoOf(StreamingJsonDecoder).hu = function () {
+  var value = this.x1b_1.p1j();
   if (!equalsLong(value, fromInt(convertToInt(value)))) {
-    this.e1b_1.q1f("Failed to parse int for input '" + value.toString() + "'");
+    this.x1b_1.j1g("Failed to parse int for input '" + value.toString() + "'");
   }
   return convertToInt(value);
 };
-protoOf(StreamingJsonDecoder).pt = function () {
-  return this.e1b_1.w1i();
+protoOf(StreamingJsonDecoder).iu = function () {
+  return this.x1b_1.p1j();
 };
-protoOf(StreamingJsonDecoder).qt = function () {
-  var tmp0 = this.e1b_1;
+protoOf(StreamingJsonDecoder).ju = function () {
+  var tmp0 = this.x1b_1;
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       // Inline function 'kotlin.text.toFloat' call
       // Inline function 'kotlin.js.unsafeCast' call
@@ -2565,82 +2565,82 @@ protoOf(StreamingJsonDecoder).qt = function () {
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'float' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'float' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
     }
   }
   var result = tmp$ret$4;
-  var specialFp = this.c1b_1.v1a_1.s1c_1;
+  var specialFp = this.v1b_1.o1b_1.l1d_1;
   if (specialFp || isFinite(result))
     return result;
-  throwInvalidFloatingPointDecoded(this.e1b_1, result);
+  throwInvalidFloatingPointDecoded(this.x1b_1, result);
 };
-protoOf(StreamingJsonDecoder).rt = function () {
-  var tmp0 = this.e1b_1;
+protoOf(StreamingJsonDecoder).ku = function () {
+  var tmp0 = this.x1b_1;
   var tmp$ret$1;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       tmp$ret$1 = toDouble(input);
       break $l$block;
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'double' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'double' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
     }
   }
   var result = tmp$ret$1;
-  var specialFp = this.c1b_1.v1a_1.s1c_1;
+  var specialFp = this.v1b_1.o1b_1.l1d_1;
   if (specialFp || isFinite_0(result))
     return result;
-  throwInvalidFloatingPointDecoded(this.e1b_1, result);
+  throwInvalidFloatingPointDecoded(this.x1b_1, result);
 };
-protoOf(StreamingJsonDecoder).st = function () {
-  var string = this.e1b_1.y1g();
+protoOf(StreamingJsonDecoder).lu = function () {
+  var string = this.x1b_1.r1h();
   if (!(string.length === 1)) {
-    this.e1b_1.q1f("Expected single char, but got '" + string + "'");
+    this.x1b_1.j1g("Expected single char, but got '" + string + "'");
   }
   return charCodeAt(string, 0);
 };
-protoOf(StreamingJsonDecoder).tt = function () {
+protoOf(StreamingJsonDecoder).mu = function () {
   var tmp;
-  if (this.i1b_1.k1c_1) {
-    tmp = this.e1b_1.o1i();
+  if (this.b1c_1.d1d_1) {
+    tmp = this.x1b_1.h1j();
   } else {
-    tmp = this.e1b_1.x1g();
+    tmp = this.x1b_1.q1h();
   }
   return tmp;
 };
-protoOf(StreamingJsonDecoder).vt = function (descriptor) {
-  return get_isUnsignedNumber(descriptor) ? new JsonDecoderForUnsignedTypes(this.e1b_1, this.c1b_1) : protoOf(AbstractDecoder).vt.call(this, descriptor);
+protoOf(StreamingJsonDecoder).ou = function (descriptor) {
+  return get_isUnsignedNumber(descriptor) ? new JsonDecoderForUnsignedTypes(this.x1b_1, this.v1b_1) : protoOf(AbstractDecoder).ou.call(this, descriptor);
 };
-protoOf(StreamingJsonDecoder).ut = function (enumDescriptor) {
-  return getJsonNameIndexOrThrow(enumDescriptor, this.c1b_1, this.tt(), ' at path ' + this.e1b_1.l1b_1.d1g());
+protoOf(StreamingJsonDecoder).nu = function (enumDescriptor) {
+  return getJsonNameIndexOrThrow(enumDescriptor, this.v1b_1, this.mu(), ' at path ' + this.x1b_1.e1c_1.w1g());
 };
 function JsonDecoderForUnsignedTypes(lexer, json) {
   AbstractDecoder.call(this);
-  this.x1i_1 = lexer;
-  this.y1i_1 = json.mu();
+  this.q1j_1 = lexer;
+  this.r1j_1 = json.fv();
 }
-protoOf(JsonDecoderForUnsignedTypes).mu = function () {
-  return this.y1i_1;
+protoOf(JsonDecoderForUnsignedTypes).fv = function () {
+  return this.r1j_1;
 };
-protoOf(JsonDecoderForUnsignedTypes).ou = function (descriptor) {
+protoOf(JsonDecoderForUnsignedTypes).hv = function (descriptor) {
   var message = 'unsupported';
   throw IllegalStateException_init_$Create$(toString(message));
 };
-protoOf(JsonDecoderForUnsignedTypes).ot = function () {
-  var tmp0 = this.x1i_1;
+protoOf(JsonDecoderForUnsignedTypes).hu = function () {
+  var tmp0 = this.q1j_1;
   var tmp$ret$2;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       // Inline function 'kotlin.UInt.toInt' call
       var this_0 = toUInt(input);
@@ -2649,7 +2649,7 @@ protoOf(JsonDecoderForUnsignedTypes).ot = function () {
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'UInt' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'UInt' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
@@ -2657,12 +2657,12 @@ protoOf(JsonDecoderForUnsignedTypes).ot = function () {
   }
   return tmp$ret$2;
 };
-protoOf(JsonDecoderForUnsignedTypes).pt = function () {
-  var tmp0 = this.x1i_1;
+protoOf(JsonDecoderForUnsignedTypes).iu = function () {
+  var tmp0 = this.q1j_1;
   var tmp$ret$2;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       // Inline function 'kotlin.ULong.toLong' call
       var this_0 = toULong(input);
@@ -2671,7 +2671,7 @@ protoOf(JsonDecoderForUnsignedTypes).pt = function () {
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'ULong' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'ULong' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
@@ -2679,12 +2679,12 @@ protoOf(JsonDecoderForUnsignedTypes).pt = function () {
   }
   return tmp$ret$2;
 };
-protoOf(JsonDecoderForUnsignedTypes).mt = function () {
-  var tmp0 = this.x1i_1;
+protoOf(JsonDecoderForUnsignedTypes).fu = function () {
+  var tmp0 = this.q1j_1;
   var tmp$ret$2;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       // Inline function 'kotlin.UByte.toByte' call
       var this_0 = toUByte(input);
@@ -2693,7 +2693,7 @@ protoOf(JsonDecoderForUnsignedTypes).mt = function () {
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'UByte' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'UByte' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
@@ -2701,12 +2701,12 @@ protoOf(JsonDecoderForUnsignedTypes).mt = function () {
   }
   return tmp$ret$2;
 };
-protoOf(JsonDecoderForUnsignedTypes).nt = function () {
-  var tmp0 = this.x1i_1;
+protoOf(JsonDecoderForUnsignedTypes).gu = function () {
+  var tmp0 = this.q1j_1;
   var tmp$ret$2;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.parseString' call
-    var input = tmp0.y1g();
+    var input = tmp0.r1h();
     try {
       // Inline function 'kotlin.UShort.toShort' call
       var this_0 = toUShort(input);
@@ -2715,7 +2715,7 @@ protoOf(JsonDecoderForUnsignedTypes).nt = function () {
     } catch ($p) {
       if ($p instanceof IllegalArgumentException) {
         var e = $p;
-        tmp0.q1f("Failed to parse type '" + 'UShort' + "' for input '" + input + "'");
+        tmp0.j1g("Failed to parse type '" + 'UShort' + "' for input '" + input + "'");
       } else {
         throw $p;
       }
@@ -2736,50 +2736,50 @@ function StreamingJsonEncoder_init_$Create$(output, json, mode, modeReuseCache) 
   return StreamingJsonEncoder_init_$Init$(output, json, mode, modeReuseCache, objectCreate(protoOf(StreamingJsonEncoder)));
 }
 function encodeTypeInfo($this, discriminator, serialName) {
-  $this.h1g_1.k1e();
-  $this.bv(discriminator);
-  $this.h1g_1.n1e(_Char___init__impl__6a9atx(58));
-  $this.h1g_1.m1e();
-  $this.bv(serialName);
+  $this.a1h_1.d1f();
+  $this.uv(discriminator);
+  $this.a1h_1.g1f(_Char___init__impl__6a9atx(58));
+  $this.a1h_1.f1f();
+  $this.uv(serialName);
 }
 function StreamingJsonEncoder(composer, json, mode, modeReuseCache) {
   AbstractEncoder.call(this);
-  this.h1g_1 = composer;
-  this.i1g_1 = json;
-  this.j1g_1 = mode;
-  this.k1g_1 = modeReuseCache;
-  this.l1g_1 = this.i1g_1.mu();
-  this.m1g_1 = this.i1g_1.v1a_1;
-  this.n1g_1 = false;
-  this.o1g_1 = null;
-  this.p1g_1 = null;
-  var i = this.j1g_1.a1_1;
-  if (!(this.k1g_1 == null)) {
-    if (!(this.k1g_1[i] === null) || !(this.k1g_1[i] === this)) {
-      this.k1g_1[i] = this;
+  this.a1h_1 = composer;
+  this.b1h_1 = json;
+  this.c1h_1 = mode;
+  this.d1h_1 = modeReuseCache;
+  this.e1h_1 = this.b1h_1.fv();
+  this.f1h_1 = this.b1h_1.o1b_1;
+  this.g1h_1 = false;
+  this.h1h_1 = null;
+  this.i1h_1 = null;
+  var i = this.c1h_1.a1_1;
+  if (!(this.d1h_1 == null)) {
+    if (!(this.d1h_1[i] === null) || !(this.d1h_1[i] === this)) {
+      this.d1h_1[i] = this;
     }
   }
 }
-protoOf(StreamingJsonEncoder).z1c = function () {
-  return this.i1g_1;
+protoOf(StreamingJsonEncoder).s1d = function () {
+  return this.b1h_1;
 };
-protoOf(StreamingJsonEncoder).mu = function () {
-  return this.l1g_1;
+protoOf(StreamingJsonEncoder).fv = function () {
+  return this.e1h_1;
 };
-protoOf(StreamingJsonEncoder).pv = function (serializer, value) {
+protoOf(StreamingJsonEncoder).iw = function (serializer, value) {
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.encodePolymorphically' call
-    if (this.z1c().v1a_1.q1c_1) {
-      serializer.yq(this, value);
+    if (this.s1d().o1b_1.j1d_1) {
+      serializer.jr(this, value);
       break $l$block;
     }
     var isPolymorphicSerializer = serializer instanceof AbstractPolymorphicSerializer;
     var tmp;
     if (isPolymorphicSerializer) {
-      tmp = !this.z1c().v1a_1.y1c_1.equals(ClassDiscriminatorMode_NONE_getInstance());
+      tmp = !this.s1d().o1b_1.r1d_1.equals(ClassDiscriminatorMode_NONE_getInstance());
     } else {
       var tmp_0;
-      switch (this.z1c().v1a_1.y1c_1.a1_1) {
+      switch (this.s1d().o1b_1.r1d_1.a1_1) {
         case 0:
         case 2:
           tmp_0 = false;
@@ -2787,7 +2787,7 @@ protoOf(StreamingJsonEncoder).pv = function (serializer, value) {
         case 1:
           // Inline function 'kotlin.let' call
 
-          var it = serializer.xq().fs();
+          var it = serializer.ir().ys();
           tmp_0 = equals(it, CLASS_getInstance()) || equals(it, OBJECT_getInstance());
           break;
         default:
@@ -2797,14 +2797,14 @@ protoOf(StreamingJsonEncoder).pv = function (serializer, value) {
       tmp = tmp_0;
     }
     var needDiscriminator = tmp;
-    var baseClassDiscriminator = needDiscriminator ? classDiscriminator(serializer.xq(), this.z1c()) : null;
+    var baseClassDiscriminator = needDiscriminator ? classDiscriminator(serializer.ir(), this.s1d()) : null;
     var tmp_1;
     if (isPolymorphicSerializer) {
       var casted = serializer instanceof AbstractPolymorphicSerializer ? serializer : THROW_CCE();
       $l$block_0: {
         // Inline function 'kotlin.requireNotNull' call
         if (value == null) {
-          var message = 'Value for serializer ' + toString(serializer.xq()) + ' should always be non-null. Please report issue to the kotlinx.serialization tracker.';
+          var message = 'Value for serializer ' + toString(serializer.ir()) + ' should always be non-null. Please report issue to the kotlinx.serialization tracker.';
           throw IllegalArgumentException_init_$Create$(toString(message));
         } else {
           break $l$block_0;
@@ -2813,7 +2813,7 @@ protoOf(StreamingJsonEncoder).pv = function (serializer, value) {
       var actual = findPolymorphicSerializer_0(casted, this, value);
       if (!(baseClassDiscriminator == null)) {
         access$validateIfSealed$tPolymorphicKt(serializer, actual, baseClassDiscriminator);
-        checkKind_0(actual.xq().fs());
+        checkKind_0(actual.ir().ys());
       }
       tmp_1 = isInterface(actual, SerializationStrategy) ? actual : THROW_CCE();
     } else {
@@ -2821,209 +2821,209 @@ protoOf(StreamingJsonEncoder).pv = function (serializer, value) {
     }
     var actualSerializer = tmp_1;
     if (!(baseClassDiscriminator == null)) {
-      var serialName = actualSerializer.xq().es();
-      this.o1g_1 = baseClassDiscriminator;
-      this.p1g_1 = serialName;
+      var serialName = actualSerializer.ir().js();
+      this.h1h_1 = baseClassDiscriminator;
+      this.i1h_1 = serialName;
     }
-    actualSerializer.yq(this, value);
+    actualSerializer.jr(this, value);
   }
 };
-protoOf(StreamingJsonEncoder).yt = function (descriptor) {
-  var newMode = switchMode(this.i1g_1, descriptor);
-  if (!(newMode.s1i_1 === _Char___init__impl__6a9atx(0))) {
-    this.h1g_1.n1e(newMode.s1i_1);
-    this.h1g_1.i1e();
+protoOf(StreamingJsonEncoder).ru = function (descriptor) {
+  var newMode = switchMode(this.b1h_1, descriptor);
+  if (!(newMode.l1j_1 === _Char___init__impl__6a9atx(0))) {
+    this.a1h_1.g1f(newMode.l1j_1);
+    this.a1h_1.b1f();
   }
-  var discriminator = this.o1g_1;
+  var discriminator = this.h1h_1;
   if (!(discriminator == null)) {
-    var tmp0_elvis_lhs = this.p1g_1;
-    encodeTypeInfo(this, discriminator, tmp0_elvis_lhs == null ? descriptor.es() : tmp0_elvis_lhs);
-    this.o1g_1 = null;
-    this.p1g_1 = null;
+    var tmp0_elvis_lhs = this.i1h_1;
+    encodeTypeInfo(this, discriminator, tmp0_elvis_lhs == null ? descriptor.js() : tmp0_elvis_lhs);
+    this.h1h_1 = null;
+    this.i1h_1 = null;
   }
-  if (this.j1g_1.equals(newMode)) {
+  if (this.c1h_1.equals(newMode)) {
     return this;
   }
-  var tmp1_safe_receiver = this.k1g_1;
+  var tmp1_safe_receiver = this.d1h_1;
   var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver[newMode.a1_1];
-  return tmp2_elvis_lhs == null ? new StreamingJsonEncoder(this.h1g_1, this.i1g_1, newMode, this.k1g_1) : tmp2_elvis_lhs;
+  return tmp2_elvis_lhs == null ? new StreamingJsonEncoder(this.a1h_1, this.b1h_1, newMode, this.d1h_1) : tmp2_elvis_lhs;
 };
-protoOf(StreamingJsonEncoder).zt = function (descriptor) {
-  if (!(this.j1g_1.t1i_1 === _Char___init__impl__6a9atx(0))) {
-    this.h1g_1.j1e();
-    this.h1g_1.l1e();
-    this.h1g_1.n1e(this.j1g_1.t1i_1);
+protoOf(StreamingJsonEncoder).su = function (descriptor) {
+  if (!(this.c1h_1.m1j_1 === _Char___init__impl__6a9atx(0))) {
+    this.a1h_1.c1f();
+    this.a1h_1.e1f();
+    this.a1h_1.g1f(this.c1h_1.m1j_1);
   }
 };
-protoOf(StreamingJsonEncoder).qu = function (descriptor, index) {
-  switch (this.j1g_1.a1_1) {
+protoOf(StreamingJsonEncoder).jv = function (descriptor, index) {
+  switch (this.c1h_1.a1_1) {
     case 1:
-      if (!this.h1g_1.h1e_1) {
-        this.h1g_1.n1e(_Char___init__impl__6a9atx(44));
+      if (!this.a1h_1.a1f_1) {
+        this.a1h_1.g1f(_Char___init__impl__6a9atx(44));
       }
 
-      this.h1g_1.k1e();
+      this.a1h_1.d1f();
       break;
     case 2:
-      if (!this.h1g_1.h1e_1) {
+      if (!this.a1h_1.a1f_1) {
         var tmp = this;
         var tmp_0;
         if ((index % 2 | 0) === 0) {
-          this.h1g_1.n1e(_Char___init__impl__6a9atx(44));
-          this.h1g_1.k1e();
+          this.a1h_1.g1f(_Char___init__impl__6a9atx(44));
+          this.a1h_1.d1f();
           tmp_0 = true;
         } else {
-          this.h1g_1.n1e(_Char___init__impl__6a9atx(58));
-          this.h1g_1.m1e();
+          this.a1h_1.g1f(_Char___init__impl__6a9atx(58));
+          this.a1h_1.f1f();
           tmp_0 = false;
         }
-        tmp.n1g_1 = tmp_0;
+        tmp.g1h_1 = tmp_0;
       } else {
-        this.n1g_1 = true;
-        this.h1g_1.k1e();
+        this.g1h_1 = true;
+        this.a1h_1.d1f();
       }
 
       break;
     case 3:
       if (index === 0)
-        this.n1g_1 = true;
+        this.g1h_1 = true;
       if (index === 1) {
-        this.h1g_1.n1e(_Char___init__impl__6a9atx(44));
-        this.h1g_1.m1e();
-        this.n1g_1 = false;
+        this.a1h_1.g1f(_Char___init__impl__6a9atx(44));
+        this.a1h_1.f1f();
+        this.g1h_1 = false;
       }
 
       break;
     default:
-      if (!this.h1g_1.h1e_1) {
-        this.h1g_1.n1e(_Char___init__impl__6a9atx(44));
+      if (!this.a1h_1.a1f_1) {
+        this.a1h_1.g1f(_Char___init__impl__6a9atx(44));
       }
 
-      this.h1g_1.k1e();
-      this.bv(getJsonElementName(descriptor, this.i1g_1, index));
-      this.h1g_1.n1e(_Char___init__impl__6a9atx(58));
-      this.h1g_1.m1e();
+      this.a1h_1.d1f();
+      this.uv(getJsonElementName(descriptor, this.b1h_1, index));
+      this.a1h_1.g1f(_Char___init__impl__6a9atx(58));
+      this.a1h_1.f1f();
       break;
   }
   return true;
 };
-protoOf(StreamingJsonEncoder).dv = function (descriptor) {
+protoOf(StreamingJsonEncoder).wv = function (descriptor) {
   var tmp;
   if (get_isUnsignedNumber(descriptor)) {
     // Inline function 'kotlinx.serialization.json.internal.StreamingJsonEncoder.composerAs' call
     var tmp_0;
-    var tmp_1 = this.h1g_1;
+    var tmp_1 = this.a1h_1;
     if (tmp_1 instanceof ComposerForUnsignedNumbers) {
-      tmp_0 = this.h1g_1;
+      tmp_0 = this.a1h_1;
     } else {
-      var tmp0 = this.h1g_1.g1e_1;
-      var p1 = this.n1g_1;
+      var tmp0 = this.a1h_1.z1e_1;
+      var p1 = this.g1h_1;
       tmp_0 = new ComposerForUnsignedNumbers(tmp0, p1);
     }
     var tmp$ret$1 = tmp_0;
-    tmp = new StreamingJsonEncoder(tmp$ret$1, this.i1g_1, this.j1g_1, null);
+    tmp = new StreamingJsonEncoder(tmp$ret$1, this.b1h_1, this.c1h_1, null);
   } else if (get_isUnquotedLiteral(descriptor)) {
     // Inline function 'kotlinx.serialization.json.internal.StreamingJsonEncoder.composerAs' call
     var tmp_2;
-    var tmp_3 = this.h1g_1;
+    var tmp_3 = this.a1h_1;
     if (tmp_3 instanceof ComposerForUnquotedLiterals) {
-      tmp_2 = this.h1g_1;
+      tmp_2 = this.a1h_1;
     } else {
-      var tmp0_0 = this.h1g_1.g1e_1;
-      var p1_0 = this.n1g_1;
+      var tmp0_0 = this.a1h_1.z1e_1;
+      var p1_0 = this.g1h_1;
       tmp_2 = new ComposerForUnquotedLiterals(tmp0_0, p1_0);
     }
     var tmp$ret$3 = tmp_2;
-    tmp = new StreamingJsonEncoder(tmp$ret$3, this.i1g_1, this.j1g_1, null);
-  } else if (!(this.o1g_1 == null)) {
+    tmp = new StreamingJsonEncoder(tmp$ret$3, this.b1h_1, this.c1h_1, null);
+  } else if (!(this.h1h_1 == null)) {
     // Inline function 'kotlin.apply' call
-    this.p1g_1 = descriptor.es();
+    this.i1h_1 = descriptor.js();
     tmp = this;
   } else {
-    tmp = protoOf(AbstractEncoder).dv.call(this, descriptor);
+    tmp = protoOf(AbstractEncoder).wv.call(this, descriptor);
   }
   return tmp;
 };
-protoOf(StreamingJsonEncoder).su = function () {
-  this.h1g_1.p1e('null');
+protoOf(StreamingJsonEncoder).lv = function () {
+  this.a1h_1.i1f('null');
 };
-protoOf(StreamingJsonEncoder).tu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).mv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.y1e(value);
+    this.a1h_1.r1f(value);
   }
 };
-protoOf(StreamingJsonEncoder).uu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).nv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.t1e(value);
+    this.a1h_1.m1f(value);
   }
 };
-protoOf(StreamingJsonEncoder).vu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).ov = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.v1e(value);
+    this.a1h_1.o1f(value);
   }
 };
-protoOf(StreamingJsonEncoder).wu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).pv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.w1e(value);
+    this.a1h_1.p1f(value);
   }
 };
-protoOf(StreamingJsonEncoder).xu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).qv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.x1e(value);
+    this.a1h_1.q1f(value);
   }
 };
-protoOf(StreamingJsonEncoder).yu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).rv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.r1e(value);
+    this.a1h_1.k1f(value);
   }
-  if (!this.m1g_1.s1c_1 && !isFinite(value)) {
-    throw InvalidFloatingPointEncoded(value, toString(this.h1g_1.g1e_1));
+  if (!this.f1h_1.l1d_1 && !isFinite(value)) {
+    throw InvalidFloatingPointEncoded(value, toString(this.a1h_1.z1e_1));
   }
 };
-protoOf(StreamingJsonEncoder).zu = function (value) {
-  if (this.n1g_1) {
-    this.bv(value.toString());
+protoOf(StreamingJsonEncoder).sv = function (value) {
+  if (this.g1h_1) {
+    this.uv(value.toString());
   } else {
-    this.h1g_1.s1e(value);
+    this.a1h_1.l1f(value);
   }
-  if (!this.m1g_1.s1c_1 && !isFinite_0(value)) {
-    throw InvalidFloatingPointEncoded(value, toString(this.h1g_1.g1e_1));
+  if (!this.f1h_1.l1d_1 && !isFinite_0(value)) {
+    throw InvalidFloatingPointEncoded(value, toString(this.a1h_1.z1e_1));
   }
 };
-protoOf(StreamingJsonEncoder).av = function (value) {
-  this.bv(toString_1(value));
+protoOf(StreamingJsonEncoder).tv = function (value) {
+  this.uv(toString_1(value));
 };
-protoOf(StreamingJsonEncoder).bv = function (value) {
-  return this.h1g_1.z1e(value);
+protoOf(StreamingJsonEncoder).uv = function (value) {
+  return this.a1h_1.s1f(value);
 };
-protoOf(StreamingJsonEncoder).cv = function (enumDescriptor, index) {
-  this.bv(enumDescriptor.js(index));
+protoOf(StreamingJsonEncoder).vv = function (enumDescriptor, index) {
+  this.uv(enumDescriptor.ct(index));
 };
 function get_isUnsignedNumber(_this__u8e3s4) {
   _init_properties_StreamingJsonEncoder_kt__pn1bsi();
-  return _this__u8e3s4.gs() && get_unsignedNumberDescriptors().a3(_this__u8e3s4);
+  return _this__u8e3s4.zs() && get_unsignedNumberDescriptors().a3(_this__u8e3s4);
 }
 function get_isUnquotedLiteral(_this__u8e3s4) {
   _init_properties_StreamingJsonEncoder_kt__pn1bsi();
-  return _this__u8e3s4.gs() && equals(_this__u8e3s4, get_jsonUnquotedLiteralDescriptor());
+  return _this__u8e3s4.zs() && equals(_this__u8e3s4, get_jsonUnquotedLiteralDescriptor());
 }
 var properties_initialized_StreamingJsonEncoder_kt_6ifwwk;
 function _init_properties_StreamingJsonEncoder_kt__pn1bsi() {
   if (!properties_initialized_StreamingJsonEncoder_kt_6ifwwk) {
     properties_initialized_StreamingJsonEncoder_kt_6ifwwk = true;
-    unsignedNumberDescriptors = setOf([serializer_1(Companion_getInstance_0()).xq(), serializer_0(Companion_getInstance()).xq(), serializer_2(Companion_getInstance_1()).xq(), serializer_3(Companion_getInstance_2()).xq()]);
+    unsignedNumberDescriptors = setOf([serializer_1(Companion_getInstance_0()).ir(), serializer_0(Companion_getInstance()).ir(), serializer_2(Companion_getInstance_1()).ir(), serializer_3(Companion_getInstance_2()).ir()]);
   }
 }
 function get_ESCAPE_STRINGS() {
@@ -3064,14 +3064,14 @@ function printQuoted(_this__u8e3s4, value) {
       var this_0 = charCodeAt(value, i);
       var c = Char__toInt_impl_vasixd(this_0);
       if (c < get_ESCAPE_STRINGS().length && !(get_ESCAPE_STRINGS()[c] == null)) {
-        _this__u8e3s4.wd(value, lastPos, i);
+        _this__u8e3s4.xd(value, lastPos, i);
         _this__u8e3s4.s(get_ESCAPE_STRINGS()[c]);
         lastPos = i + 1 | 0;
       }
     }
      while (inductionVariable <= last);
   if (!(lastPos === 0))
-    _this__u8e3s4.wd(value, lastPos, value.length);
+    _this__u8e3s4.xd(value, lastPos, value.length);
   else
     _this__u8e3s4.s(value);
   _this__u8e3s4.u(_Char___init__impl__6a9atx(34));
@@ -3180,44 +3180,44 @@ function _init_properties_StringOps_kt__fcy1db() {
 }
 function unparsedPrimitive($this, literal, primitive, tag) {
   var type = startsWith(primitive, 'i') ? 'an ' + primitive : 'a ' + primitive;
-  throw JsonDecodingException_0(-1, "Failed to parse literal '" + literal.toString() + "' as " + type + ' value at element: ' + $this.f1j(tag), toString($this.g1j()));
+  throw JsonDecodingException_0(-1, "Failed to parse literal '" + literal.toString() + "' as " + type + ' value at element: ' + $this.y1j(tag), toString($this.z1j()));
 }
 function AbstractJsonTreeDecoder(json, value, polymorphicDiscriminator) {
   polymorphicDiscriminator = polymorphicDiscriminator === VOID ? null : polymorphicDiscriminator;
   NamedValueDecoder.call(this);
-  this.b1j_1 = json;
-  this.c1j_1 = value;
-  this.d1j_1 = polymorphicDiscriminator;
-  this.e1j_1 = this.z1c().v1a_1;
+  this.u1j_1 = json;
+  this.v1j_1 = value;
+  this.w1j_1 = polymorphicDiscriminator;
+  this.x1j_1 = this.s1d().o1b_1;
 }
-protoOf(AbstractJsonTreeDecoder).z1c = function () {
-  return this.b1j_1;
+protoOf(AbstractJsonTreeDecoder).s1d = function () {
+  return this.u1j_1;
 };
 protoOf(AbstractJsonTreeDecoder).d2 = function () {
-  return this.c1j_1;
+  return this.v1j_1;
 };
-protoOf(AbstractJsonTreeDecoder).mu = function () {
-  return this.z1c().mu();
+protoOf(AbstractJsonTreeDecoder).fv = function () {
+  return this.s1d().fv();
 };
-protoOf(AbstractJsonTreeDecoder).g1j = function () {
-  var tmp0_safe_receiver = this.c18();
+protoOf(AbstractJsonTreeDecoder).z1j = function () {
+  var tmp0_safe_receiver = this.v18();
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
   } else {
     // Inline function 'kotlin.let' call
-    tmp = this.h1j(tmp0_safe_receiver);
+    tmp = this.a1k(tmp0_safe_receiver);
   }
   var tmp1_elvis_lhs = tmp;
   return tmp1_elvis_lhs == null ? this.d2() : tmp1_elvis_lhs;
 };
-protoOf(AbstractJsonTreeDecoder).f1j = function (currentTag) {
-  return this.e18() + ('.' + currentTag);
+protoOf(AbstractJsonTreeDecoder).y1j = function (currentTag) {
+  return this.x18() + ('.' + currentTag);
 };
-protoOf(AbstractJsonTreeDecoder).a1d = function () {
-  return this.g1j();
+protoOf(AbstractJsonTreeDecoder).t1d = function () {
+  return this.z1j();
 };
-protoOf(AbstractJsonTreeDecoder).xt = function (deserializer) {
+protoOf(AbstractJsonTreeDecoder).qu = function (deserializer) {
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.decodeSerializableValuePolymorphic' call
@@ -3225,24 +3225,24 @@ protoOf(AbstractJsonTreeDecoder).xt = function (deserializer) {
     if (!(deserializer instanceof AbstractPolymorphicSerializer)) {
       tmp = true;
     } else {
-      tmp = this.z1c().v1a_1.q1c_1;
+      tmp = this.s1d().o1b_1.j1d_1;
     }
     if (tmp) {
-      tmp$ret$0 = deserializer.zq(this);
+      tmp$ret$0 = deserializer.kr(this);
       break $l$block;
     }
-    var discriminator = classDiscriminator(deserializer.xq(), this.z1c());
-    var tmp0 = this.a1d();
+    var discriminator = classDiscriminator(deserializer.ir(), this.s1d());
+    var tmp0 = this.t1d();
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var serialName = deserializer.xq().es();
+    var serialName = deserializer.ir().js();
     if (!(tmp0 instanceof JsonObject)) {
       var tmp_0 = getKClass(JsonObject).q();
       var tmp_1 = getKClassFromExpression(tmp0).q();
-      var tmp$ret$1 = this.e18();
+      var tmp$ret$1 = this.x18();
       throw JsonDecodingException_0(-1, 'Expected ' + tmp_0 + ', but had ' + tmp_1 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$1, toString(tmp0));
     }
     var jsonTree = tmp0;
-    var tmp0_safe_receiver = jsonTree.hf(discriminator);
+    var tmp0_safe_receiver = jsonTree.if(discriminator);
     var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : get_jsonPrimitive(tmp0_safe_receiver);
     var type = tmp1_safe_receiver == null ? null : get_contentOrNull(tmp1_safe_receiver);
     var tmp_2;
@@ -3259,16 +3259,16 @@ protoOf(AbstractJsonTreeDecoder).xt = function (deserializer) {
     }
     var tmp_4 = tmp_2;
     var actualSerializer = isInterface(tmp_4, DeserializationStrategy) ? tmp_4 : THROW_CCE();
-    tmp$ret$0 = readPolymorphicJson(this.z1c(), discriminator, jsonTree, actualSerializer);
+    tmp$ret$0 = readPolymorphicJson(this.s1d(), discriminator, jsonTree, actualSerializer);
   }
   return tmp$ret$0;
 };
-protoOf(AbstractJsonTreeDecoder).d18 = function (parentName, childName) {
+protoOf(AbstractJsonTreeDecoder).w18 = function (parentName, childName) {
   return childName;
 };
-protoOf(AbstractJsonTreeDecoder).yt = function (descriptor) {
-  var currentObject = this.g1j();
-  var tmp0_subject = descriptor.fs();
+protoOf(AbstractJsonTreeDecoder).ru = function (descriptor) {
+  var currentObject = this.z1j();
+  var tmp0_subject = descriptor.ys();
   var tmp;
   var tmp_0;
   if (equals(tmp0_subject, LIST_getInstance())) {
@@ -3277,23 +3277,23 @@ protoOf(AbstractJsonTreeDecoder).yt = function (descriptor) {
     tmp_0 = tmp0_subject instanceof PolymorphicKind;
   }
   if (tmp_0) {
-    var tmp_1 = this.z1c();
+    var tmp_1 = this.s1d();
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var serialName = descriptor.es();
+    var serialName = descriptor.js();
     if (!(currentObject instanceof JsonArray)) {
       var tmp_2 = getKClass(JsonArray).q();
       var tmp_3 = getKClassFromExpression(currentObject).q();
-      var tmp$ret$0 = this.e18();
+      var tmp$ret$0 = this.x18();
       throw JsonDecodingException_0(-1, 'Expected ' + tmp_2 + ', but had ' + tmp_3 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString(currentObject));
     }
     tmp = new JsonTreeListDecoder(tmp_1, currentObject);
   } else {
     if (equals(tmp0_subject, MAP_getInstance())) {
       // Inline function 'kotlinx.serialization.json.internal.selectMapMode' call
-      var this_0 = this.z1c();
-      var keyDescriptor = carrierDescriptor(descriptor.ms(0), this_0.mu());
-      var keyKind = keyDescriptor.fs();
+      var this_0 = this.s1d();
+      var keyDescriptor = carrierDescriptor(descriptor.ft(0), this_0.fv());
+      var keyKind = keyDescriptor.ys();
       var tmp_4;
       var tmp_5;
       if (keyKind instanceof PrimitiveKind) {
@@ -3302,27 +3302,27 @@ protoOf(AbstractJsonTreeDecoder).yt = function (descriptor) {
         tmp_5 = equals(keyKind, ENUM_getInstance());
       }
       if (tmp_5) {
-        var tmp_6 = this.z1c();
+        var tmp_6 = this.s1d();
         // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
         // Inline function 'kotlinx.serialization.json.internal.cast' call
-        var serialName_0 = descriptor.es();
+        var serialName_0 = descriptor.js();
         if (!(currentObject instanceof JsonObject)) {
           var tmp_7 = getKClass(JsonObject).q();
           var tmp_8 = getKClassFromExpression(currentObject).q();
-          var tmp$ret$3 = this.e18();
+          var tmp$ret$3 = this.x18();
           throw JsonDecodingException_0(-1, 'Expected ' + tmp_7 + ', but had ' + tmp_8 + ' as the serialized body of ' + serialName_0 + ' at element: ' + tmp$ret$3, toString(currentObject));
         }
         tmp_4 = new JsonTreeMapDecoder(tmp_6, currentObject);
       } else {
-        if (this_0.v1a_1.l1c_1) {
-          var tmp_9 = this.z1c();
+        if (this_0.o1b_1.e1d_1) {
+          var tmp_9 = this.s1d();
           // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
           // Inline function 'kotlinx.serialization.json.internal.cast' call
-          var serialName_1 = descriptor.es();
+          var serialName_1 = descriptor.js();
           if (!(currentObject instanceof JsonArray)) {
             var tmp_10 = getKClass(JsonArray).q();
             var tmp_11 = getKClassFromExpression(currentObject).q();
-            var tmp$ret$7 = this.e18();
+            var tmp$ret$7 = this.x18();
             throw JsonDecodingException_0(-1, 'Expected ' + tmp_10 + ', but had ' + tmp_11 + ' as the serialized body of ' + serialName_1 + ' at element: ' + tmp$ret$7, toString(currentObject));
           }
           tmp_4 = new JsonTreeListDecoder(tmp_9, currentObject);
@@ -3332,62 +3332,62 @@ protoOf(AbstractJsonTreeDecoder).yt = function (descriptor) {
       }
       tmp = tmp_4;
     } else {
-      var tmp_12 = this.z1c();
+      var tmp_12 = this.s1d();
       // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
       // Inline function 'kotlinx.serialization.json.internal.cast' call
-      var serialName_2 = descriptor.es();
+      var serialName_2 = descriptor.js();
       if (!(currentObject instanceof JsonObject)) {
         var tmp_13 = getKClass(JsonObject).q();
         var tmp_14 = getKClassFromExpression(currentObject).q();
-        var tmp$ret$12 = this.e18();
+        var tmp$ret$12 = this.x18();
         throw JsonDecodingException_0(-1, 'Expected ' + tmp_13 + ', but had ' + tmp_14 + ' as the serialized body of ' + serialName_2 + ' at element: ' + tmp$ret$12, toString(currentObject));
       }
-      tmp = new JsonTreeDecoder(tmp_12, currentObject, this.d1j_1);
+      tmp = new JsonTreeDecoder(tmp_12, currentObject, this.w1j_1);
     }
   }
   return tmp;
 };
-protoOf(AbstractJsonTreeDecoder).zt = function (descriptor) {
+protoOf(AbstractJsonTreeDecoder).su = function (descriptor) {
 };
-protoOf(AbstractJsonTreeDecoder).jt = function () {
-  var tmp = this.g1j();
+protoOf(AbstractJsonTreeDecoder).cu = function () {
+  var tmp = this.z1j();
   return !(tmp instanceof JsonNull);
 };
-protoOf(AbstractJsonTreeDecoder).i1j = function (tag, enumDescriptor) {
-  var tmp = this.z1c();
+protoOf(AbstractJsonTreeDecoder).b1k = function (tag, enumDescriptor) {
+  var tmp = this.s1d();
   // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
-  var tmp2 = this.h1j(tag);
+  var tmp2 = this.a1k(tag);
   // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
   // Inline function 'kotlinx.serialization.json.internal.cast' call
-  var serialName = enumDescriptor.es();
+  var serialName = enumDescriptor.js();
   if (!(tmp2 instanceof JsonPrimitive)) {
     var tmp_0 = getKClass(JsonPrimitive).q();
     var tmp_1 = getKClassFromExpression(tmp2).q();
-    var tmp$ret$0 = this.f1j(tag);
+    var tmp$ret$0 = this.y1j(tag);
     throw JsonDecodingException_0(-1, 'Expected ' + tmp_0 + ', but had ' + tmp_1 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString(tmp2));
   }
-  return getJsonNameIndexOrThrow(enumDescriptor, tmp, tmp2.c1d());
+  return getJsonNameIndexOrThrow(enumDescriptor, tmp, tmp2.v1d());
 };
-protoOf(AbstractJsonTreeDecoder).q18 = function (tag, enumDescriptor) {
-  return this.i1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE(), enumDescriptor);
+protoOf(AbstractJsonTreeDecoder).j19 = function (tag, enumDescriptor) {
+  return this.b1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE(), enumDescriptor);
 };
-protoOf(AbstractJsonTreeDecoder).j1j = function (tag) {
-  return !(this.h1j(tag) === JsonNull_getInstance());
+protoOf(AbstractJsonTreeDecoder).c1k = function (tag) {
+  return !(this.a1k(tag) === JsonNull_getInstance());
 };
-protoOf(AbstractJsonTreeDecoder).g18 = function (tag) {
-  return this.j1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).z18 = function (tag) {
+  return this.c1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).k1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).d1k = function (tag) {
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'boolean' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3412,20 +3412,20 @@ protoOf(AbstractJsonTreeDecoder).k1j = function (tag) {
   }
   return tmp$ret$4;
 };
-protoOf(AbstractJsonTreeDecoder).h18 = function (tag) {
-  return this.k1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).a19 = function (tag) {
+  return this.d1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).l1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).e1k = function (tag) {
   var tmp$ret$5;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'byte' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3459,20 +3459,20 @@ protoOf(AbstractJsonTreeDecoder).l1j = function (tag) {
   }
   return tmp$ret$5;
 };
-protoOf(AbstractJsonTreeDecoder).i18 = function (tag) {
-  return this.l1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).b19 = function (tag) {
+  return this.e1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).m1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).f1k = function (tag) {
   var tmp$ret$5;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'short' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3506,20 +3506,20 @@ protoOf(AbstractJsonTreeDecoder).m1j = function (tag) {
   }
   return tmp$ret$5;
 };
-protoOf(AbstractJsonTreeDecoder).j18 = function (tag) {
-  return this.m1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).c19 = function (tag) {
+  return this.f1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).n1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).g1k = function (tag) {
   var tmp$ret$5;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'int' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3553,20 +3553,20 @@ protoOf(AbstractJsonTreeDecoder).n1j = function (tag) {
   }
   return tmp$ret$5;
 };
-protoOf(AbstractJsonTreeDecoder).k18 = function (tag) {
-  return this.n1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).d19 = function (tag) {
+  return this.g1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).o1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).h1k = function (tag) {
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'long' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3591,20 +3591,20 @@ protoOf(AbstractJsonTreeDecoder).o1j = function (tag) {
   }
   return tmp$ret$4;
 };
-protoOf(AbstractJsonTreeDecoder).l18 = function (tag) {
-  return this.o1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).e19 = function (tag) {
+  return this.h1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).p1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).i1k = function (tag) {
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'float' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3628,25 +3628,25 @@ protoOf(AbstractJsonTreeDecoder).p1j = function (tag) {
     }
   }
   var result = tmp$ret$4;
-  var specialFp = this.z1c().v1a_1.s1c_1;
+  var specialFp = this.s1d().o1b_1.l1d_1;
   if (specialFp || isFinite(result))
     return result;
-  throw InvalidFloatingPointDecoded(result, tag, toString(this.g1j()));
+  throw InvalidFloatingPointDecoded(result, tag, toString(this.z1j()));
 };
-protoOf(AbstractJsonTreeDecoder).m18 = function (tag) {
-  return this.p1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).f19 = function (tag) {
+  return this.i1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).q1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).j1k = function (tag) {
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'double' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
@@ -3670,30 +3670,30 @@ protoOf(AbstractJsonTreeDecoder).q1j = function (tag) {
     }
   }
   var result = tmp$ret$4;
-  var specialFp = this.z1c().v1a_1.s1c_1;
+  var specialFp = this.s1d().o1b_1.l1d_1;
   if (specialFp || isFinite_0(result))
     return result;
-  throw InvalidFloatingPointDecoded(result, tag, toString(this.g1j()));
+  throw InvalidFloatingPointDecoded(result, tag, toString(this.z1j()));
 };
-protoOf(AbstractJsonTreeDecoder).n18 = function (tag) {
-  return this.q1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).g19 = function (tag) {
+  return this.j1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).r1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).k1k = function (tag) {
   var tmp$ret$4;
   $l$block: {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var value = this.h1j(tag);
+    var value = this.a1k(tag);
     if (!(value instanceof JsonPrimitive)) {
       var tmp = getKClass(JsonPrimitive).q();
       var tmp_0 = getKClassFromExpression(value).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'char' + ' at element: ' + tmp$ret$0, toString(value));
     }
     var literal = value;
     try {
-      var tmp0_elvis_lhs = new Char(single(literal.c1d()));
+      var tmp0_elvis_lhs = new Char(single(literal.v1d()));
       var tmp_1;
       if (tmp0_elvis_lhs == null) {
         unparsedPrimitive(this, literal, 'char', tag);
@@ -3713,81 +3713,81 @@ protoOf(AbstractJsonTreeDecoder).r1j = function (tag) {
   }
   return tmp$ret$4;
 };
-protoOf(AbstractJsonTreeDecoder).o18 = function (tag) {
-  return this.r1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).h19 = function (tag) {
+  return this.k1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).s1j = function (tag) {
+protoOf(AbstractJsonTreeDecoder).l1k = function (tag) {
   // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
   // Inline function 'kotlinx.serialization.json.internal.cast' call
-  var value = this.h1j(tag);
+  var value = this.a1k(tag);
   if (!(value instanceof JsonPrimitive)) {
     var tmp = getKClass(JsonPrimitive).q();
     var tmp_0 = getKClassFromExpression(value).q();
-    var tmp$ret$0 = this.f1j(tag);
+    var tmp$ret$0 = this.y1j(tag);
     throw JsonDecodingException_0(-1, 'Expected ' + tmp + ', but had ' + tmp_0 + ' as the serialized body of ' + 'string' + ' at element: ' + tmp$ret$0, toString(value));
   }
   var value_0 = value;
   if (!(value_0 instanceof JsonLiteral))
-    throw JsonDecodingException_0(-1, "Expected string value for a non-null key '" + tag + "', got null literal instead at element: " + this.f1j(tag), toString(this.g1j()));
-  if (!value_0.l1d_1 && !this.z1c().v1a_1.k1c_1) {
-    throw JsonDecodingException_0(-1, "String literal for key '" + tag + "' should be quoted at element: " + this.f1j(tag) + ".\nUse 'isLenient = true' in 'Json {}' builder to accept non-compliant JSON.", toString(this.g1j()));
+    throw JsonDecodingException_0(-1, "Expected string value for a non-null key '" + tag + "', got null literal instead at element: " + this.y1j(tag), toString(this.z1j()));
+  if (!value_0.e1e_1 && !this.s1d().o1b_1.d1d_1) {
+    throw JsonDecodingException_0(-1, "String literal for key '" + tag + "' should be quoted at element: " + this.y1j(tag) + ".\nUse 'isLenient = true' in 'Json {}' builder to accept non-compliant JSON.", toString(this.z1j()));
   }
-  return value_0.n1d_1;
+  return value_0.g1e_1;
 };
-protoOf(AbstractJsonTreeDecoder).p18 = function (tag) {
-  return this.s1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
+protoOf(AbstractJsonTreeDecoder).i19 = function (tag) {
+  return this.l1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE());
 };
-protoOf(AbstractJsonTreeDecoder).t1j = function (tag, inlineDescriptor) {
+protoOf(AbstractJsonTreeDecoder).m1k = function (tag, inlineDescriptor) {
   var tmp;
   if (get_isUnsignedNumber(inlineDescriptor)) {
-    var tmp_0 = this.z1c();
+    var tmp_0 = this.s1d();
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.getPrimitiveValue' call
-    var tmp2 = this.h1j(tag);
+    var tmp2 = this.a1k(tag);
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var serialName = inlineDescriptor.es();
+    var serialName = inlineDescriptor.js();
     if (!(tmp2 instanceof JsonPrimitive)) {
       var tmp_1 = getKClass(JsonPrimitive).q();
       var tmp_2 = getKClassFromExpression(tmp2).q();
-      var tmp$ret$0 = this.f1j(tag);
+      var tmp$ret$0 = this.y1j(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp_1 + ', but had ' + tmp_2 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString(tmp2));
     }
-    var lexer = StringJsonLexer_0(tmp_0, tmp2.c1d());
-    tmp = new JsonDecoderForUnsignedTypes(lexer, this.z1c());
+    var lexer = StringJsonLexer_0(tmp_0, tmp2.v1d());
+    tmp = new JsonDecoderForUnsignedTypes(lexer, this.s1d());
   } else {
-    tmp = protoOf(NamedValueDecoder).r18.call(this, tag, inlineDescriptor);
+    tmp = protoOf(NamedValueDecoder).k19.call(this, tag, inlineDescriptor);
   }
   return tmp;
 };
-protoOf(AbstractJsonTreeDecoder).r18 = function (tag, inlineDescriptor) {
-  return this.t1j((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE(), inlineDescriptor);
+protoOf(AbstractJsonTreeDecoder).k19 = function (tag, inlineDescriptor) {
+  return this.m1k((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE(), inlineDescriptor);
 };
-protoOf(AbstractJsonTreeDecoder).vt = function (descriptor) {
-  return !(this.c18() == null) ? protoOf(NamedValueDecoder).vt.call(this, descriptor) : (new JsonPrimitiveDecoder(this.z1c(), this.d2(), this.d1j_1)).vt(descriptor);
+protoOf(AbstractJsonTreeDecoder).ou = function (descriptor) {
+  return !(this.v18() == null) ? protoOf(NamedValueDecoder).ou.call(this, descriptor) : (new JsonPrimitiveDecoder(this.s1d(), this.d2(), this.w1j_1)).ou(descriptor);
 };
 function setForceNull($this, descriptor, index) {
-  $this.d1k_1 = (!$this.z1c().v1a_1.n1c_1 && !descriptor.ns(index) && descriptor.ms(index).xr());
-  return $this.d1k_1;
+  $this.w1k_1 = (!$this.s1d().o1b_1.g1d_1 && !descriptor.gt(index) && descriptor.ft(index).rs());
+  return $this.w1k_1;
 }
 function JsonTreeDecoder(json, value, polymorphicDiscriminator, polyDescriptor) {
   polymorphicDiscriminator = polymorphicDiscriminator === VOID ? null : polymorphicDiscriminator;
   polyDescriptor = polyDescriptor === VOID ? null : polyDescriptor;
   AbstractJsonTreeDecoder.call(this, json, value, polymorphicDiscriminator);
-  this.a1k_1 = value;
-  this.b1k_1 = polyDescriptor;
-  this.c1k_1 = 0;
-  this.d1k_1 = false;
+  this.t1k_1 = value;
+  this.u1k_1 = polyDescriptor;
+  this.v1k_1 = 0;
+  this.w1k_1 = false;
 }
 protoOf(JsonTreeDecoder).d2 = function () {
-  return this.a1k_1;
+  return this.t1k_1;
 };
-protoOf(JsonTreeDecoder).ou = function (descriptor) {
-  $l$loop: while (this.c1k_1 < descriptor.hs()) {
-    var _unary__edvuaz = this.c1k_1;
-    this.c1k_1 = _unary__edvuaz + 1 | 0;
-    var name = this.x17(descriptor, _unary__edvuaz);
-    var index = this.c1k_1 - 1 | 0;
-    this.d1k_1 = false;
+protoOf(JsonTreeDecoder).hv = function (descriptor) {
+  $l$loop: while (this.v1k_1 < descriptor.at()) {
+    var _unary__edvuaz = this.v1k_1;
+    this.v1k_1 = _unary__edvuaz + 1 | 0;
+    var name = this.q18(descriptor, _unary__edvuaz);
+    var index = this.v1k_1 - 1 | 0;
+    this.w1k_1 = false;
     var tmp;
     // Inline function 'kotlin.collections.contains' call
     // Inline function 'kotlin.collections.containsKey' call
@@ -3798,17 +3798,17 @@ protoOf(JsonTreeDecoder).ou = function (descriptor) {
       tmp = setForceNull(this, descriptor, index);
     }
     if (tmp) {
-      if (!this.e1j_1.p1c_1)
+      if (!this.x1j_1.i1d_1)
         return index;
-      var tmp0 = this.z1c();
+      var tmp0 = this.s1d();
       var tmp$ret$3;
       $l$block_2: {
         // Inline function 'kotlinx.serialization.json.internal.tryCoerceValue' call
-        var isOptional = descriptor.ns(index);
-        var elementDescriptor = descriptor.ms(index);
+        var isOptional = descriptor.gt(index);
+        var elementDescriptor = descriptor.ft(index);
         var tmp_0;
-        if (isOptional && !elementDescriptor.xr()) {
-          var tmp_1 = this.e1k(name);
+        if (isOptional && !elementDescriptor.rs()) {
+          var tmp_1 = this.x1k(name);
           tmp_0 = tmp_1 instanceof JsonNull;
         } else {
           tmp_0 = false;
@@ -3817,10 +3817,10 @@ protoOf(JsonTreeDecoder).ou = function (descriptor) {
           tmp$ret$3 = true;
           break $l$block_2;
         }
-        if (equals(elementDescriptor.fs(), ENUM_getInstance())) {
+        if (equals(elementDescriptor.ys(), ENUM_getInstance())) {
           var tmp_2;
-          if (elementDescriptor.xr()) {
-            var tmp_3 = this.e1k(name);
+          if (elementDescriptor.rs()) {
+            var tmp_3 = this.x1k(name);
             tmp_2 = tmp_3 instanceof JsonNull;
           } else {
             tmp_2 = false;
@@ -3829,7 +3829,7 @@ protoOf(JsonTreeDecoder).ou = function (descriptor) {
             tmp$ret$3 = false;
             break $l$block_2;
           }
-          var tmp_4 = this.e1k(name);
+          var tmp_4 = this.x1k(name);
           var tmp0_safe_receiver = tmp_4 instanceof JsonPrimitive ? tmp_4 : null;
           var tmp0_elvis_lhs = tmp0_safe_receiver == null ? null : get_contentOrNull(tmp0_safe_receiver);
           var tmp_5;
@@ -3841,7 +3841,7 @@ protoOf(JsonTreeDecoder).ou = function (descriptor) {
           }
           var enumValue = tmp_5;
           var enumIndex = getJsonNameIndex(elementDescriptor, tmp0, enumValue);
-          var coerceToNull = !tmp0.v1a_1.n1c_1 && elementDescriptor.xr();
+          var coerceToNull = !tmp0.o1b_1.g1d_1 && elementDescriptor.rs();
           if (enumIndex === -3 && (isOptional || coerceToNull)) {
             if (setForceNull(this, descriptor, index))
               return index;
@@ -3858,19 +3858,19 @@ protoOf(JsonTreeDecoder).ou = function (descriptor) {
   }
   return -1;
 };
-protoOf(JsonTreeDecoder).jt = function () {
-  return !this.d1k_1 && protoOf(AbstractJsonTreeDecoder).jt.call(this);
+protoOf(JsonTreeDecoder).cu = function () {
+  return !this.w1k_1 && protoOf(AbstractJsonTreeDecoder).cu.call(this);
 };
-protoOf(JsonTreeDecoder).y17 = function (descriptor, index) {
-  var strategy = namingStrategy(descriptor, this.z1c());
-  var baseName = descriptor.js(index);
+protoOf(JsonTreeDecoder).r18 = function (descriptor, index) {
+  var strategy = namingStrategy(descriptor, this.s1d());
+  var baseName = descriptor.ct(index);
   if (strategy == null) {
-    if (!this.e1j_1.t1c_1)
+    if (!this.x1j_1.m1d_1)
       return baseName;
     if (this.d2().i3().a3(baseName))
       return baseName;
   }
-  var deserializationNamesMap_0 = deserializationNamesMap(this.z1c(), descriptor);
+  var deserializationNamesMap_0 = deserializationNamesMap(this.s1d(), descriptor);
   // Inline function 'kotlin.collections.find' call
   var tmp0 = this.d2().i3();
   var tmp$ret$1;
@@ -3893,51 +3893,51 @@ protoOf(JsonTreeDecoder).y17 = function (descriptor, index) {
     // Inline function 'kotlin.let' call
     return tmp0_safe_receiver;
   }
-  var fallbackName = strategy == null ? null : strategy.u1f(descriptor, index, baseName);
+  var fallbackName = strategy == null ? null : strategy.n1g(descriptor, index, baseName);
   return fallbackName == null ? baseName : fallbackName;
 };
-protoOf(JsonTreeDecoder).h1j = function (tag) {
+protoOf(JsonTreeDecoder).a1k = function (tag) {
   return getValue(this.d2(), tag);
 };
-protoOf(JsonTreeDecoder).e1k = function (tag) {
-  return this.d2().hf(tag);
+protoOf(JsonTreeDecoder).x1k = function (tag) {
+  return this.d2().if(tag);
 };
-protoOf(JsonTreeDecoder).yt = function (descriptor) {
-  if (descriptor === this.b1k_1) {
-    var tmp = this.z1c();
-    var tmp2 = this.g1j();
+protoOf(JsonTreeDecoder).ru = function (descriptor) {
+  if (descriptor === this.u1k_1) {
+    var tmp = this.s1d();
+    var tmp2 = this.z1j();
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.cast' call
     // Inline function 'kotlinx.serialization.json.internal.cast' call
-    var serialName = this.b1k_1.es();
+    var serialName = this.u1k_1.js();
     if (!(tmp2 instanceof JsonObject)) {
       var tmp_0 = getKClass(JsonObject).q();
       var tmp_1 = getKClassFromExpression(tmp2).q();
-      var tmp$ret$0 = this.e18();
+      var tmp$ret$0 = this.x18();
       throw JsonDecodingException_0(-1, 'Expected ' + tmp_0 + ', but had ' + tmp_1 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString(tmp2));
     }
-    return new JsonTreeDecoder(tmp, tmp2, this.d1j_1, this.b1k_1);
+    return new JsonTreeDecoder(tmp, tmp2, this.w1j_1, this.u1k_1);
   }
-  return protoOf(AbstractJsonTreeDecoder).yt.call(this, descriptor);
+  return protoOf(AbstractJsonTreeDecoder).ru.call(this, descriptor);
 };
-protoOf(JsonTreeDecoder).zt = function (descriptor) {
+protoOf(JsonTreeDecoder).su = function (descriptor) {
   var tmp;
-  if (ignoreUnknownKeys(descriptor, this.z1c())) {
+  if (ignoreUnknownKeys(descriptor, this.s1d())) {
     tmp = true;
   } else {
-    var tmp_0 = descriptor.fs();
+    var tmp_0 = descriptor.ys();
     tmp = tmp_0 instanceof PolymorphicKind;
   }
   if (tmp)
     return Unit_instance;
-  var strategy = namingStrategy(descriptor, this.z1c());
+  var strategy = namingStrategy(descriptor, this.s1d());
   var tmp_1;
-  if (strategy == null && !this.e1j_1.t1c_1) {
+  if (strategy == null && !this.x1j_1.m1d_1) {
     tmp_1 = jsonCachedSerialNames(descriptor);
   } else if (!(strategy == null)) {
-    tmp_1 = deserializationNamesMap(this.z1c(), descriptor).i3();
+    tmp_1 = deserializationNamesMap(this.s1d(), descriptor).i3();
   } else {
     var tmp_2 = jsonCachedSerialNames(descriptor);
-    var tmp0_safe_receiver = get_schemaCache(this.z1c()).f1i(descriptor, get_JsonDeserializationNamesKey());
+    var tmp0_safe_receiver = get_schemaCache(this.s1d()).y1i(descriptor, get_JsonDeserializationNamesKey());
     // Inline function 'kotlin.collections.orEmpty' call
     var tmp0_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.i3();
     var tmp$ret$0 = tmp0_elvis_lhs == null ? emptySet() : tmp0_elvis_lhs;
@@ -3947,81 +3947,81 @@ protoOf(JsonTreeDecoder).zt = function (descriptor) {
   var _iterator__ex2g4s = this.d2().i3().v();
   while (_iterator__ex2g4s.f()) {
     var key = _iterator__ex2g4s.e();
-    if (!names.a3(key) && !(key === this.d1j_1)) {
-      throw JsonDecodingException_1(-1, "Encountered an unknown key '" + key + "' at element: " + this.e18() + '\n' + "Use 'ignoreUnknownKeys = true' in 'Json {}' builder or '@JsonIgnoreUnknownKeys' annotation to ignore unknown keys.\n" + ('JSON input: ' + toString(minify(this.d2().toString()))));
+    if (!names.a3(key) && !(key === this.w1j_1)) {
+      throw JsonDecodingException_1(-1, "Encountered an unknown key '" + key + "' at element: " + this.x18() + '\n' + "Use 'ignoreUnknownKeys = true' in 'Json {}' builder or '@JsonIgnoreUnknownKeys' annotation to ignore unknown keys.\n" + ('JSON input: ' + toString(minify(this.d2().toString()))));
     }
   }
 };
 function JsonTreeListDecoder(json, value) {
   AbstractJsonTreeDecoder.call(this, json, value);
-  this.l1k_1 = value;
-  this.m1k_1 = this.l1k_1.u1();
-  this.n1k_1 = -1;
+  this.e1l_1 = value;
+  this.f1l_1 = this.e1l_1.u1();
+  this.g1l_1 = -1;
 }
 protoOf(JsonTreeListDecoder).d2 = function () {
-  return this.l1k_1;
+  return this.e1l_1;
 };
-protoOf(JsonTreeListDecoder).y17 = function (descriptor, index) {
+protoOf(JsonTreeListDecoder).r18 = function (descriptor, index) {
   return index.toString();
 };
-protoOf(JsonTreeListDecoder).h1j = function (tag) {
-  return this.l1k_1.v1(toInt(tag));
+protoOf(JsonTreeListDecoder).a1k = function (tag) {
+  return this.e1l_1.v1(toInt(tag));
 };
-protoOf(JsonTreeListDecoder).ou = function (descriptor) {
-  while (this.n1k_1 < (this.m1k_1 - 1 | 0)) {
-    this.n1k_1 = this.n1k_1 + 1 | 0;
-    return this.n1k_1;
+protoOf(JsonTreeListDecoder).hv = function (descriptor) {
+  while (this.g1l_1 < (this.f1l_1 - 1 | 0)) {
+    this.g1l_1 = this.g1l_1 + 1 | 0;
+    return this.g1l_1;
   }
   return -1;
 };
 function JsonPrimitiveDecoder(json, value, polymorphicDiscriminator) {
   polymorphicDiscriminator = polymorphicDiscriminator === VOID ? null : polymorphicDiscriminator;
   AbstractJsonTreeDecoder.call(this, json, value, polymorphicDiscriminator);
-  this.u1k_1 = value;
-  this.s18('primitive');
+  this.n1l_1 = value;
+  this.l19('primitive');
 }
 protoOf(JsonPrimitiveDecoder).d2 = function () {
-  return this.u1k_1;
+  return this.n1l_1;
 };
-protoOf(JsonPrimitiveDecoder).ou = function (descriptor) {
+protoOf(JsonPrimitiveDecoder).hv = function (descriptor) {
   return 0;
 };
-protoOf(JsonPrimitiveDecoder).h1j = function (tag) {
+protoOf(JsonPrimitiveDecoder).a1k = function (tag) {
   // Inline function 'kotlin.require' call
   if (!(tag === 'primitive')) {
     var message = "This input can only handle primitives with 'primitive' tag";
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
-  return this.u1k_1;
+  return this.n1l_1;
 };
 function JsonTreeMapDecoder(json, value) {
   JsonTreeDecoder.call(this, json, value);
-  this.f1l_1 = value;
-  this.g1l_1 = toList(this.f1l_1.i3());
-  this.h1l_1 = imul(this.g1l_1.u1(), 2);
-  this.i1l_1 = -1;
+  this.y1l_1 = value;
+  this.z1l_1 = toList(this.y1l_1.i3());
+  this.a1m_1 = imul(this.z1l_1.u1(), 2);
+  this.b1m_1 = -1;
 }
 protoOf(JsonTreeMapDecoder).d2 = function () {
-  return this.f1l_1;
+  return this.y1l_1;
 };
-protoOf(JsonTreeMapDecoder).y17 = function (descriptor, index) {
+protoOf(JsonTreeMapDecoder).r18 = function (descriptor, index) {
   var i = index / 2 | 0;
-  return this.g1l_1.v1(i);
+  return this.z1l_1.v1(i);
 };
-protoOf(JsonTreeMapDecoder).ou = function (descriptor) {
-  while (this.i1l_1 < (this.h1l_1 - 1 | 0)) {
-    this.i1l_1 = this.i1l_1 + 1 | 0;
-    return this.i1l_1;
+protoOf(JsonTreeMapDecoder).hv = function (descriptor) {
+  while (this.b1m_1 < (this.a1m_1 - 1 | 0)) {
+    this.b1m_1 = this.b1m_1 + 1 | 0;
+    return this.b1m_1;
   }
   return -1;
 };
-protoOf(JsonTreeMapDecoder).h1j = function (tag) {
-  return (this.i1l_1 % 2 | 0) === 0 ? JsonPrimitive_0(tag) : getValue(this.f1l_1, tag);
+protoOf(JsonTreeMapDecoder).a1k = function (tag) {
+  return (this.b1m_1 % 2 | 0) === 0 ? JsonPrimitive_0(tag) : getValue(this.y1l_1, tag);
 };
-protoOf(JsonTreeMapDecoder).zt = function (descriptor) {
+protoOf(JsonTreeMapDecoder).su = function (descriptor) {
 };
 function readPolymorphicJson(_this__u8e3s4, discriminator, element, deserializer) {
-  return (new JsonTreeDecoder(_this__u8e3s4, element, discriminator, deserializer.xq())).xt(deserializer);
+  return (new JsonTreeDecoder(_this__u8e3s4, element, discriminator, deserializer.ir())).qu(deserializer);
 }
 var WriteMode_OBJ_instance;
 var WriteMode_LIST_instance;
@@ -4048,11 +4048,11 @@ function WriteMode_initEntries() {
 var $ENTRIES;
 function WriteMode(name, ordinal, begin, end) {
   Enum.call(this, name, ordinal);
-  this.s1i_1 = begin;
-  this.t1i_1 = end;
+  this.l1j_1 = begin;
+  this.m1j_1 = end;
 }
 function switchMode(_this__u8e3s4, desc) {
-  var tmp0_subject = desc.fs();
+  var tmp0_subject = desc.ys();
   var tmp;
   if (tmp0_subject instanceof PolymorphicKind) {
     tmp = WriteMode_POLY_OBJ_getInstance();
@@ -4062,8 +4062,8 @@ function switchMode(_this__u8e3s4, desc) {
     } else {
       if (equals(tmp0_subject, MAP_getInstance())) {
         // Inline function 'kotlinx.serialization.json.internal.selectMapMode' call
-        var keyDescriptor = carrierDescriptor(desc.ms(0), _this__u8e3s4.mu());
-        var keyKind = keyDescriptor.fs();
+        var keyDescriptor = carrierDescriptor(desc.ft(0), _this__u8e3s4.fv());
+        var keyKind = keyDescriptor.ys();
         var tmp_0;
         var tmp_1;
         if (keyKind instanceof PrimitiveKind) {
@@ -4074,7 +4074,7 @@ function switchMode(_this__u8e3s4, desc) {
         if (tmp_1) {
           tmp_0 = WriteMode_MAP_getInstance();
         } else {
-          if (_this__u8e3s4.v1a_1.l1c_1) {
+          if (_this__u8e3s4.o1b_1.e1d_1) {
             tmp_0 = WriteMode_LIST_getInstance();
           } else {
             throw InvalidKeyKindException(keyDescriptor);
@@ -4090,12 +4090,12 @@ function switchMode(_this__u8e3s4, desc) {
 }
 function carrierDescriptor(_this__u8e3s4, module_0) {
   var tmp;
-  if (equals(_this__u8e3s4.fs(), CONTEXTUAL_getInstance())) {
+  if (equals(_this__u8e3s4.ys(), CONTEXTUAL_getInstance())) {
     var tmp0_safe_receiver = getContextualDescriptor(module_0, _this__u8e3s4);
     var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : carrierDescriptor(tmp0_safe_receiver, module_0);
     tmp = tmp1_elvis_lhs == null ? _this__u8e3s4 : tmp1_elvis_lhs;
-  } else if (_this__u8e3s4.gs()) {
-    tmp = carrierDescriptor(_this__u8e3s4.ms(0), module_0);
+  } else if (_this__u8e3s4.zs()) {
+    tmp = carrierDescriptor(_this__u8e3s4.ft(0), module_0);
   } else {
     tmp = _this__u8e3s4;
   }
@@ -4118,56 +4118,56 @@ function WriteMode_POLY_OBJ_getInstance() {
   return WriteMode_POLY_OBJ_instance;
 }
 function appendEscape($this, lastPosition, current) {
-  $this.j1l(lastPosition, current);
+  $this.c1m(lastPosition, current);
   return appendEsc($this, current + 1 | 0);
 }
 function decodedString($this, lastPosition, currentPosition) {
-  $this.j1l(lastPosition, currentPosition);
-  var result = $this.n1b_1.toString();
-  $this.n1b_1.be(0);
+  $this.c1m(lastPosition, currentPosition);
+  var result = $this.g1c_1.toString();
+  $this.g1c_1.ce(0);
   return result;
 }
 function takePeeked($this) {
   // Inline function 'kotlin.also' call
-  var this_0 = ensureNotNull($this.m1b_1);
-  $this.m1b_1 = null;
+  var this_0 = ensureNotNull($this.f1c_1);
+  $this.f1c_1 = null;
   return this_0;
 }
 function wasUnquotedString($this) {
-  return !(charSequenceGet($this.k1l(), $this.k1b_1 - 1 | 0) === _Char___init__impl__6a9atx(34));
+  return !(charSequenceGet($this.d1m(), $this.d1c_1 - 1 | 0) === _Char___init__impl__6a9atx(34));
 }
 function appendEsc($this, startPosition) {
   var currentPosition = startPosition;
-  currentPosition = $this.l1l(currentPosition);
+  currentPosition = $this.e1m(currentPosition);
   if (currentPosition === -1) {
-    $this.q1f('Expected escape sequence to continue, got EOF');
+    $this.j1g('Expected escape sequence to continue, got EOF');
   }
-  var tmp = $this.k1l();
+  var tmp = $this.d1m();
   var _unary__edvuaz = currentPosition;
   currentPosition = _unary__edvuaz + 1 | 0;
   var currentChar = charSequenceGet(tmp, _unary__edvuaz);
   if (currentChar === _Char___init__impl__6a9atx(117)) {
-    return appendHex($this, $this.k1l(), currentPosition);
+    return appendHex($this, $this.d1m(), currentPosition);
   }
   // Inline function 'kotlin.code' call
   var tmp$ret$0 = Char__toInt_impl_vasixd(currentChar);
   var c = escapeToChar(tmp$ret$0);
   if (c === _Char___init__impl__6a9atx(0)) {
-    $this.q1f("Invalid escaped char '" + toString_1(currentChar) + "'");
+    $this.j1g("Invalid escaped char '" + toString_1(currentChar) + "'");
   }
-  $this.n1b_1.u(c);
+  $this.g1c_1.u(c);
   return currentPosition;
 }
 function appendHex($this, source, startPos) {
   if ((startPos + 4 | 0) >= charSequenceLength(source)) {
-    $this.k1b_1 = startPos;
-    $this.m1l();
-    if (($this.k1b_1 + 4 | 0) >= charSequenceLength(source)) {
-      $this.q1f('Unexpected EOF during unicode escape');
+    $this.d1c_1 = startPos;
+    $this.f1m();
+    if (($this.d1c_1 + 4 | 0) >= charSequenceLength(source)) {
+      $this.j1g('Unexpected EOF during unicode escape');
     }
-    return appendHex($this, source, $this.k1b_1);
+    return appendHex($this, source, $this.d1c_1);
   }
-  $this.n1b_1.u(numberToChar((((fromHexChar($this, source, startPos) << 12) + (fromHexChar($this, source, startPos + 1 | 0) << 8) | 0) + (fromHexChar($this, source, startPos + 2 | 0) << 4) | 0) + fromHexChar($this, source, startPos + 3 | 0) | 0));
+  $this.g1c_1.u(numberToChar((((fromHexChar($this, source, startPos) << 12) + (fromHexChar($this, source, startPos + 1 | 0) << 8) | 0) + (fromHexChar($this, source, startPos + 2 | 0) << 4) | 0) + fromHexChar($this, source, startPos + 3 | 0) | 0));
   return startPos + 4 | 0;
 }
 function fromHexChar($this, source, currentPosition) {
@@ -4192,16 +4192,16 @@ function fromHexChar($this, source, currentPosition) {
     var this_2 = _Char___init__impl__6a9atx(65);
     tmp = (tmp_2 - Char__toInt_impl_vasixd(this_2) | 0) + 10 | 0;
   } else {
-    $this.q1f("Invalid toHexChar char '" + toString_1(character) + "' in unicode escape");
+    $this.j1g("Invalid toHexChar char '" + toString_1(character) + "' in unicode escape");
   }
   return tmp;
 }
 function consumeBoolean2($this, start) {
-  var current = $this.l1l(start);
-  if (current >= charSequenceLength($this.k1l()) || current === -1) {
-    $this.q1f('EOF');
+  var current = $this.e1m(start);
+  if (current >= charSequenceLength($this.d1m()) || current === -1) {
+    $this.j1g('EOF');
   }
-  var tmp = $this.k1l();
+  var tmp = $this.d1m();
   var _unary__edvuaz = current;
   current = _unary__edvuaz + 1 | 0;
   // Inline function 'kotlin.code' call
@@ -4220,14 +4220,14 @@ function consumeBoolean2($this, start) {
       consumeBooleanLiteral($this, 'alse', current);
       tmp_0 = false;
     } else {
-      $this.q1f("Expected valid boolean literal prefix, but had '" + $this.y1g() + "'");
+      $this.j1g("Expected valid boolean literal prefix, but had '" + $this.r1h() + "'");
     }
   }
   return tmp_0;
 }
 function consumeBooleanLiteral($this, literalSuffix, current) {
-  if ((charSequenceLength($this.k1l()) - current | 0) < literalSuffix.length) {
-    $this.q1f('Unexpected end of boolean literal');
+  if ((charSequenceLength($this.d1m()) - current | 0) < literalSuffix.length) {
+    $this.j1g('Unexpected end of boolean literal');
   }
   var inductionVariable = 0;
   var last = charSequenceLength(literalSuffix) - 1 | 0;
@@ -4236,16 +4236,16 @@ function consumeBooleanLiteral($this, literalSuffix, current) {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var expected = charCodeAt(literalSuffix, i);
-      var actual = charSequenceGet($this.k1l(), current + i | 0);
+      var actual = charSequenceGet($this.d1m(), current + i | 0);
       // Inline function 'kotlin.code' call
       var tmp = Char__toInt_impl_vasixd(expected);
       // Inline function 'kotlin.code' call
       if (!(tmp === (Char__toInt_impl_vasixd(actual) | 32))) {
-        $this.q1f("Expected valid boolean literal prefix, but had '" + $this.y1g() + "'");
+        $this.j1g("Expected valid boolean literal prefix, but had '" + $this.r1h() + "'");
       }
     }
      while (inductionVariable <= last);
-  $this.k1b_1 = current + literalSuffix.length | 0;
+  $this.d1c_1 = current + literalSuffix.length | 0;
 }
 function consumeNumericLiteral$calculateExponent(exponentAccumulator, isExponentPositive) {
   var tmp;
@@ -4269,77 +4269,77 @@ function consumeNumericLiteral$calculateExponent(exponentAccumulator, isExponent
   return tmp;
 }
 function AbstractJsonLexer() {
-  this.k1b_1 = 0;
-  this.l1b_1 = new JsonPath();
-  this.m1b_1 = null;
-  this.n1b_1 = StringBuilder_init_$Create$();
+  this.d1c_1 = 0;
+  this.e1c_1 = new JsonPath();
+  this.f1c_1 = null;
+  this.g1c_1 = StringBuilder_init_$Create$();
 }
-protoOf(AbstractJsonLexer).m1l = function () {
+protoOf(AbstractJsonLexer).f1m = function () {
 };
-protoOf(AbstractJsonLexer).i1i = function () {
-  var current = this.n1l();
-  var source = this.k1l();
+protoOf(AbstractJsonLexer).b1j = function () {
+  var current = this.g1m();
+  var source = this.d1m();
   if (current >= charSequenceLength(source) || current === -1)
     return false;
   if (charSequenceGet(source, current) === _Char___init__impl__6a9atx(44)) {
-    this.k1b_1 = this.k1b_1 + 1 | 0;
+    this.d1c_1 = this.d1c_1 + 1 | 0;
     return true;
   }
   return false;
 };
-protoOf(AbstractJsonLexer).o1l = function (c) {
+protoOf(AbstractJsonLexer).h1m = function (c) {
   return c === _Char___init__impl__6a9atx(125) || c === _Char___init__impl__6a9atx(93) || (c === _Char___init__impl__6a9atx(58) || c === _Char___init__impl__6a9atx(44)) ? false : true;
 };
-protoOf(AbstractJsonLexer).o1b = function () {
-  var nextToken = this.a1h();
+protoOf(AbstractJsonLexer).h1c = function () {
+  var nextToken = this.t1h();
   if (!(nextToken === 10)) {
-    this.q1f('Expected EOF after parsing, but had ' + toString_1(charSequenceGet(this.k1l(), this.k1b_1 - 1 | 0)) + ' instead');
+    this.j1g('Expected EOF after parsing, but had ' + toString_1(charSequenceGet(this.d1m(), this.d1c_1 - 1 | 0)) + ' instead');
   }
 };
-protoOf(AbstractJsonLexer).u1g = function (expected) {
-  var token = this.a1h();
+protoOf(AbstractJsonLexer).n1h = function (expected) {
+  var token = this.t1h();
   if (!(token === expected)) {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.fail' call
     var expected_0 = tokenDescription(expected);
-    var position = true ? this.k1b_1 - 1 | 0 : this.k1b_1;
-    var s = this.k1b_1 === charSequenceLength(this.k1l()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.k1l(), position));
+    var position = true ? this.d1c_1 - 1 | 0 : this.d1c_1;
+    var s = this.d1c_1 === charSequenceLength(this.d1m()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.d1m(), position));
     var tmp$ret$0 = 'Expected ' + expected_0 + ", but had '" + s + "' instead";
-    this.q1f(tmp$ret$0, position);
+    this.j1g(tmp$ret$0, position);
   }
   return token;
 };
-protoOf(AbstractJsonLexer).p1l = function (expected) {
-  if (this.k1b_1 > 0 && expected === _Char___init__impl__6a9atx(34)) {
+protoOf(AbstractJsonLexer).i1m = function (expected) {
+  if (this.d1c_1 > 0 && expected === _Char___init__impl__6a9atx(34)) {
     var tmp$ret$1;
     $l$block: {
       // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.withPositionRollback' call
-      var snapshot = this.k1b_1;
+      var snapshot = this.d1c_1;
       try {
-        this.k1b_1 = this.k1b_1 - 1 | 0;
-        tmp$ret$1 = this.y1g();
+        this.d1c_1 = this.d1c_1 - 1 | 0;
+        tmp$ret$1 = this.r1h();
         break $l$block;
       }finally {
-        this.k1b_1 = snapshot;
+        this.d1c_1 = snapshot;
       }
     }
     var inputLiteral = tmp$ret$1;
     if (inputLiteral === 'null') {
-      this.p1f("Expected string literal but 'null' literal was found", this.k1b_1 - 1 | 0, "Use 'coerceInputValues = true' in 'Json {}' builder to coerce nulls if property has a default value.");
+      this.i1g("Expected string literal but 'null' literal was found", this.d1c_1 - 1 | 0, "Use 'coerceInputValues = true' in 'Json {}' builder to coerce nulls if property has a default value.");
     }
   }
   // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.fail' call
   var expectedToken = charToTokenClass(expected);
   var expected_0 = tokenDescription(expectedToken);
-  var position = true ? this.k1b_1 - 1 | 0 : this.k1b_1;
-  var s = this.k1b_1 === charSequenceLength(this.k1l()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.k1l(), position));
+  var position = true ? this.d1c_1 - 1 | 0 : this.d1c_1;
+  var s = this.d1c_1 === charSequenceLength(this.d1m()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.d1m(), position));
   var tmp$ret$2 = 'Expected ' + expected_0 + ", but had '" + s + "' instead";
-  this.q1f(tmp$ret$2, position);
+  this.j1g(tmp$ret$2, position);
 };
-protoOf(AbstractJsonLexer).v1g = function () {
-  var source = this.k1l();
-  var cpos = this.k1b_1;
+protoOf(AbstractJsonLexer).o1h = function () {
+  var source = this.d1m();
+  var cpos = this.d1c_1;
   $l$loop_0: while (true) {
-    cpos = this.l1l(cpos);
+    cpos = this.e1m(cpos);
     if (cpos === -1)
       break $l$loop_0;
     var ch = charSequenceGet(source, cpos);
@@ -4347,16 +4347,16 @@ protoOf(AbstractJsonLexer).v1g = function () {
       cpos = cpos + 1 | 0;
       continue $l$loop_0;
     }
-    this.k1b_1 = cpos;
+    this.d1c_1 = cpos;
     return charToTokenClass(ch);
   }
-  this.k1b_1 = cpos;
+  this.d1c_1 = cpos;
   return 10;
 };
-protoOf(AbstractJsonLexer).j1i = function (doConsume) {
-  var current = this.n1l();
-  current = this.l1l(current);
-  var len = charSequenceLength(this.k1l()) - current | 0;
+protoOf(AbstractJsonLexer).c1j = function (doConsume) {
+  var current = this.g1m();
+  current = this.e1m(current);
+  var len = charSequenceLength(this.d1m()) - current | 0;
   if (len < 4 || current === -1)
     return false;
   var inductionVariable = 0;
@@ -4364,50 +4364,50 @@ protoOf(AbstractJsonLexer).j1i = function (doConsume) {
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      if (!(charCodeAt('null', i) === charSequenceGet(this.k1l(), current + i | 0)))
+      if (!(charCodeAt('null', i) === charSequenceGet(this.d1m(), current + i | 0)))
         return false;
     }
      while (inductionVariable <= 3);
-  if (len > 4 && charToTokenClass(charSequenceGet(this.k1l(), current + 4 | 0)) === 0)
+  if (len > 4 && charToTokenClass(charSequenceGet(this.d1m(), current + 4 | 0)) === 0)
     return false;
   if (doConsume) {
-    this.k1b_1 = current + 4 | 0;
+    this.d1c_1 = current + 4 | 0;
   }
   return true;
 };
-protoOf(AbstractJsonLexer).u1i = function (doConsume, $super) {
+protoOf(AbstractJsonLexer).n1j = function (doConsume, $super) {
   doConsume = doConsume === VOID ? true : doConsume;
-  return $super === VOID ? this.j1i(doConsume) : $super.j1i.call(this, doConsume);
+  return $super === VOID ? this.c1j(doConsume) : $super.c1j.call(this, doConsume);
 };
-protoOf(AbstractJsonLexer).k1i = function (isLenient) {
-  var token = this.v1g();
+protoOf(AbstractJsonLexer).d1j = function (isLenient) {
+  var token = this.o1h();
   var tmp;
   if (isLenient) {
     if (!(token === 1) && !(token === 0))
       return null;
-    tmp = this.y1g();
+    tmp = this.r1h();
   } else {
     if (!(token === 1))
       return null;
-    tmp = this.x1g();
+    tmp = this.q1h();
   }
   var string = tmp;
-  this.m1b_1 = string;
+  this.f1c_1 = string;
   return string;
 };
-protoOf(AbstractJsonLexer).q1l = function () {
-  this.m1b_1 = null;
+protoOf(AbstractJsonLexer).j1m = function () {
+  this.f1c_1 = null;
 };
-protoOf(AbstractJsonLexer).ce = function (startPos, endPos) {
+protoOf(AbstractJsonLexer).de = function (startPos, endPos) {
   // Inline function 'kotlin.text.substring' call
-  var this_0 = this.k1l();
+  var this_0 = this.d1m();
   return toString(charSequenceSubSequence(this_0, startPos, endPos));
 };
-protoOf(AbstractJsonLexer).x1g = function () {
-  if (!(this.m1b_1 == null)) {
+protoOf(AbstractJsonLexer).q1h = function () {
+  if (!(this.f1c_1 == null)) {
     return takePeeked(this);
   }
-  return this.n1i();
+  return this.g1j();
 };
 protoOf(AbstractJsonLexer).consumeString2 = function (source, startPosition, current) {
   var currentPosition = current;
@@ -4417,19 +4417,19 @@ protoOf(AbstractJsonLexer).consumeString2 = function (source, startPosition, cur
   while (!(char === _Char___init__impl__6a9atx(34))) {
     if (char === _Char___init__impl__6a9atx(92)) {
       usedAppend = true;
-      currentPosition = this.l1l(appendEscape(this, lastPosition, currentPosition));
+      currentPosition = this.e1m(appendEscape(this, lastPosition, currentPosition));
       if (currentPosition === -1) {
-        this.q1f('Unexpected EOF', currentPosition);
+        this.j1g('Unexpected EOF', currentPosition);
       }
       lastPosition = currentPosition;
     } else {
       currentPosition = currentPosition + 1 | 0;
       if (currentPosition >= charSequenceLength(source)) {
         usedAppend = true;
-        this.j1l(lastPosition, currentPosition);
-        currentPosition = this.l1l(currentPosition);
+        this.c1m(lastPosition, currentPosition);
+        currentPosition = this.e1m(currentPosition);
         if (currentPosition === -1) {
-          this.q1f('Unexpected EOF', currentPosition);
+          this.j1g('Unexpected EOF', currentPosition);
         }
         lastPosition = currentPosition;
       }
@@ -4438,45 +4438,45 @@ protoOf(AbstractJsonLexer).consumeString2 = function (source, startPosition, cur
   }
   var tmp;
   if (!usedAppend) {
-    tmp = this.ce(lastPosition, currentPosition);
+    tmp = this.de(lastPosition, currentPosition);
   } else {
     tmp = decodedString(this, lastPosition, currentPosition);
   }
   var string = tmp;
-  this.k1b_1 = currentPosition + 1 | 0;
+  this.d1c_1 = currentPosition + 1 | 0;
   return string;
 };
-protoOf(AbstractJsonLexer).o1i = function () {
-  var result = this.y1g();
+protoOf(AbstractJsonLexer).h1j = function () {
+  var result = this.r1h();
   if (result === 'null' && wasUnquotedString(this)) {
-    this.q1f("Unexpected 'null' value instead of string literal");
+    this.j1g("Unexpected 'null' value instead of string literal");
   }
   return result;
 };
-protoOf(AbstractJsonLexer).y1g = function () {
-  if (!(this.m1b_1 == null)) {
+protoOf(AbstractJsonLexer).r1h = function () {
+  if (!(this.f1c_1 == null)) {
     return takePeeked(this);
   }
-  var current = this.n1l();
-  if (current >= charSequenceLength(this.k1l()) || current === -1) {
-    this.q1f('EOF', current);
+  var current = this.g1m();
+  if (current >= charSequenceLength(this.d1m()) || current === -1) {
+    this.j1g('EOF', current);
   }
-  var token = charToTokenClass(charSequenceGet(this.k1l(), current));
+  var token = charToTokenClass(charSequenceGet(this.d1m(), current));
   if (token === 1) {
-    return this.x1g();
+    return this.q1h();
   }
   if (!(token === 0)) {
-    this.q1f('Expected beginning of the string, but got ' + toString_1(charSequenceGet(this.k1l(), current)));
+    this.j1g('Expected beginning of the string, but got ' + toString_1(charSequenceGet(this.d1m(), current)));
   }
   var usedAppend = false;
-  while (charToTokenClass(charSequenceGet(this.k1l(), current)) === 0) {
+  while (charToTokenClass(charSequenceGet(this.d1m(), current)) === 0) {
     current = current + 1 | 0;
-    if (current >= charSequenceLength(this.k1l())) {
+    if (current >= charSequenceLength(this.d1m())) {
       usedAppend = true;
-      this.j1l(this.k1b_1, current);
-      var eof = this.l1l(current);
+      this.c1m(this.d1c_1, current);
+      var eof = this.e1m(current);
       if (eof === -1) {
-        this.k1b_1 = current;
+        this.d1c_1 = current;
         return decodedString(this, 0, 0);
       } else {
         current = eof;
@@ -4485,62 +4485,62 @@ protoOf(AbstractJsonLexer).y1g = function () {
   }
   var tmp;
   if (!usedAppend) {
-    tmp = this.ce(this.k1b_1, current);
+    tmp = this.de(this.d1c_1, current);
   } else {
-    tmp = decodedString(this, this.k1b_1, current);
+    tmp = decodedString(this, this.d1c_1, current);
   }
   var result = tmp;
-  this.k1b_1 = current;
+  this.d1c_1 = current;
   return result;
 };
-protoOf(AbstractJsonLexer).j1l = function (fromIndex, toIndex) {
-  this.n1b_1.wd(this.k1l(), fromIndex, toIndex);
+protoOf(AbstractJsonLexer).c1m = function (fromIndex, toIndex) {
+  this.g1c_1.xd(this.d1m(), fromIndex, toIndex);
 };
-protoOf(AbstractJsonLexer).m1i = function (allowLenientStrings) {
+protoOf(AbstractJsonLexer).f1j = function (allowLenientStrings) {
   // Inline function 'kotlin.collections.mutableListOf' call
   var tokenStack = ArrayList_init_$Create$();
-  var lastToken = this.v1g();
+  var lastToken = this.o1h();
   if (!(lastToken === 8) && !(lastToken === 6)) {
-    this.y1g();
+    this.r1h();
     return Unit_instance;
   }
   $l$loop: while (true) {
-    lastToken = this.v1g();
+    lastToken = this.o1h();
     if (lastToken === 1) {
       if (allowLenientStrings)
-        this.y1g();
+        this.r1h();
       else
-        this.n1i();
+        this.g1j();
       continue $l$loop;
     }
     var tmp0_subject = lastToken;
     if (tmp0_subject === 8 || tmp0_subject === 6) {
-      tokenStack.b1(lastToken);
+      tokenStack.e1(lastToken);
     } else if (tmp0_subject === 9) {
       if (!(last(tokenStack) === 8))
-        throw JsonDecodingException_0(this.k1b_1, 'found ] instead of } at path: ' + this.l1b_1.toString(), this.k1l());
+        throw JsonDecodingException_0(this.d1c_1, 'found ] instead of } at path: ' + this.e1c_1.toString(), this.d1m());
       removeLast(tokenStack);
     } else if (tmp0_subject === 7) {
       if (!(last(tokenStack) === 6))
-        throw JsonDecodingException_0(this.k1b_1, 'found } instead of ] at path: ' + this.l1b_1.toString(), this.k1l());
+        throw JsonDecodingException_0(this.d1c_1, 'found } instead of ] at path: ' + this.e1c_1.toString(), this.d1m());
       removeLast(tokenStack);
     } else if (tmp0_subject === 10) {
-      this.q1f('Unexpected end of input due to malformed JSON during ignoring unknown keys');
+      this.j1g('Unexpected end of input due to malformed JSON during ignoring unknown keys');
     }
-    this.a1h();
+    this.t1h();
     if (tokenStack.u1() === 0)
       return Unit_instance;
   }
 };
 protoOf(AbstractJsonLexer).toString = function () {
-  return "JsonReader(source='" + toString(this.k1l()) + "', currentPosition=" + this.k1b_1 + ')';
+  return "JsonReader(source='" + toString(this.d1m()) + "', currentPosition=" + this.d1c_1 + ')';
 };
-protoOf(AbstractJsonLexer).l1i = function (key) {
-  var processed = this.ce(0, this.k1b_1);
+protoOf(AbstractJsonLexer).e1j = function (key) {
+  var processed = this.de(0, this.d1c_1);
   var lastIndexOf_0 = lastIndexOf(processed, key);
-  throw new JsonDecodingException("Encountered an unknown key '" + key + "' at offset " + lastIndexOf_0 + ' at path: ' + this.l1b_1.d1g() + "\nUse 'ignoreUnknownKeys = true' in 'Json {}' builder or '@JsonIgnoreUnknownKeys' annotation to ignore unknown keys.\n" + ('JSON input: ' + toString(minify(this.k1l(), lastIndexOf_0))));
+  throw new JsonDecodingException("Encountered an unknown key '" + key + "' at offset " + lastIndexOf_0 + ' at path: ' + this.e1c_1.w1g() + "\nUse 'ignoreUnknownKeys = true' in 'Json {}' builder or '@JsonIgnoreUnknownKeys' annotation to ignore unknown keys.\n" + ('JSON input: ' + toString(minify(this.d1m(), lastIndexOf_0))));
 };
-protoOf(AbstractJsonLexer).p1f = function (message, position, hint) {
+protoOf(AbstractJsonLexer).i1g = function (message, position, hint) {
   var tmp;
   // Inline function 'kotlin.text.isEmpty' call
   if (charSequenceLength(hint) === 0) {
@@ -4549,24 +4549,24 @@ protoOf(AbstractJsonLexer).p1f = function (message, position, hint) {
     tmp = '\n' + hint;
   }
   var hintMessage = tmp;
-  throw JsonDecodingException_0(position, message + ' at path: ' + this.l1b_1.d1g() + hintMessage, this.k1l());
+  throw JsonDecodingException_0(position, message + ' at path: ' + this.e1c_1.w1g() + hintMessage, this.d1m());
 };
-protoOf(AbstractJsonLexer).q1f = function (message, position, hint, $super) {
-  position = position === VOID ? this.k1b_1 : position;
+protoOf(AbstractJsonLexer).j1g = function (message, position, hint, $super) {
+  position = position === VOID ? this.d1c_1 : position;
   hint = hint === VOID ? '' : hint;
-  return $super === VOID ? this.p1f(message, position, hint) : $super.p1f.call(this, message, position, hint);
+  return $super === VOID ? this.i1g(message, position, hint) : $super.i1g.call(this, message, position, hint);
 };
-protoOf(AbstractJsonLexer).w1i = function () {
-  var current = this.n1l();
-  current = this.l1l(current);
-  if (current >= charSequenceLength(this.k1l()) || current === -1) {
-    this.q1f('EOF');
+protoOf(AbstractJsonLexer).p1j = function () {
+  var current = this.g1m();
+  current = this.e1m(current);
+  if (current >= charSequenceLength(this.d1m()) || current === -1) {
+    this.j1g('EOF');
   }
   var tmp;
-  if (charSequenceGet(this.k1l(), current) === _Char___init__impl__6a9atx(34)) {
+  if (charSequenceGet(this.d1m(), current) === _Char___init__impl__6a9atx(34)) {
     current = current + 1 | 0;
-    if (current === charSequenceLength(this.k1l())) {
-      this.q1f('EOF');
+    if (current === charSequenceLength(this.d1m())) {
+      this.j1g('EOF');
     }
     tmp = true;
   } else {
@@ -4579,11 +4579,11 @@ protoOf(AbstractJsonLexer).w1i = function () {
   var isExponentPositive = false;
   var hasExponent = false;
   var start = current;
-  $l$loop_4: while (!(current === charSequenceLength(this.k1l()))) {
-    var ch = charSequenceGet(this.k1l(), current);
+  $l$loop_4: while (!(current === charSequenceLength(this.d1m()))) {
+    var ch = charSequenceGet(this.d1m(), current);
     if ((ch === _Char___init__impl__6a9atx(101) || ch === _Char___init__impl__6a9atx(69)) && !hasExponent) {
       if (current === start) {
-        this.q1f('Unexpected symbol ' + toString_1(ch) + ' in numeric literal');
+        this.j1g('Unexpected symbol ' + toString_1(ch) + ' in numeric literal');
       }
       isExponentPositive = true;
       hasExponent = true;
@@ -4592,7 +4592,7 @@ protoOf(AbstractJsonLexer).w1i = function () {
     }
     if (ch === _Char___init__impl__6a9atx(45) && hasExponent) {
       if (current === start) {
-        this.q1f("Unexpected symbol '-' in numeric literal");
+        this.j1g("Unexpected symbol '-' in numeric literal");
       }
       isExponentPositive = false;
       current = current + 1 | 0;
@@ -4600,7 +4600,7 @@ protoOf(AbstractJsonLexer).w1i = function () {
     }
     if (ch === _Char___init__impl__6a9atx(43) && hasExponent) {
       if (current === start) {
-        this.q1f("Unexpected symbol '+' in numeric literal");
+        this.j1g("Unexpected symbol '+' in numeric literal");
       }
       isExponentPositive = true;
       current = current + 1 | 0;
@@ -4608,7 +4608,7 @@ protoOf(AbstractJsonLexer).w1i = function () {
     }
     if (ch === _Char___init__impl__6a9atx(45)) {
       if (!(current === start)) {
-        this.q1f("Unexpected symbol '-' in numeric literal");
+        this.j1g("Unexpected symbol '-' in numeric literal");
       }
       isNegative = true;
       current = current + 1 | 0;
@@ -4620,7 +4620,7 @@ protoOf(AbstractJsonLexer).w1i = function () {
     current = current + 1 | 0;
     var digit = Char__minus_impl_a2frrh(ch, _Char___init__impl__6a9atx(48));
     if (!(0 <= digit ? digit <= 9 : false)) {
-      this.q1f("Unexpected symbol '" + toString_1(ch) + "' in numeric literal");
+      this.j1g("Unexpected symbol '" + toString_1(ch) + "' in numeric literal");
     }
     if (hasExponent) {
       // Inline function 'kotlin.Long.times' call
@@ -4636,31 +4636,31 @@ protoOf(AbstractJsonLexer).w1i = function () {
     var this_3 = multiply(this_2, fromInt(10));
     accumulator = subtract(this_3, fromInt(digit));
     if (compare(accumulator, new Long(0, 0)) > 0) {
-      this.q1f('Numeric value overflow');
+      this.j1g('Numeric value overflow');
     }
   }
   var hasChars = !(current === start);
   if (start === current || (isNegative && start === (current - 1 | 0))) {
-    this.q1f('Expected numeric literal');
+    this.j1g('Expected numeric literal');
   }
   if (hasQuotation) {
     if (!hasChars) {
-      this.q1f('EOF');
+      this.j1g('EOF');
     }
-    if (!(charSequenceGet(this.k1l(), current) === _Char___init__impl__6a9atx(34))) {
-      this.q1f('Expected closing quotation mark');
+    if (!(charSequenceGet(this.d1m(), current) === _Char___init__impl__6a9atx(34))) {
+      this.j1g('Expected closing quotation mark');
     }
     current = current + 1 | 0;
   }
-  this.k1b_1 = current;
+  this.d1c_1 = current;
   if (hasExponent) {
     var doubleAccumulator = toNumber(accumulator) * consumeNumericLiteral$calculateExponent(exponentAccumulator, isExponentPositive);
     if (doubleAccumulator > toNumber(new Long(-1, 2147483647)) || doubleAccumulator < toNumber(new Long(0, -2147483648))) {
-      this.q1f('Numeric value overflow');
+      this.j1g('Numeric value overflow');
     }
     // Inline function 'kotlin.math.floor' call
     if (!(Math.floor(doubleAccumulator) === doubleAccumulator)) {
-      this.q1f("Can't convert " + doubleAccumulator + ' to Long');
+      this.j1g("Can't convert " + doubleAccumulator + ' to Long');
     }
     accumulator = numberToLong(doubleAccumulator);
   }
@@ -4670,30 +4670,30 @@ protoOf(AbstractJsonLexer).w1i = function () {
   } else if (!equalsLong(accumulator, new Long(0, -2147483648))) {
     tmp_0 = negate(accumulator);
   } else {
-    this.q1f('Numeric value overflow');
+    this.j1g('Numeric value overflow');
   }
   return tmp_0;
 };
-protoOf(AbstractJsonLexer).o1d = function () {
-  var result = this.w1i();
-  var next = this.a1h();
+protoOf(AbstractJsonLexer).h1e = function () {
+  var result = this.p1j();
+  var next = this.t1h();
   if (!(next === 10)) {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.fail' call
     var expected = tokenDescription(10);
-    var position = true ? this.k1b_1 - 1 | 0 : this.k1b_1;
-    var s = this.k1b_1 === charSequenceLength(this.k1l()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.k1l(), position));
+    var position = true ? this.d1c_1 - 1 | 0 : this.d1c_1;
+    var s = this.d1c_1 === charSequenceLength(this.d1m()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.d1m(), position));
     var tmp$ret$0 = "Expected input to contain a single valid number, but got '" + s + "' after it";
-    this.q1f(tmp$ret$0, position);
+    this.j1g(tmp$ret$0, position);
   }
   return result;
 };
-protoOf(AbstractJsonLexer).v1i = function () {
-  var current = this.n1l();
-  if (current === charSequenceLength(this.k1l())) {
-    this.q1f('EOF');
+protoOf(AbstractJsonLexer).o1j = function () {
+  var current = this.g1m();
+  if (current === charSequenceLength(this.d1m())) {
+    this.j1g('EOF');
   }
   var tmp;
-  if (charSequenceGet(this.k1l(), current) === _Char___init__impl__6a9atx(34)) {
+  if (charSequenceGet(this.d1m(), current) === _Char___init__impl__6a9atx(34)) {
     current = current + 1 | 0;
     tmp = true;
   } else {
@@ -4702,13 +4702,13 @@ protoOf(AbstractJsonLexer).v1i = function () {
   var hasQuotation = tmp;
   var result = consumeBoolean2(this, current);
   if (hasQuotation) {
-    if (this.k1b_1 === charSequenceLength(this.k1l())) {
-      this.q1f('EOF');
+    if (this.d1c_1 === charSequenceLength(this.d1m())) {
+      this.j1g('EOF');
     }
-    if (!(charSequenceGet(this.k1l(), this.k1b_1) === _Char___init__impl__6a9atx(34))) {
-      this.q1f('Expected closing quotation mark');
+    if (!(charSequenceGet(this.d1m(), this.d1c_1) === _Char___init__impl__6a9atx(34))) {
+      this.j1g('Expected closing quotation mark');
     }
-    this.k1b_1 = this.k1b_1 + 1 | 0;
+    this.d1c_1 = this.d1c_1 + 1 | 0;
   }
   return result;
 };
@@ -4716,7 +4716,7 @@ function charToTokenClass(c) {
   var tmp;
   // Inline function 'kotlin.code' call
   if (Char__toInt_impl_vasixd(c) < 126) {
-    var tmp_0 = CharMappings_getInstance().s1l_1;
+    var tmp_0 = CharMappings_getInstance().l1m_1;
     // Inline function 'kotlin.code' call
     tmp = tmp_0[Char__toInt_impl_vasixd(c)];
   } else {
@@ -4728,7 +4728,7 @@ function tokenDescription(token) {
   return token === 1 ? "quotation mark '\"'" : token === 2 ? "string escape sequence '\\'" : token === 4 ? "comma ','" : token === 5 ? "colon ':'" : token === 6 ? "start of the object '{'" : token === 7 ? "end of the object '}'" : token === 8 ? "start of the array '['" : token === 9 ? "end of the array ']'" : token === 10 ? 'end of the input' : token === 127 ? 'invalid token' : 'valid token';
 }
 function escapeToChar(c) {
-  return c < 117 ? CharMappings_getInstance().r1l_1[c] : _Char___init__impl__6a9atx(0);
+  return c < 117 ? CharMappings_getInstance().k1m_1[c] : _Char___init__impl__6a9atx(0);
 }
 function initEscape($this) {
   var inductionVariable = 0;
@@ -4774,7 +4774,7 @@ function initC2ESC($this, c, esc) {
   if (!(esc === _Char___init__impl__6a9atx(117))) {
     // Inline function 'kotlin.code' call
     var tmp$ret$0 = Char__toInt_impl_vasixd(esc);
-    $this.r1l_1[tmp$ret$0] = numberToChar(c);
+    $this.k1m_1[tmp$ret$0] = numberToChar(c);
   }
 }
 function initC2ESC_0($this, c, esc) {
@@ -4783,7 +4783,7 @@ function initC2ESC_0($this, c, esc) {
   return initC2ESC($this, tmp$ret$0, esc);
 }
 function initC2TC($this, c, cl) {
-  $this.s1l_1[c] = cl;
+  $this.l1m_1[c] = cl;
 }
 function initC2TC_0($this, c, cl) {
   // Inline function 'kotlin.code' call
@@ -4792,8 +4792,8 @@ function initC2TC_0($this, c, cl) {
 }
 function CharMappings() {
   CharMappings_instance = this;
-  this.r1l_1 = charArray(117);
-  this.s1l_1 = new Int8Array(126);
+  this.k1m_1 = charArray(117);
+  this.l1m_1 = new Int8Array(126);
   initEscape(this);
   initCharToToken(this);
 }
@@ -4806,48 +4806,48 @@ function CharMappings_getInstance() {
 function StringJsonLexerWithComments(source) {
   StringJsonLexer.call(this, source);
 }
-protoOf(StringJsonLexerWithComments).a1h = function () {
-  var source = this.k1l();
-  var cpos = this.n1l();
+protoOf(StringJsonLexerWithComments).t1h = function () {
+  var source = this.d1m();
+  var cpos = this.g1m();
   if (cpos >= source.length || cpos === -1)
     return 10;
-  this.k1b_1 = cpos + 1 | 0;
+  this.d1c_1 = cpos + 1 | 0;
   return charToTokenClass(charCodeAt(source, cpos));
 };
-protoOf(StringJsonLexerWithComments).w1g = function () {
-  var current = this.n1l();
-  if (current >= this.k1l().length || current === -1)
+protoOf(StringJsonLexerWithComments).p1h = function () {
+  var current = this.g1m();
+  if (current >= this.d1m().length || current === -1)
     return false;
-  return this.o1l(charCodeAt(this.k1l(), current));
+  return this.h1m(charCodeAt(this.d1m(), current));
 };
-protoOf(StringJsonLexerWithComments).h1i = function (expected) {
-  var source = this.k1l();
-  var current = this.n1l();
+protoOf(StringJsonLexerWithComments).a1j = function (expected) {
+  var source = this.d1m();
+  var current = this.g1m();
   if (current >= source.length || current === -1) {
-    this.k1b_1 = -1;
-    this.p1l(expected);
+    this.d1c_1 = -1;
+    this.i1m(expected);
   }
   var c = charCodeAt(source, current);
-  this.k1b_1 = current + 1 | 0;
+  this.d1c_1 = current + 1 | 0;
   if (c === expected)
     return Unit_instance;
   else {
-    this.p1l(expected);
+    this.i1m(expected);
   }
 };
-protoOf(StringJsonLexerWithComments).v1g = function () {
-  var source = this.k1l();
-  var cpos = this.n1l();
+protoOf(StringJsonLexerWithComments).o1h = function () {
+  var source = this.d1m();
+  var cpos = this.g1m();
   if (cpos >= source.length || cpos === -1)
     return 10;
-  this.k1b_1 = cpos;
+  this.d1c_1 = cpos;
   return charToTokenClass(charCodeAt(source, cpos));
 };
-protoOf(StringJsonLexerWithComments).n1l = function () {
-  var current = this.k1b_1;
+protoOf(StringJsonLexerWithComments).g1m = function () {
+  var current = this.d1c_1;
   if (current === -1)
     return current;
-  var source = this.k1l();
+  var source = this.d1m();
   $l$loop_1: while (current < source.length) {
     var c = charCodeAt(source, current);
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.isWs' call
@@ -4868,8 +4868,8 @@ protoOf(StringJsonLexerWithComments).n1l = function () {
       } else if (tmp0_subject === _Char___init__impl__6a9atx(42)) {
         current = indexOf(source, '*/', current + 2 | 0);
         if (current === -1) {
-          this.k1b_1 = source.length;
-          this.q1f('Expected end of the block comment: "*/", but had EOF instead');
+          this.d1c_1 = source.length;
+          this.j1g('Expected end of the block comment: "*/", but had EOF instead');
         } else {
           current = current + 2 | 0;
         }
@@ -4878,22 +4878,22 @@ protoOf(StringJsonLexerWithComments).n1l = function () {
     }
     break $l$loop_1;
   }
-  this.k1b_1 = current;
+  this.d1c_1 = current;
   return current;
 };
 function StringJsonLexer(source) {
   AbstractJsonLexer.call(this);
-  this.c1m_1 = source;
+  this.v1m_1 = source;
 }
-protoOf(StringJsonLexer).k1l = function () {
-  return this.c1m_1;
+protoOf(StringJsonLexer).d1m = function () {
+  return this.v1m_1;
 };
-protoOf(StringJsonLexer).l1l = function (position) {
-  return position < this.k1l().length ? position : -1;
+protoOf(StringJsonLexer).e1m = function (position) {
+  return position < this.d1m().length ? position : -1;
 };
-protoOf(StringJsonLexer).a1h = function () {
-  var source = this.k1l();
-  var cpos = this.k1b_1;
+protoOf(StringJsonLexer).t1h = function () {
+  var source = this.d1m();
+  var cpos = this.d1c_1;
   $l$loop: while (!(cpos === -1) && cpos < source.length) {
     var _unary__edvuaz = cpos;
     cpos = _unary__edvuaz + 1 | 0;
@@ -4901,17 +4901,17 @@ protoOf(StringJsonLexer).a1h = function () {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.isWs' call
     if (c === _Char___init__impl__6a9atx(32) || c === _Char___init__impl__6a9atx(10) || c === _Char___init__impl__6a9atx(13) || c === _Char___init__impl__6a9atx(9))
       continue $l$loop;
-    this.k1b_1 = cpos;
+    this.d1c_1 = cpos;
     return charToTokenClass(c);
   }
-  this.k1b_1 = source.length;
+  this.d1c_1 = source.length;
   return 10;
 };
-protoOf(StringJsonLexer).w1g = function () {
-  var current = this.k1b_1;
+protoOf(StringJsonLexer).p1h = function () {
+  var current = this.d1c_1;
   if (current === -1)
     return false;
-  var source = this.k1l();
+  var source = this.d1m();
   $l$loop: while (current < source.length) {
     var c = charCodeAt(source, current);
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.isWs' call
@@ -4919,17 +4919,17 @@ protoOf(StringJsonLexer).w1g = function () {
       current = current + 1 | 0;
       continue $l$loop;
     }
-    this.k1b_1 = current;
-    return this.o1l(c);
+    this.d1c_1 = current;
+    return this.h1m(c);
   }
-  this.k1b_1 = current;
+  this.d1c_1 = current;
   return false;
 };
-protoOf(StringJsonLexer).n1l = function () {
-  var current = this.k1b_1;
+protoOf(StringJsonLexer).g1m = function () {
+  var current = this.d1c_1;
   if (current === -1)
     return current;
-  var source = this.k1l();
+  var source = this.d1m();
   $l$loop: while (current < source.length) {
     var c = charCodeAt(source, current);
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.isWs' call
@@ -4939,15 +4939,15 @@ protoOf(StringJsonLexer).n1l = function () {
       break $l$loop;
     }
   }
-  this.k1b_1 = current;
+  this.d1c_1 = current;
   return current;
 };
-protoOf(StringJsonLexer).h1i = function (expected) {
-  if (this.k1b_1 === -1) {
-    this.p1l(expected);
+protoOf(StringJsonLexer).a1j = function (expected) {
+  if (this.d1c_1 === -1) {
+    this.i1m(expected);
   }
-  var source = this.k1l();
-  var cpos = this.k1b_1;
+  var source = this.d1m();
+  var cpos = this.d1c_1;
   $l$loop: while (cpos < source.length) {
     var _unary__edvuaz = cpos;
     cpos = _unary__edvuaz + 1 | 0;
@@ -4955,92 +4955,92 @@ protoOf(StringJsonLexer).h1i = function (expected) {
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.isWs' call
     if (c === _Char___init__impl__6a9atx(32) || c === _Char___init__impl__6a9atx(10) || c === _Char___init__impl__6a9atx(13) || c === _Char___init__impl__6a9atx(9))
       continue $l$loop;
-    this.k1b_1 = cpos;
+    this.d1c_1 = cpos;
     if (c === expected)
       return Unit_instance;
-    this.p1l(expected);
+    this.i1m(expected);
   }
-  this.k1b_1 = -1;
-  this.p1l(expected);
+  this.d1c_1 = -1;
+  this.i1m(expected);
 };
-protoOf(StringJsonLexer).n1i = function () {
-  this.h1i(_Char___init__impl__6a9atx(34));
-  var current = this.k1b_1;
-  var closingQuote = indexOf_0(this.k1l(), _Char___init__impl__6a9atx(34), current);
+protoOf(StringJsonLexer).g1j = function () {
+  this.a1j(_Char___init__impl__6a9atx(34));
+  var current = this.d1c_1;
+  var closingQuote = indexOf_0(this.d1m(), _Char___init__impl__6a9atx(34), current);
   if (closingQuote === -1) {
-    this.y1g();
+    this.r1h();
     // Inline function 'kotlinx.serialization.json.internal.AbstractJsonLexer.fail' call
     var expected = tokenDescription(1);
-    var position = false ? this.k1b_1 - 1 | 0 : this.k1b_1;
-    var s = this.k1b_1 === charSequenceLength(this.k1l()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.k1l(), position));
+    var position = false ? this.d1c_1 - 1 | 0 : this.d1c_1;
+    var s = this.d1c_1 === charSequenceLength(this.d1m()) || position < 0 ? 'EOF' : toString_1(charSequenceGet(this.d1m(), position));
     var tmp$ret$0 = 'Expected ' + expected + ", but had '" + s + "' instead";
-    this.q1f(tmp$ret$0, position);
+    this.j1g(tmp$ret$0, position);
   }
   var inductionVariable = current;
   if (inductionVariable < closingQuote)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      if (charCodeAt(this.k1l(), i) === _Char___init__impl__6a9atx(92)) {
-        return this.consumeString2(this.k1l(), this.k1b_1, i);
+      if (charCodeAt(this.d1m(), i) === _Char___init__impl__6a9atx(92)) {
+        return this.consumeString2(this.d1m(), this.d1c_1, i);
       }
     }
      while (inductionVariable < closingQuote);
-  this.k1b_1 = closingQuote + 1 | 0;
-  return substring(this.k1l(), current, closingQuote);
+  this.d1c_1 = closingQuote + 1 | 0;
+  return substring(this.d1m(), current, closingQuote);
 };
-protoOf(StringJsonLexer).p1i = function (keyToMatch, isLenient) {
-  var positionSnapshot = this.k1b_1;
+protoOf(StringJsonLexer).i1j = function (keyToMatch, isLenient) {
+  var positionSnapshot = this.d1c_1;
   try {
-    if (!(this.a1h() === 6))
+    if (!(this.t1h() === 6))
       return null;
-    var firstKey = this.k1i(isLenient);
+    var firstKey = this.d1j(isLenient);
     if (!(firstKey === keyToMatch))
       return null;
-    this.q1l();
-    if (!(this.a1h() === 5))
+    this.j1m();
+    if (!(this.t1h() === 5))
       return null;
-    return this.k1i(isLenient);
+    return this.d1j(isLenient);
   }finally {
-    this.k1b_1 = positionSnapshot;
-    this.q1l();
+    this.d1c_1 = positionSnapshot;
+    this.j1m();
   }
 };
 function StringJsonLexer_0(json, source) {
-  return !json.v1a_1.x1c_1 ? new StringJsonLexer(source) : new StringJsonLexerWithComments(source);
+  return !json.o1b_1.q1d_1 ? new StringJsonLexer(source) : new StringJsonLexerWithComments(source);
 }
 function get_schemaCache(_this__u8e3s4) {
-  return _this__u8e3s4.x1a_1;
+  return _this__u8e3s4.q1b_1;
 }
 function JsonToStringWriter() {
-  this.a1b_1 = StringBuilder_init_$Create$_0(128);
+  this.t1b_1 = StringBuilder_init_$Create$_0(128);
 }
-protoOf(JsonToStringWriter).u1e = function (value) {
-  this.a1b_1.zd(value);
+protoOf(JsonToStringWriter).n1f = function (value) {
+  this.t1b_1.ae(value);
 };
-protoOf(JsonToStringWriter).o1e = function (char) {
-  this.a1b_1.u(char);
+protoOf(JsonToStringWriter).h1f = function (char) {
+  this.t1b_1.u(char);
 };
-protoOf(JsonToStringWriter).q1e = function (text) {
-  this.a1b_1.s(text);
+protoOf(JsonToStringWriter).j1f = function (text) {
+  this.t1b_1.s(text);
 };
-protoOf(JsonToStringWriter).a1f = function (text) {
-  printQuoted(this.a1b_1, text);
+protoOf(JsonToStringWriter).t1f = function (text) {
+  printQuoted(this.t1b_1, text);
 };
-protoOf(JsonToStringWriter).b1b = function () {
-  this.a1b_1.ee();
+protoOf(JsonToStringWriter).u1b = function () {
+  this.t1b_1.fe();
 };
 protoOf(JsonToStringWriter).toString = function () {
-  return this.a1b_1.toString();
+  return this.t1b_1.toString();
 };
 function createMapForCache(initialCapacity) {
   return HashMap_init_$Create$(initialCapacity);
 }
 //region block: post-declaration
-protoOf(defer$1).xr = get_isNullable;
-protoOf(defer$1).gs = get_isInline;
-protoOf(defer$1).is = get_annotations;
-protoOf(JsonSerializersModuleValidator).o1a = contextual;
+protoOf(defer$1).rs = get_isNullable;
+protoOf(defer$1).zs = get_isInline;
+protoOf(defer$1).bt = get_annotations;
+protoOf(JsonSerializersModuleValidator).h1b = contextual;
 //endregion
 //region block: init
 Companion_instance = new Companion();

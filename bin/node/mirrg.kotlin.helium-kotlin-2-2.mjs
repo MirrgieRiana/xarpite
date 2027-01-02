@@ -17,20 +17,20 @@ import {
 initMetadataForClass(Single, 'Single');
 //endregion
 function Single(first) {
-  this.i68_1 = first;
+  this.d3q_1 = first;
 }
 protoOf(Single).toString = function () {
-  return '(' + toString(this.i68_1) + ')';
+  return '(' + toString(this.d3q_1) + ')';
 };
 protoOf(Single).hashCode = function () {
-  return this.i68_1 == null ? 0 : hashCode(this.i68_1);
+  return this.d3q_1 == null ? 0 : hashCode(this.d3q_1);
 };
 protoOf(Single).equals = function (other) {
   if (this === other)
     return true;
   if (!(other instanceof Single))
     return false;
-  if (!equals(this.i68_1, other.i68_1))
+  if (!equals(this.d3q_1, other.d3q_1))
     return false;
   return true;
 };

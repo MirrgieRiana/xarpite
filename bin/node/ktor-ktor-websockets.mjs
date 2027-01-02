@@ -73,8 +73,8 @@ import {
   _ChannelResult___get_isClosed__impl__mg7kuu1xlv81pnrlsg7 as _ChannelResult___get_isClosed__impl__mg7kuu,
   close$default29t9kascifp5w as close$default,
   cancel$default3ekkkwpkem73o as cancel$default,
-  ReceiveChannel24wu5e2tj9lbp as ReceiveChannel,
   SendChannel38sllbxw662ws as SendChannel,
+  ReceiveChannel24wu5e2tj9lbp as ReceiveChannel,
 } from './kotlinx-coroutines-core.mjs';
 import {
   get_isTraceEnabled82xibuu04nxp as get_isTraceEnabled,
@@ -112,7 +112,7 @@ initMetadataForCompanion(Companion);
 initMetadataForClass(Codes, 'Codes', VOID, Enum);
 initMetadataForClass(CloseReason, 'CloseReason');
 function send(frame, $completion) {
-  return this.b4o().c3e(frame, $completion);
+  return this.v4o().v3e(frame, $completion);
 }
 initMetadataForInterface(WebSocketSession, 'WebSocketSession', VOID, VOID, [CoroutineScope], [1, 0]);
 initMetadataForInterface(DefaultWebSocketSession, 'DefaultWebSocketSession', VOID, VOID, [WebSocketSession], [1, 0]);
@@ -139,7 +139,7 @@ initMetadataForCompanion(Companion_3);
 initMetadataForClass(ChannelConfig, 'ChannelConfig');
 initMetadataForClass(ChannelOverflow, 'ChannelOverflow', VOID, Enum);
 initMetadataForCompanion(Companion_4);
-initMetadataForClass(BoundedChannel, 'BoundedChannel', VOID, VOID, [ReceiveChannel, SendChannel], [1, 0]);
+initMetadataForClass(BoundedChannel, 'BoundedChannel', VOID, VOID, [SendChannel, ReceiveChannel], [1, 0]);
 initMetadataForClass(ChannelOverflowException, 'ChannelOverflowException', VOID, RuntimeException);
 initMetadataForInterface(WebSocketExtension, 'WebSocketExtension');
 initMetadataForClass(WebSocketExtensionsConfig, 'WebSocketExtensionsConfig', WebSocketExtensionsConfig);
@@ -176,14 +176,14 @@ function Companion() {
   var _iterator__ex2g4s = this_0.v();
   while (_iterator__ex2g4s.f()) {
     var element = _iterator__ex2g4s.e();
-    var tmp$ret$0 = element.q4n_1;
+    var tmp$ret$0 = element.k4o_1;
     destination.e3(tmp$ret$0, element);
   }
-  tmp.r4n_1 = destination;
-  this.s4n_1 = Codes_INTERNAL_ERROR_getInstance();
+  tmp.l4o_1 = destination;
+  this.m4o_1 = Codes_INTERNAL_ERROR_getInstance();
 }
-protoOf(Companion).t4n = function (code) {
-  return this.r4n_1.m3(code);
+protoOf(Companion).n4o = function (code) {
+  return this.l4o_1.m3(code);
 };
 var Companion_instance;
 function Companion_getInstance() {
@@ -221,7 +221,7 @@ function Codes_initEntries() {
 }
 var $ENTRIES;
 function CloseReason_init_$Init$(code, message, $this) {
-  CloseReason.call($this, code.q4n_1, message);
+  CloseReason.call($this, code.k4o_1, message);
   return $this;
 }
 function CloseReason_init_$Create$(code, message) {
@@ -229,7 +229,7 @@ function CloseReason_init_$Create$(code, message) {
 }
 function Codes(name, ordinal, code) {
   Enum.call(this, name, ordinal);
-  this.q4n_1 = code;
+  this.k4o_1 = code;
 }
 function Codes_NORMAL_getInstance() {
   Codes_initEntries();
@@ -280,19 +280,19 @@ function Codes_TRY_AGAIN_LATER_getInstance() {
   return Codes_TRY_AGAIN_LATER_instance;
 }
 function CloseReason(code, message) {
-  this.u4n_1 = code;
-  this.v4n_1 = message;
+  this.o4o_1 = code;
+  this.p4o_1 = message;
 }
-protoOf(CloseReason).w4n = function () {
-  return Companion_getInstance().t4n(this.u4n_1);
+protoOf(CloseReason).q4o = function () {
+  return Companion_getInstance().n4o(this.o4o_1);
 };
 protoOf(CloseReason).toString = function () {
-  var tmp0_elvis_lhs = this.w4n();
-  return 'CloseReason(reason=' + toString(tmp0_elvis_lhs == null ? this.u4n_1 : tmp0_elvis_lhs) + ', message=' + this.v4n_1 + ')';
+  var tmp0_elvis_lhs = this.q4o();
+  return 'CloseReason(reason=' + toString(tmp0_elvis_lhs == null ? this.o4o_1 : tmp0_elvis_lhs) + ', message=' + this.p4o_1 + ')';
 };
 protoOf(CloseReason).hashCode = function () {
-  var result = this.u4n_1;
-  result = imul(result, 31) + getStringHashCode(this.v4n_1) | 0;
+  var result = this.o4o_1;
+  result = imul(result, 31) + getStringHashCode(this.p4o_1) | 0;
   return result;
 };
 protoOf(CloseReason).equals = function (other) {
@@ -300,9 +300,9 @@ protoOf(CloseReason).equals = function (other) {
     return true;
   if (!(other instanceof CloseReason))
     return false;
-  if (!(this.u4n_1 === other.u4n_1))
+  if (!(this.o4o_1 === other.o4o_1))
     return false;
-  if (!(this.v4n_1 === other.v4n_1))
+  if (!(this.p4o_1 === other.p4o_1))
     return false;
   return true;
 };
@@ -332,101 +332,101 @@ function DefaultWebSocketSession() {
 function DefaultWebSocketSession_0(session, pingIntervalMillis, timeoutMillis, channelsConfig) {
   pingIntervalMillis = pingIntervalMillis === VOID ? new Long(0, 0) : pingIntervalMillis;
   timeoutMillis = timeoutMillis === VOID ? new Long(15000, 0) : timeoutMillis;
-  channelsConfig = channelsConfig === VOID ? Companion_getInstance_2().d4o_1 : channelsConfig;
+  channelsConfig = channelsConfig === VOID ? Companion_getInstance_2().x4o_1 : channelsConfig;
   _init_properties_DefaultWebSocketSession_kt__469s0y();
   // Inline function 'kotlin.require' call
   if (!!isInterface(session, DefaultWebSocketSession)) {
     var message = 'Cannot wrap other DefaultWebSocketSession';
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
-  return new DefaultWebSocketSessionImpl(session, pingIntervalMillis, timeoutMillis, channelsConfig.e4o_1, channelsConfig.f4o_1);
+  return new DefaultWebSocketSessionImpl(session, pingIntervalMillis, timeoutMillis, channelsConfig.y4o_1, channelsConfig.z4o_1);
 }
 function runIncomingProcessor($this, ponger) {
-  var tmp = get_IncomingProcessorCoroutineName().gj(Dispatchers_getInstance().p33_1);
+  var tmp = get_IncomingProcessorCoroutineName().qj(Dispatchers_getInstance().i34_1);
   return launch($this, tmp, VOID, DefaultWebSocketSessionImpl$runIncomingProcessor$slambda_0($this, ponger, null));
 }
 function runOutgoingProcessor($this) {
-  var tmp = get_OutgoingProcessorCoroutineName().gj(Dispatchers_getInstance().p33_1);
+  var tmp = get_OutgoingProcessorCoroutineName().qj(Dispatchers_getInstance().i34_1);
   var tmp_0 = CoroutineStart_UNDISPATCHED_getInstance();
   return launch($this, tmp, tmp_0, DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda_0($this, null));
 }
 function outgoingProcessorLoop($this, $completion) {
   var tmp = new $outgoingProcessorLoopCOROUTINE$($this, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 }
 function sendCloseSequence($this, reason, exception, $completion) {
   var tmp = new $sendCloseSequenceCOROUTINE$($this, reason, exception, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 }
 function sendCloseSequence$default($this, reason, exception, $completion, $super) {
   exception = exception === VOID ? null : exception;
   return sendCloseSequence($this, reason, exception, $completion);
 }
 function tryClose($this) {
-  return $this.k4p_1.atomicfu$compareAndSet(false, true);
+  return $this.e4q_1.atomicfu$compareAndSet(false, true);
 }
 function runOrCancelPinger($this) {
-  var interval = $this.n4p_1;
+  var interval = $this.h4q_1;
   var tmp;
-  if ($this.k4p_1.kotlinx$atomicfu$value) {
+  if ($this.e4q_1.kotlinx$atomicfu$value) {
     tmp = null;
   } else if (compare(interval, new Long(0, 0)) > 0) {
-    var tmp_0 = $this.d4p_1.b4o();
-    var tmp_1 = $this.o4p_1;
+    var tmp_0 = $this.x4p_1.v4o();
+    var tmp_1 = $this.i4q_1;
     tmp = pinger($this, tmp_0, interval, tmp_1, DefaultWebSocketSessionImpl$runOrCancelPinger$slambda_0($this, null));
   } else {
     tmp = null;
   }
   var newPinger = tmp;
-  var tmp0_safe_receiver = $this.e4p_1.atomicfu$getAndSet(newPinger);
+  var tmp0_safe_receiver = $this.y4p_1.atomicfu$getAndSet(newPinger);
   if (tmp0_safe_receiver == null)
     null;
   else
-    tmp0_safe_receiver.l3e();
-  var tmp2_safe_receiver = newPinger == null ? null : new ChannelResult(newPinger.d3e(Companion_getInstance_0().q4p_1));
+    tmp0_safe_receiver.e3f();
+  var tmp2_safe_receiver = newPinger == null ? null : new ChannelResult(newPinger.w3e(Companion_getInstance_0().k4q_1));
   if (tmp2_safe_receiver == null)
     null;
   else
-    _ChannelResult___get_isSuccess__impl__odq1z9(tmp2_safe_receiver.h3b_1);
-  if ($this.k4p_1.kotlinx$atomicfu$value && !(newPinger == null)) {
+    _ChannelResult___get_isSuccess__impl__odq1z9(tmp2_safe_receiver.a3c_1);
+  if ($this.e4q_1.kotlinx$atomicfu$value && !(newPinger == null)) {
     runOrCancelPinger($this);
   }
 }
 function checkMaxFrameSize($this, packet, frame, $completion) {
   var tmp = new $checkMaxFrameSizeCOROUTINE$($this, packet, frame, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 }
 function processIncomingExtensions($this, frame) {
   // Inline function 'kotlin.collections.fold' call
   var accumulator = frame;
-  var _iterator__ex2g4s = $this.d4q().v();
+  var _iterator__ex2g4s = $this.x4q().v();
   while (_iterator__ex2g4s.f()) {
     var element = _iterator__ex2g4s.e();
     var current = accumulator;
-    accumulator = element.e4q(current);
+    accumulator = element.y4q(current);
   }
   return accumulator;
 }
 function processOutgoingExtensions($this, frame) {
   // Inline function 'kotlin.collections.fold' call
   var accumulator = frame;
-  var _iterator__ex2g4s = $this.d4q().v();
+  var _iterator__ex2g4s = $this.x4q().v();
   while (_iterator__ex2g4s.f()) {
     var element = _iterator__ex2g4s.e();
     var current = accumulator;
-    accumulator = element.f4q(current);
+    accumulator = element.z4q(current);
   }
   return accumulator;
 }
 function Companion_0() {
   Companion_instance_0 = this;
-  this.q4p_1 = new Pong(new Int8Array(0), NonDisposableHandle_instance);
+  this.k4q_1 = new Pong(new Int8Array(0), NonDisposableHandle_instance);
 }
 var Companion_instance_0;
 function Companion_getInstance_0() {
@@ -435,130 +435,130 @@ function Companion_getInstance_0() {
   return Companion_instance_0;
 }
 function DefaultWebSocketSessionImpl$start$slambda($incomingJob, $outgoingJob, this$0, resultContinuation) {
-  this.o4q_1 = $incomingJob;
-  this.p4q_1 = $outgoingJob;
-  this.q4q_1 = this$0;
+  this.i4r_1 = $incomingJob;
+  this.j4r_1 = $outgoingJob;
+  this.k4r_1 = this$0;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(DefaultWebSocketSessionImpl$start$slambda).n3i = function ($this$launch, $completion) {
-  var tmp = this.o3i($this$launch, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(DefaultWebSocketSessionImpl$start$slambda).g3j = function ($this$launch, $completion) {
+  var tmp = this.h3j($this$launch, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(DefaultWebSocketSessionImpl$start$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(DefaultWebSocketSessionImpl$start$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(DefaultWebSocketSessionImpl$start$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(DefaultWebSocketSessionImpl$start$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 3;
-          this.la_1 = 1;
-          suspendResult = this.o4q_1.e2x(this);
+          this.na_1 = 3;
+          this.ma_1 = 1;
+          suspendResult = this.i4r_1.x2x(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 1:
-          this.la_1 = 2;
-          suspendResult = this.p4q_1.e2x(this);
+          this.ma_1 = 2;
+          suspendResult = this.j4r_1.x2x(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 2:
-          this.q4q_1.g4p_1.i2x();
+          this.k4r_1.a4q_1.b2y();
           return Unit_instance;
         case 3:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 3) {
+      if (this.na_1 === 3) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(DefaultWebSocketSessionImpl$start$slambda).o3i = function ($this$launch, completion) {
-  var i = new DefaultWebSocketSessionImpl$start$slambda(this.o4q_1, this.p4q_1, this.q4q_1, completion);
-  i.r4q_1 = $this$launch;
+protoOf(DefaultWebSocketSessionImpl$start$slambda).h3j = function ($this$launch, completion) {
+  var i = new DefaultWebSocketSessionImpl$start$slambda(this.i4r_1, this.j4r_1, this.k4r_1, completion);
+  i.l4r_1 = $this$launch;
   return i;
 };
 function DefaultWebSocketSessionImpl$start$slambda_0($incomingJob, $outgoingJob, this$0, resultContinuation) {
   var i = new DefaultWebSocketSessionImpl$start$slambda($incomingJob, $outgoingJob, this$0, resultContinuation);
   var l = function ($this$launch, $completion) {
-    return i.n3i($this$launch, $completion);
+    return i.g3j($this$launch, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function DefaultWebSocketSessionImpl$runIncomingProcessor$slambda(this$0, $ponger, resultContinuation) {
-  this.a4r_1 = this$0;
-  this.b4r_1 = $ponger;
+  this.u4r_1 = this$0;
+  this.v4r_1 = $ponger;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).n3i = function ($this$launch, $completion) {
-  var tmp = this.o3i($this$launch, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).g3j = function ($this$launch, $completion) {
+  var tmp = this.h3j($this$launch, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 39;
-          this.m4r_1 = null;
-          this.f4r_1 = null;
-          this.e4r_1 = false;
-          this.g4r_1 = Unit_instance;
-          this.la_1 = 1;
+          this.na_1 = 39;
+          this.g4s_1 = null;
+          this.z4r_1 = null;
+          this.y4r_1 = false;
+          this.a4s_1 = Unit_instance;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          this.la_1 = 2;
+          this.ma_1 = 2;
           continue $sm;
         case 2:
-          this.ma_1 = 33;
-          this.ma_1 = 32;
-          this.q4r_1 = this.a4r_1.d4p_1.a4o();
-          this.la_1 = 3;
+          this.na_1 = 33;
+          this.na_1 = 32;
+          this.k4s_1 = this.u4r_1.x4p_1.u4o();
+          this.ma_1 = 3;
           continue $sm;
         case 3:
-          this.j4r_1 = this.q4r_1;
-          this.i4r_1 = null;
-          this.la_1 = 4;
+          this.d4s_1 = this.k4s_1;
+          this.c4s_1 = null;
+          this.ma_1 = 4;
           continue $sm;
         case 4:
-          this.la_1 = 5;
+          this.ma_1 = 5;
           continue $sm;
         case 5:
-          this.la_1 = 6;
+          this.ma_1 = 6;
           continue $sm;
         case 6:
-          this.ma_1 = 29;
-          this.ma_1 = 28;
-          this.p4r_1 = this.j4r_1.v();
-          this.la_1 = 7;
+          this.na_1 = 29;
+          this.na_1 = 28;
+          this.j4s_1 = this.d4s_1.v();
+          this.ma_1 = 7;
           continue $sm;
         case 7:
-          this.la_1 = 8;
-          suspendResult = this.p4r_1.o3b(this);
+          this.ma_1 = 8;
+          suspendResult = this.j4s_1.h3c(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -566,46 +566,46 @@ protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ta = function 
           continue $sm;
         case 8:
           if (!suspendResult) {
-            this.la_1 = 26;
+            this.ma_1 = 26;
             continue $sm;
           }
 
-          var e = this.p4r_1.e();
-          this.o4r_1 = e;
-          this.la_1 = 9;
+          var e = this.j4s_1.e();
+          this.i4s_1 = e;
+          this.ma_1 = 9;
           continue $sm;
         case 9:
-          this.n4r_1 = this.o4r_1;
+          this.h4s_1 = this.i4s_1;
           var this_0 = get_LOGGER();
           if (get_isTraceEnabled(this_0)) {
-            this_0.u4a('WebSocketSession(' + toString(this.c4r_1) + ') receiving frame ' + this.n4r_1.toString());
+            this_0.o4b('WebSocketSession(' + toString(this.w4r_1) + ') receiving frame ' + this.h4s_1.toString());
           }
 
-          var tmp0_subject = this.n4r_1;
+          var tmp0_subject = this.h4s_1;
           if (tmp0_subject instanceof Close) {
-            if (!this.a4r_1.b4o().q3b()) {
-              this.la_1 = 18;
-              var tmp_0 = this.a4r_1.b4o();
-              var tmp1_elvis_lhs = readReason(this.n4r_1);
-              suspendResult = tmp_0.c3e(Close_init_$Create$(tmp1_elvis_lhs == null ? get_NORMAL_CLOSE() : tmp1_elvis_lhs), this);
+            if (!this.u4r_1.v4o().j3c()) {
+              this.ma_1 = 18;
+              var tmp_0 = this.u4r_1.v4o();
+              var tmp1_elvis_lhs = readReason(this.h4s_1);
+              suspendResult = tmp_0.v3e(Close_init_$Create$(tmp1_elvis_lhs == null ? get_NORMAL_CLOSE() : tmp1_elvis_lhs), this);
               if (suspendResult === get_COROUTINE_SUSPENDED()) {
                 return suspendResult;
               }
               continue $sm;
             } else {
-              this.la_1 = 19;
+              this.ma_1 = 19;
               continue $sm;
             }
           } else {
             if (tmp0_subject instanceof Pong) {
-              var tmp2_safe_receiver = this.a4r_1.e4p_1.kotlinx$atomicfu$value;
+              var tmp2_safe_receiver = this.u4r_1.y4p_1.kotlinx$atomicfu$value;
               if (tmp2_safe_receiver == null) {
-                this.l4r_1 = null;
-                this.la_1 = 17;
+                this.f4s_1 = null;
+                this.ma_1 = 17;
                 continue $sm;
               } else {
-                this.la_1 = 16;
-                suspendResult = tmp2_safe_receiver.c3e(this.n4r_1, this);
+                this.ma_1 = 16;
+                suspendResult = tmp2_safe_receiver.v3e(this.h4s_1, this);
                 if (suspendResult === get_COROUTINE_SUSPENDED()) {
                   return suspendResult;
                 }
@@ -613,15 +613,15 @@ protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ta = function 
               }
             } else {
               if (tmp0_subject instanceof Ping) {
-                this.la_1 = 15;
-                suspendResult = this.b4r_1.c3e(this.n4r_1, this);
+                this.ma_1 = 15;
+                suspendResult = this.v4r_1.v3e(this.h4s_1, this);
                 if (suspendResult === get_COROUTINE_SUSPENDED()) {
                   return suspendResult;
                 }
                 continue $sm;
               } else {
-                this.la_1 = 10;
-                suspendResult = checkMaxFrameSize(this.a4r_1, this.f4r_1, this.n4r_1, this);
+                this.ma_1 = 10;
+                suspendResult = checkMaxFrameSize(this.u4r_1, this.z4r_1, this.h4s_1, this);
                 if (suspendResult === get_COROUTINE_SUSPENDED()) {
                   return suspendResult;
                 }
@@ -631,40 +631,40 @@ protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ta = function 
           }
 
         case 10:
-          if (!this.n4r_1.r4r_1) {
-            if (this.m4r_1 == null) {
-              this.m4r_1 = this.n4r_1;
+          if (!this.h4s_1.l4s_1) {
+            if (this.g4s_1 == null) {
+              this.g4s_1 = this.h4s_1;
             }
-            if (this.f4r_1 == null) {
-              this.f4r_1 = BytePacketBuilder();
+            if (this.z4r_1 == null) {
+              this.z4r_1 = BytePacketBuilder();
             }
-            writeFully(this.f4r_1, this.n4r_1.t4r_1);
-            this.la_1 = 21;
+            writeFully(this.z4r_1, this.h4s_1.n4s_1);
+            this.ma_1 = 21;
             continue $sm;
           } else {
-            this.la_1 = 11;
+            this.ma_1 = 11;
             continue $sm;
           }
 
         case 11:
-          if (this.m4r_1 == null) {
-            this.la_1 = 14;
-            suspendResult = this.a4r_1.i4p_1.c3e(processIncomingExtensions(this.a4r_1, this.n4r_1), this);
+          if (this.g4s_1 == null) {
+            this.ma_1 = 14;
+            suspendResult = this.u4r_1.c4q_1.v3e(processIncomingExtensions(this.u4r_1, this.h4s_1), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 12;
+            this.ma_1 = 12;
             continue $sm;
           }
 
         case 12:
-          writeFully(ensureNotNull(this.f4r_1), this.n4r_1.t4r_1);
-          var defragmented = Companion_getInstance_5().z4r(true, this.m4r_1.s4r_1, readByteArray(build(this.f4r_1)), this.m4r_1.v4r_1, this.m4r_1.w4r_1, this.m4r_1.x4r_1);
-          this.m4r_1 = null;
-          this.la_1 = 13;
-          suspendResult = this.a4r_1.i4p_1.c3e(processIncomingExtensions(this.a4r_1, defragmented), this);
+          writeFully(ensureNotNull(this.z4r_1), this.h4s_1.n4s_1);
+          var defragmented = Companion_getInstance_5().t4s(true, this.g4s_1.m4s_1, readByteArray(build(this.z4r_1)), this.g4s_1.p4s_1, this.g4s_1.q4s_1, this.g4s_1.r4s_1);
+          this.g4s_1 = null;
+          this.ma_1 = 13;
+          suspendResult = this.u4r_1.c4q_1.v3e(processIncomingExtensions(this.u4r_1, defragmented), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -672,316 +672,316 @@ protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).ta = function 
           continue $sm;
         case 13:
           var tmp_1 = this;
-          tmp_1.k4r_1 = Unit_instance;
-          this.la_1 = 20;
+          tmp_1.e4s_1 = Unit_instance;
+          this.ma_1 = 20;
           continue $sm;
         case 14:
-          this.la_1 = 21;
+          this.ma_1 = 21;
           continue $sm;
         case 15:
           var tmp_2 = this;
-          tmp_2.k4r_1 = Unit_instance;
-          this.la_1 = 20;
+          tmp_2.e4s_1 = Unit_instance;
+          this.ma_1 = 20;
           continue $sm;
         case 16:
           var tmp_3 = this;
-          tmp_3.l4r_1 = Unit_instance;
-          this.la_1 = 17;
+          tmp_3.f4s_1 = Unit_instance;
+          this.ma_1 = 17;
           continue $sm;
         case 17:
-          this.k4r_1 = this.l4r_1;
-          this.la_1 = 20;
+          this.e4s_1 = this.f4s_1;
+          this.ma_1 = 20;
           continue $sm;
         case 18:
-          this.la_1 = 19;
+          this.ma_1 = 19;
           continue $sm;
         case 19:
-          this.e4r_1 = true;
-          this.la_1 = 22;
+          this.y4r_1 = true;
+          this.ma_1 = 22;
           var tmp_4 = this;
           continue $sm;
         case 20:
           if (false) {
-            this.la_1 = 9;
+            this.ma_1 = 9;
             continue $sm;
           }
 
-          this.la_1 = 21;
+          this.ma_1 = 21;
           continue $sm;
         case 21:
-          this.la_1 = 7;
+          this.ma_1 = 7;
           continue $sm;
         case 22:
-          this.ma_1 = 32;
-          cancelConsumed(this.j4r_1, this.i4r_1);
-          this.ma_1 = 39;
-          this.la_1 = 23;
+          this.na_1 = 32;
+          cancelConsumed(this.d4s_1, this.c4s_1);
+          this.na_1 = 39;
+          this.ma_1 = 23;
           continue $sm;
         case 23:
-          this.ma_1 = 39;
-          this.b4r_1.l3e();
-          var tmp0_safe_receiver = this.f4r_1;
+          this.na_1 = 39;
+          this.v4r_1.e3f();
+          var tmp0_safe_receiver = this.z4r_1;
           if (tmp0_safe_receiver == null)
             null;
           else {
             tmp0_safe_receiver.p5();
           }
 
-          this.a4r_1.i4p_1.l3e();
-          if (!this.e4r_1) {
-            this.la_1 = 24;
-            suspendResult = close(this.a4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
+          this.u4r_1.c4q_1.e3f();
+          if (!this.y4r_1) {
+            this.ma_1 = 24;
+            suspendResult = close(this.u4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 25;
+            this.ma_1 = 25;
             continue $sm;
           }
 
         case 24:
-          this.la_1 = 25;
+          this.ma_1 = 25;
           continue $sm;
         case 25:
           var tmp_5 = this;
           return Unit_instance;
         case 26:
-          this.la_1 = 27;
+          this.ma_1 = 27;
           var tmp_6 = this;
           continue $sm;
         case 27:
-          this.ma_1 = 32;
-          cancelConsumed(this.j4r_1, this.i4r_1);
-          this.la_1 = 31;
+          this.na_1 = 32;
+          cancelConsumed(this.d4s_1, this.c4s_1);
+          this.ma_1 = 31;
           continue $sm;
         case 28:
-          this.ma_1 = 29;
-          var tmp_7 = this.oa_1;
+          this.na_1 = 29;
+          var tmp_7 = this.pa_1;
           if (tmp_7 instanceof Error) {
-            var e_0 = this.oa_1;
+            var e_0 = this.pa_1;
             var tmp_8 = this;
-            this.i4r_1 = e_0;
+            this.c4s_1 = e_0;
             throw e_0;
           } else {
-            throw this.oa_1;
+            throw this.pa_1;
           }
 
         case 29:
-          this.ma_1 = 32;
-          var t = this.oa_1;
-          cancelConsumed(this.j4r_1, this.i4r_1);
+          this.na_1 = 32;
+          var t = this.pa_1;
+          cancelConsumed(this.d4s_1, this.c4s_1);
           throw t;
         case 30:
-          this.ma_1 = 32;
-          cancelConsumed(this.j4r_1, this.i4r_1);
+          this.na_1 = 32;
+          cancelConsumed(this.d4s_1, this.c4s_1);
           if (false) {
-            this.la_1 = 3;
+            this.ma_1 = 3;
             continue $sm;
           }
 
-          this.la_1 = 31;
+          this.ma_1 = 31;
           continue $sm;
         case 31:
-          this.g4r_1 = Unit_instance;
-          this.ma_1 = 39;
-          this.la_1 = 36;
+          this.a4s_1 = Unit_instance;
+          this.na_1 = 39;
+          this.ma_1 = 36;
           continue $sm;
         case 32:
-          this.ma_1 = 33;
-          var tmp_9 = this.oa_1;
+          this.na_1 = 33;
+          var tmp_9 = this.pa_1;
           if (tmp_9 instanceof ClosedSendChannelException) {
-            var _unused_var__etf5q3 = this.oa_1;
+            var _unused_var__etf5q3 = this.pa_1;
             var tmp_10 = this;
-            tmp_10.g4r_1 = Unit_instance;
-            this.ma_1 = 39;
-            this.la_1 = 36;
+            tmp_10.a4s_1 = Unit_instance;
+            this.na_1 = 39;
+            this.ma_1 = 36;
             continue $sm;
           } else {
-            var tmp_11 = this.oa_1;
+            var tmp_11 = this.pa_1;
             if (tmp_11 instanceof Error) {
-              var cause = this.oa_1;
+              var cause = this.pa_1;
               var tmp_12 = this;
-              this.b4r_1.l3e();
-              tmp_12.g4r_1 = this.a4r_1.i4p_1.j3e(cause);
-              this.ma_1 = 39;
-              this.la_1 = 36;
+              this.v4r_1.e3f();
+              tmp_12.a4s_1 = this.u4r_1.c4q_1.c3f(cause);
+              this.na_1 = 39;
+              this.ma_1 = 36;
               continue $sm;
             } else {
-              throw this.oa_1;
+              throw this.pa_1;
             }
           }
 
         case 33:
-          this.ma_1 = 39;
-          this.h4r_1 = this.oa_1;
-          this.b4r_1.l3e();
-          var tmp0_safe_receiver_0 = this.f4r_1;
+          this.na_1 = 39;
+          this.b4s_1 = this.pa_1;
+          this.v4r_1.e3f();
+          var tmp0_safe_receiver_0 = this.z4r_1;
           if (tmp0_safe_receiver_0 == null)
             null;
           else {
             tmp0_safe_receiver_0.p5();
           }
 
-          this.a4r_1.i4p_1.l3e();
-          if (!this.e4r_1) {
-            this.la_1 = 34;
-            suspendResult = close(this.a4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
+          this.u4r_1.c4q_1.e3f();
+          if (!this.y4r_1) {
+            this.ma_1 = 34;
+            suspendResult = close(this.u4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 35;
+            this.ma_1 = 35;
             continue $sm;
           }
 
         case 34:
-          this.la_1 = 35;
+          this.ma_1 = 35;
           continue $sm;
         case 35:
-          throw this.h4r_1;
+          throw this.b4s_1;
         case 36:
-          this.d4r_1 = this.g4r_1;
-          this.ma_1 = 39;
-          this.b4r_1.l3e();
-          var tmp0_safe_receiver_1 = this.f4r_1;
+          this.x4r_1 = this.a4s_1;
+          this.na_1 = 39;
+          this.v4r_1.e3f();
+          var tmp0_safe_receiver_1 = this.z4r_1;
           if (tmp0_safe_receiver_1 == null)
             null;
           else {
             tmp0_safe_receiver_1.p5();
           }
 
-          this.a4r_1.i4p_1.l3e();
-          if (!this.e4r_1) {
-            this.la_1 = 37;
-            suspendResult = close(this.a4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
+          this.u4r_1.c4q_1.e3f();
+          if (!this.y4r_1) {
+            this.ma_1 = 37;
+            suspendResult = close(this.u4r_1, CloseReason_init_$Create$(Codes_CLOSED_ABNORMALLY_getInstance(), 'Connection was closed without close frame'), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 38;
+            this.ma_1 = 38;
             continue $sm;
           }
 
         case 37:
-          this.la_1 = 38;
+          this.ma_1 = 38;
           continue $sm;
         case 38:
           return Unit_instance;
         case 39:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e_1 = $p;
-      if (this.ma_1 === 39) {
+      if (this.na_1 === 39) {
         throw e_1;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e_1;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e_1;
       }
     }
    while (true);
 };
-protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).o3i = function ($this$launch, completion) {
-  var i = new DefaultWebSocketSessionImpl$runIncomingProcessor$slambda(this.a4r_1, this.b4r_1, completion);
-  i.c4r_1 = $this$launch;
+protoOf(DefaultWebSocketSessionImpl$runIncomingProcessor$slambda).h3j = function ($this$launch, completion) {
+  var i = new DefaultWebSocketSessionImpl$runIncomingProcessor$slambda(this.u4r_1, this.v4r_1, completion);
+  i.w4r_1 = $this$launch;
   return i;
 };
 function DefaultWebSocketSessionImpl$runIncomingProcessor$slambda_0(this$0, $ponger, resultContinuation) {
   var i = new DefaultWebSocketSessionImpl$runIncomingProcessor$slambda(this$0, $ponger, resultContinuation);
   var l = function ($this$launch, $completion) {
-    return i.n3i($this$launch, $completion);
+    return i.g3j($this$launch, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda(this$0, resultContinuation) {
-  this.i4s_1 = this$0;
+  this.c4t_1 = this$0;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).n3i = function ($this$launch, $completion) {
-  var tmp = this.o3i($this$launch, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).g3j = function ($this$launch, $completion) {
+  var tmp = this.h3j($this$launch, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 13;
-          this.la_1 = 1;
+          this.na_1 = 13;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          this.la_1 = 2;
+          this.ma_1 = 2;
           continue $sm;
         case 2:
-          this.ma_1 = 9;
-          this.ma_1 = 4;
-          this.la_1 = 3;
-          suspendResult = outgoingProcessorLoop(this.i4s_1, this);
+          this.na_1 = 9;
+          this.na_1 = 4;
+          this.ma_1 = 3;
+          suspendResult = outgoingProcessorLoop(this.c4t_1, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 3:
-          this.ma_1 = 13;
-          this.la_1 = 11;
+          this.na_1 = 13;
+          this.ma_1 = 11;
           continue $sm;
         case 4:
-          this.ma_1 = 9;
-          var tmp_0 = this.oa_1;
+          this.na_1 = 9;
+          var tmp_0 = this.pa_1;
           if (tmp_0 instanceof ClosedSendChannelException) {
-            var _unused_var__etf5q3 = this.oa_1;
-            this.ma_1 = 13;
-            this.la_1 = 11;
+            var _unused_var__etf5q3 = this.pa_1;
+            this.na_1 = 13;
+            this.ma_1 = 11;
             continue $sm;
           } else {
-            var tmp_1 = this.oa_1;
+            var tmp_1 = this.pa_1;
             if (tmp_1 instanceof ClosedReceiveChannelException) {
-              var _unused_var__etf5q3_0 = this.oa_1;
-              this.ma_1 = 13;
-              this.la_1 = 11;
+              var _unused_var__etf5q3_0 = this.pa_1;
+              this.na_1 = 13;
+              this.ma_1 = 11;
               continue $sm;
             } else {
-              var tmp_2 = this.oa_1;
+              var tmp_2 = this.pa_1;
               if (tmp_2 instanceof CancellationException) {
-                var _unused_var__etf5q3_1 = this.oa_1;
-                this.la_1 = 5;
-                suspendResult = sendCloseSequence$default(this.i4s_1, CloseReason_init_$Create$(Codes_NORMAL_getInstance(), ''), VOID, this);
+                var _unused_var__etf5q3_1 = this.pa_1;
+                this.ma_1 = 5;
+                suspendResult = sendCloseSequence$default(this.c4t_1, CloseReason_init_$Create$(Codes_NORMAL_getInstance(), ''), VOID, this);
                 if (suspendResult === get_COROUTINE_SUSPENDED()) {
                   return suspendResult;
                 }
                 continue $sm;
               } else {
-                var tmp_3 = this.oa_1;
+                var tmp_3 = this.pa_1;
                 if (tmp_3 instanceof ChannelIOException) {
-                  var _unused_var__etf5q3_2 = this.oa_1;
-                  this.ma_1 = 13;
-                  this.la_1 = 11;
+                  var _unused_var__etf5q3_2 = this.pa_1;
+                  this.na_1 = 13;
+                  this.ma_1 = 11;
                   continue $sm;
                 } else {
-                  var tmp_4 = this.oa_1;
+                  var tmp_4 = this.pa_1;
                   if (tmp_4 instanceof Error) {
-                    var cause = this.oa_1;
-                    this.i4s_1.j4p_1.h2x(CancellationException_init_$Create$('Failed to send frame', cause));
-                    this.la_1 = 6;
-                    suspendResult = closeExceptionally(this.i4s_1.d4p_1, cause, this);
+                    var cause = this.pa_1;
+                    this.c4t_1.d4q_1.a2y(CancellationException_init_$Create$('Failed to send frame', cause));
+                    this.ma_1 = 6;
+                    suspendResult = closeExceptionally(this.c4t_1.x4p_1, cause, this);
                     if (suspendResult === get_COROUTINE_SUSPENDED()) {
                       return suspendResult;
                     }
                     continue $sm;
                   } else {
-                    throw this.oa_1;
+                    throw this.pa_1;
                   }
                 }
               }
@@ -989,18 +989,18 @@ protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).ta = function 
           }
 
         case 5:
-          this.ma_1 = 13;
-          this.la_1 = 11;
+          this.na_1 = 13;
+          this.ma_1 = 11;
           continue $sm;
         case 6:
-          this.ma_1 = 13;
-          this.la_1 = 7;
+          this.na_1 = 13;
+          this.ma_1 = 7;
           continue $sm;
         case 7:
-          this.ma_1 = 13;
-          this.i4s_1.j4p_1.n3e();
-          this.la_1 = 8;
-          suspendResult = close(this.i4s_1.d4p_1, VOID, this);
+          this.na_1 = 13;
+          this.c4t_1.d4q_1.g3f();
+          this.ma_1 = 8;
+          suspendResult = close(this.c4t_1.x4p_1, VOID, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1009,23 +1009,23 @@ protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).ta = function 
         case 8:
           return Unit_instance;
         case 9:
-          this.ma_1 = 13;
-          this.k4s_1 = this.oa_1;
-          this.i4s_1.j4p_1.n3e();
-          this.la_1 = 10;
-          suspendResult = close(this.i4s_1.d4p_1, VOID, this);
+          this.na_1 = 13;
+          this.e4t_1 = this.pa_1;
+          this.c4t_1.d4q_1.g3f();
+          this.ma_1 = 10;
+          suspendResult = close(this.c4t_1.x4p_1, VOID, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 10:
-          throw this.k4s_1;
+          throw this.e4t_1;
         case 11:
-          this.ma_1 = 13;
-          this.i4s_1.j4p_1.n3e();
-          this.la_1 = 12;
-          suspendResult = close(this.i4s_1.d4p_1, VOID, this);
+          this.na_1 = 13;
+          this.c4t_1.d4q_1.g3f();
+          this.ma_1 = 12;
+          suspendResult = close(this.c4t_1.x4p_1, VOID, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1034,55 +1034,55 @@ protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).ta = function 
         case 12:
           return Unit_instance;
         case 13:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 13) {
+      if (this.na_1 === 13) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).o3i = function ($this$launch, completion) {
-  var i = new DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda(this.i4s_1, completion);
-  i.j4s_1 = $this$launch;
+protoOf(DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda).h3j = function ($this$launch, completion) {
+  var i = new DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda(this.c4t_1, completion);
+  i.d4t_1 = $this$launch;
   return i;
 };
 function DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda_0(this$0, resultContinuation) {
   var i = new DefaultWebSocketSessionImpl$runOutgoingProcessor$slambda(this$0, resultContinuation);
   var l = function ($this$launch, $completion) {
-    return i.n3i($this$launch, $completion);
+    return i.g3j($this$launch, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function DefaultWebSocketSessionImpl$runOrCancelPinger$slambda(this$0, resultContinuation) {
-  this.t4s_1 = this$0;
+  this.n4t_1 = this$0;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).v4s = function (it, $completion) {
-  var tmp = this.w4s(it, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).p4t = function (it, $completion) {
+  var tmp = this.q4t(it, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).fb = function (p1, $completion) {
-  return this.v4s(p1 instanceof CloseReason ? p1 : THROW_CCE(), $completion);
+protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).gb = function (p1, $completion) {
+  return this.p4t(p1 instanceof CloseReason ? p1 : THROW_CCE(), $completion);
 };
-protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 2;
-          this.la_1 = 1;
-          suspendResult = sendCloseSequence(this.t4s_1, this.u4s_1, IOException_init_$Create$('Ping timeout'), this);
+          this.na_1 = 2;
+          this.ma_1 = 1;
+          suspendResult = sendCloseSequence(this.n4t_1, this.o4t_1, IOException_init_$Create$('Ping timeout'), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1091,50 +1091,50 @@ protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).ta = function () 
         case 1:
           return Unit_instance;
         case 2:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 2) {
+      if (this.na_1 === 2) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).w4s = function (it, completion) {
-  var i = new DefaultWebSocketSessionImpl$runOrCancelPinger$slambda(this.t4s_1, completion);
-  i.u4s_1 = it;
+protoOf(DefaultWebSocketSessionImpl$runOrCancelPinger$slambda).q4t = function (it, completion) {
+  var i = new DefaultWebSocketSessionImpl$runOrCancelPinger$slambda(this.n4t_1, completion);
+  i.o4t_1 = it;
   return i;
 };
 function DefaultWebSocketSessionImpl$runOrCancelPinger$slambda_0(this$0, resultContinuation) {
   var i = new DefaultWebSocketSessionImpl$runOrCancelPinger$slambda(this$0, resultContinuation);
   var l = function (it, $completion) {
-    return i.v4s(it, $completion);
+    return i.p4t(it, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function $outgoingProcessorLoopCOROUTINE$(_this__u8e3s4, resultContinuation) {
   CoroutineImpl.call(this, resultContinuation);
-  this.o4o_1 = _this__u8e3s4;
+  this.i4p_1 = _this__u8e3s4;
 }
-protoOf($outgoingProcessorLoopCOROUTINE$).ta = function () {
-  var suspendResult = this.na_1;
+protoOf($outgoingProcessorLoopCOROUTINE$).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 7;
-          this.q4o_1 = this.o4o_1.j4p_1.v();
-          this.la_1 = 1;
+          this.na_1 = 7;
+          this.k4p_1 = this.i4p_1.d4q_1.v();
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          this.la_1 = 2;
-          suspendResult = this.q4o_1.o3b(this);
+          this.ma_1 = 2;
+          suspendResult = this.k4p_1.h3c(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1142,19 +1142,19 @@ protoOf($outgoingProcessorLoopCOROUTINE$).ta = function () {
           continue $sm;
         case 2:
           if (!suspendResult) {
-            this.la_1 = 6;
+            this.ma_1 = 6;
             continue $sm;
           }
 
-          var frame = this.q4o_1.e();
+          var frame = this.k4p_1.e();
           var this_0 = get_LOGGER();
           if (get_isTraceEnabled(this_0)) {
-            this_0.u4a('Sending ' + frame.toString() + ' from session ' + toString(this.o4o_1));
+            this_0.o4b('Sending ' + frame.toString() + ' from session ' + toString(this.i4p_1));
           }
 
           if (frame instanceof Close) {
-            this.la_1 = 3;
-            suspendResult = sendCloseSequence$default(this.o4o_1, readReason(frame), VOID, this);
+            this.ma_1 = 3;
+            suspendResult = sendCloseSequence$default(this.i4p_1, readReason(frame), VOID, this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
@@ -1167,223 +1167,223 @@ protoOf($outgoingProcessorLoopCOROUTINE$).ta = function () {
               tmp_0 = frame instanceof Binary;
             }
             if (tmp_0) {
-              this.p4o_1 = processOutgoingExtensions(this.o4o_1, frame);
-              this.la_1 = 4;
+              this.j4p_1 = processOutgoingExtensions(this.i4p_1, frame);
+              this.ma_1 = 4;
               continue $sm;
             } else {
-              this.p4o_1 = frame;
-              this.la_1 = 4;
+              this.j4p_1 = frame;
+              this.ma_1 = 4;
               continue $sm;
             }
           }
 
         case 3:
-          this.la_1 = 6;
+          this.ma_1 = 6;
           var tmp_1 = this;
           continue $sm;
         case 4:
-          var processedFrame = this.p4o_1;
-          this.la_1 = 5;
-          suspendResult = this.o4o_1.d4p_1.b4o().c3e(processedFrame, this);
+          var processedFrame = this.j4p_1;
+          this.ma_1 = 5;
+          suspendResult = this.i4p_1.x4p_1.v4o().v3e(processedFrame, this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 5:
-          this.la_1 = 1;
+          this.ma_1 = 1;
           continue $sm;
         case 6:
           return Unit_instance;
         case 7:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 7) {
+      if (this.na_1 === 7) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
 function $sendCloseSequenceCOROUTINE$(_this__u8e3s4, reason, exception, resultContinuation) {
   CoroutineImpl.call(this, resultContinuation);
-  this.z4o_1 = _this__u8e3s4;
-  this.a4p_1 = reason;
-  this.b4p_1 = exception;
+  this.t4p_1 = _this__u8e3s4;
+  this.u4p_1 = reason;
+  this.v4p_1 = exception;
 }
-protoOf($sendCloseSequenceCOROUTINE$).ta = function () {
-  var suspendResult = this.na_1;
+protoOf($sendCloseSequenceCOROUTINE$).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 6;
-          if (!tryClose(this.z4o_1))
+          this.na_1 = 6;
+          if (!tryClose(this.t4p_1))
             return Unit_instance;
           var this_0 = get_LOGGER();
           if (get_isTraceEnabled(this_0)) {
-            this_0.u4a('Sending Close Sequence for session ' + toString(this.z4o_1) + ' with reason ' + toString_0(this.a4p_1) + ' and exception ' + toString_0(this.b4p_1));
+            this_0.o4b('Sending Close Sequence for session ' + toString(this.t4p_1) + ' with reason ' + toString_0(this.u4p_1) + ' and exception ' + toString_0(this.v4p_1));
           }
 
-          this.z4o_1.g4p_1.e33();
+          this.t4p_1.a4q_1.x33();
           var tmp_0 = this;
-          var tmp0_elvis_lhs = this.a4p_1;
-          tmp_0.c4p_1 = tmp0_elvis_lhs == null ? CloseReason_init_$Create$(Codes_NORMAL_getInstance(), '') : tmp0_elvis_lhs;
-          this.la_1 = 1;
+          var tmp0_elvis_lhs = this.u4p_1;
+          tmp_0.w4p_1 = tmp0_elvis_lhs == null ? CloseReason_init_$Create$(Codes_NORMAL_getInstance(), '') : tmp0_elvis_lhs;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          this.ma_1 = 5;
-          runOrCancelPinger(this.z4o_1);
-          if (!(this.c4p_1.u4n_1 === Codes_CLOSED_ABNORMALLY_getInstance().q4n_1)) {
-            this.la_1 = 2;
-            suspendResult = this.z4o_1.d4p_1.b4o().c3e(Close_init_$Create$(this.c4p_1), this);
+          this.na_1 = 5;
+          runOrCancelPinger(this.t4p_1);
+          if (!(this.w4p_1.o4o_1 === Codes_CLOSED_ABNORMALLY_getInstance().k4o_1)) {
+            this.ma_1 = 2;
+            suspendResult = this.t4p_1.x4p_1.v4o().v3e(Close_init_$Create$(this.w4p_1), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 3;
+            this.ma_1 = 3;
             continue $sm;
           }
 
         case 2:
-          this.la_1 = 3;
+          this.ma_1 = 3;
           continue $sm;
         case 3:
-          this.ma_1 = 6;
-          this.la_1 = 4;
+          this.na_1 = 6;
+          this.ma_1 = 4;
           continue $sm;
         case 4:
-          this.ma_1 = 6;
-          this.z4o_1.f4p_1.c33(this.c4p_1);
-          if (!(this.b4p_1 == null)) {
-            this.z4o_1.j4p_1.j3e(this.b4p_1);
-            this.z4o_1.i4p_1.j3e(this.b4p_1);
+          this.na_1 = 6;
+          this.t4p_1.z4p_1.v33(this.w4p_1);
+          if (!(this.v4p_1 == null)) {
+            this.t4p_1.d4q_1.c3f(this.v4p_1);
+            this.t4p_1.c4q_1.c3f(this.v4p_1);
           }
 
           return Unit_instance;
         case 5:
-          this.ma_1 = 6;
-          var t = this.oa_1;
-          this.z4o_1.f4p_1.c33(this.c4p_1);
-          if (!(this.b4p_1 == null)) {
-            this.z4o_1.j4p_1.j3e(this.b4p_1);
-            this.z4o_1.i4p_1.j3e(this.b4p_1);
+          this.na_1 = 6;
+          var t = this.pa_1;
+          this.t4p_1.z4p_1.v33(this.w4p_1);
+          if (!(this.v4p_1 == null)) {
+            this.t4p_1.d4q_1.c3f(this.v4p_1);
+            this.t4p_1.c4q_1.c3f(this.v4p_1);
           }
 
           throw t;
         case 6:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 6) {
+      if (this.na_1 === 6) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
 function $checkMaxFrameSizeCOROUTINE$(_this__u8e3s4, packet, frame, resultContinuation) {
   CoroutineImpl.call(this, resultContinuation);
-  this.z4p_1 = _this__u8e3s4;
-  this.a4q_1 = packet;
-  this.b4q_1 = frame;
+  this.t4q_1 = _this__u8e3s4;
+  this.u4q_1 = packet;
+  this.v4q_1 = frame;
 }
-protoOf($checkMaxFrameSizeCOROUTINE$).ta = function () {
-  var suspendResult = this.na_1;
+protoOf($checkMaxFrameSizeCOROUTINE$).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 3;
+          this.na_1 = 3;
           var tmp_0 = this;
-          var tmp_1 = this.b4q_1.t4r_1.length;
-          var tmp0_safe_receiver = this.a4q_1;
+          var tmp_1 = this.v4q_1.n4s_1.length;
+          var tmp0_safe_receiver = this.u4q_1;
           var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : get_size(tmp0_safe_receiver);
-          tmp_0.c4q_1 = tmp_1 + (tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs) | 0;
-          if (compare(fromInt(this.c4q_1), this.z4p_1.z4n()) > 0) {
-            var tmp2_safe_receiver = this.a4q_1;
+          tmp_0.w4q_1 = tmp_1 + (tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs) | 0;
+          if (compare(fromInt(this.w4q_1), this.t4q_1.t4o()) > 0) {
+            var tmp2_safe_receiver = this.u4q_1;
             if (tmp2_safe_receiver == null)
               null;
             else {
               tmp2_safe_receiver.p5();
             }
-            this.la_1 = 2;
-            suspendResult = close(this.z4p_1, CloseReason_init_$Create$(Codes_TOO_BIG_getInstance(), 'Frame is too big: ' + this.c4q_1 + '. Max size is ' + this.z4p_1.z4n().toString()), this);
+            this.ma_1 = 2;
+            suspendResult = close(this.t4q_1, CloseReason_init_$Create$(Codes_TOO_BIG_getInstance(), 'Frame is too big: ' + this.w4q_1 + '. Max size is ' + this.t4q_1.t4o().toString()), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 1;
+            this.ma_1 = 1;
             continue $sm;
           }
 
         case 1:
           return Unit_instance;
         case 2:
-          throw new FrameTooBigException(fromInt(this.c4q_1));
+          throw new FrameTooBigException(fromInt(this.w4q_1));
         case 3:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 3) {
+      if (this.na_1 === 3) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
 function DefaultWebSocketSessionImpl(raw, pingIntervalMillis, timeoutMillis, incomingFramesConfig, outgoingFramesConfig) {
   Companion_getInstance_0();
-  this.d4p_1 = raw;
-  this.e4p_1 = atomic$ref$1(null);
-  this.f4p_1 = CompletableDeferred();
-  this.g4p_1 = Job();
-  this.h4p_1 = this.d4p_1.y2v().ej(Key_instance).gj(this.g4p_1).gj(new CoroutineName('ws-default'));
-  this.i4p_1 = from(Factory_getInstance(), incomingFramesConfig);
-  this.j4p_1 = from(Factory_getInstance(), outgoingFramesConfig);
-  this.k4p_1 = atomic$boolean$1(false);
+  this.x4p_1 = raw;
+  this.y4p_1 = atomic$ref$1(null);
+  this.z4p_1 = CompletableDeferred();
+  this.a4q_1 = Job();
+  this.b4q_1 = this.x4p_1.r2w().oj(Key_instance).qj(this.a4q_1).qj(new CoroutineName('ws-default'));
+  this.c4q_1 = from(Factory_getInstance(), incomingFramesConfig);
+  this.d4q_1 = from(Factory_getInstance(), outgoingFramesConfig);
+  this.e4q_1 = atomic$boolean$1(false);
   var tmp = this;
   // Inline function 'kotlin.collections.mutableListOf' call
-  tmp.l4p_1 = ArrayList_init_$Create$();
-  this.m4p_1 = atomic$boolean$1(false);
-  this.n4p_1 = pingIntervalMillis;
-  this.o4p_1 = timeoutMillis;
-  this.p4p_1 = this.f4p_1;
+  tmp.f4q_1 = ArrayList_init_$Create$();
+  this.g4q_1 = atomic$boolean$1(false);
+  this.h4q_1 = pingIntervalMillis;
+  this.i4q_1 = timeoutMillis;
+  this.j4q_1 = this.z4p_1;
 }
-protoOf(DefaultWebSocketSessionImpl).y2v = function () {
-  return this.h4p_1;
+protoOf(DefaultWebSocketSessionImpl).r2w = function () {
+  return this.b4q_1;
 };
-protoOf(DefaultWebSocketSessionImpl).a4o = function () {
-  return this.i4p_1;
+protoOf(DefaultWebSocketSessionImpl).u4o = function () {
+  return this.c4q_1;
 };
-protoOf(DefaultWebSocketSessionImpl).b4o = function () {
-  return this.j4p_1;
+protoOf(DefaultWebSocketSessionImpl).v4o = function () {
+  return this.d4q_1;
 };
-protoOf(DefaultWebSocketSessionImpl).d4q = function () {
-  return this.l4p_1;
+protoOf(DefaultWebSocketSessionImpl).x4q = function () {
+  return this.f4q_1;
 };
-protoOf(DefaultWebSocketSessionImpl).y4n = function (value) {
-  this.d4p_1.y4n(value);
+protoOf(DefaultWebSocketSessionImpl).s4o = function (value) {
+  this.x4p_1.s4o(value);
 };
-protoOf(DefaultWebSocketSessionImpl).z4n = function () {
-  return this.d4p_1.z4n();
+protoOf(DefaultWebSocketSessionImpl).t4o = function () {
+  return this.x4p_1.t4o();
 };
-protoOf(DefaultWebSocketSessionImpl).x4n = function (negotiatedExtensions) {
-  if (!this.m4p_1.atomicfu$compareAndSet(false, true)) {
+protoOf(DefaultWebSocketSessionImpl).r4o = function (negotiatedExtensions) {
+  if (!this.g4q_1.atomicfu$compareAndSet(false, true)) {
     // Inline function 'kotlin.error' call
     var message = 'WebSocket session ' + toString(this) + ' is already started.';
     throw IllegalStateException_init_$Create$(toString(message));
@@ -1392,16 +1392,16 @@ protoOf(DefaultWebSocketSessionImpl).x4n = function (negotiatedExtensions) {
   var this_0 = get_LOGGER();
   if (get_isTraceEnabled(this_0)) {
     var tmp$ret$0 = 'Starting default WebSocketSession(' + toString(this) + ') ' + ('with negotiated extensions: ' + joinToString(negotiatedExtensions));
-    this_0.u4a(tmp$ret$0);
+    this_0.o4b(tmp$ret$0);
   }
-  this.l4p_1.x1(negotiatedExtensions);
+  this.f4q_1.x1(negotiatedExtensions);
   runOrCancelPinger(this);
-  var incomingJob = runIncomingProcessor(this, ponger(this, this.b4o()));
+  var incomingJob = runIncomingProcessor(this, ponger(this, this.v4o()));
   var outgoingJob = runOutgoingProcessor(this);
   launch(this, VOID, VOID, DefaultWebSocketSessionImpl$start$slambda_0(incomingJob, outgoingJob, this, null));
 };
-protoOf(DefaultWebSocketSessionImpl).l3u = function ($completion) {
-  return this.d4p_1.l3u($completion);
+protoOf(DefaultWebSocketSessionImpl).f3v = function ($completion) {
+  return this.x4p_1.f3v($completion);
 };
 var properties_initialized_DefaultWebSocketSession_kt_6cjlhc;
 function _init_properties_DefaultWebSocketSession_kt__469s0y() {
@@ -1423,20 +1423,20 @@ function _init_properties_DefaultWebSocketSession_kt__469s0y() {
   }
 }
 function readReason(_this__u8e3s4) {
-  if (_this__u8e3s4.t4r_1.length < 2) {
+  if (_this__u8e3s4.n4s_1.length < 2) {
     return null;
   }
   // Inline function 'io.ktor.utils.io.core.buildPacket' call
   var builder = new Buffer();
-  writeFully(builder, _this__u8e3s4.t4r_1);
+  writeFully(builder, _this__u8e3s4.n4s_1);
   var packet = builder;
-  var code = packet.h1q();
+  var code = packet.a1r();
   var message = readText(packet);
   return new CloseReason(code, message);
 }
 function NonDisposableHandle() {
 }
-protoOf(NonDisposableHandle).y2z = function () {
+protoOf(NonDisposableHandle).r30 = function () {
   return Unit_instance;
 };
 protoOf(NonDisposableHandle).toString = function () {
@@ -1459,15 +1459,15 @@ function NonDisposableHandle_getInstance() {
 function FrameTooBigException(frameSize) {
   Exception_init_$Init$(this);
   captureStack(this, FrameTooBigException);
-  this.x4s_1 = frameSize;
+  this.r4t_1 = frameSize;
   delete this.message;
 }
 protoOf(FrameTooBigException).g = function () {
-  return 'Frame is too big: ' + this.x4s_1.toString();
+  return 'Frame is too big: ' + this.r4t_1.toString();
 };
-protoOf(FrameTooBigException).t33 = function () {
+protoOf(FrameTooBigException).m34 = function () {
   // Inline function 'kotlin.also' call
-  var this_0 = new FrameTooBigException(this.x4s_1);
+  var this_0 = new FrameTooBigException(this.r4t_1);
   initCauseBridge(this_0, this);
   return this_0;
 };
@@ -1493,10 +1493,10 @@ function Companion_1() {
       tmp$ret$0 = maxElem;
       break $l$block_0;
     }
-    var maxValue = maxElem.b4t_1;
+    var maxValue = maxElem.v4t_1;
     do {
       var e = iterator.e();
-      var v = e.b4t_1;
+      var v = e.v4t_1;
       if (compareTo(maxValue, v) < 0) {
         maxElem = e;
         maxValue = v;
@@ -1505,10 +1505,10 @@ function Companion_1() {
      while (iterator.f());
     tmp$ret$0 = maxElem;
   }
-  tmp.c4t_1 = ensureNotNull(tmp$ret$0).b4t_1;
+  tmp.w4t_1 = ensureNotNull(tmp$ret$0).v4t_1;
   var tmp_0 = this;
   var tmp_1 = 0;
-  var tmp_2 = this.c4t_1 + 1 | 0;
+  var tmp_2 = this.w4t_1 + 1 | 0;
   // Inline function 'kotlin.arrayOfNulls' call
   var tmp_3 = Array(tmp_2);
   while (tmp_1 < tmp_2) {
@@ -1522,7 +1522,7 @@ function Companion_1() {
       var _iterator__ex2g4s = tmp0_0.v();
       while (_iterator__ex2g4s.f()) {
         var element = _iterator__ex2g4s.e();
-        if (element.b4t_1 === tmp_4) {
+        if (element.v4t_1 === tmp_4) {
           if (found) {
             tmp$ret$5 = null;
             break $l$block_2;
@@ -1540,7 +1540,7 @@ function Companion_1() {
     tmp_3[tmp_4] = tmp$ret$5;
     tmp_1 = tmp_1 + 1 | 0;
   }
-  tmp_0.d4t_1 = tmp_3;
+  tmp_0.x4t_1 = tmp_3;
 }
 var Companion_instance_1;
 function Companion_getInstance_1() {
@@ -1572,8 +1572,8 @@ function FrameType_initEntries() {
 var $ENTRIES_0;
 function FrameType(name, ordinal, controlFrame, opcode) {
   Enum.call(this, name, ordinal);
-  this.a4t_1 = controlFrame;
-  this.b4t_1 = opcode;
+  this.u4t_1 = controlFrame;
+  this.v4t_1 = opcode;
 }
 function FrameType_TEXT_getInstance() {
   FrameType_initEntries();
@@ -1616,55 +1616,55 @@ function pinger(_this__u8e3s4, outgoing, periodMillis, timeoutMillis, onTimeout)
   _init_properties_PingPong_kt__9aqxey();
   var actorJob = Job();
   var channel = Channel(2147483647);
-  var tmp = actorJob.gj(get_PingerCoroutineName());
+  var tmp = actorJob.qj(get_PingerCoroutineName());
   launch(_this__u8e3s4, tmp, VOID, pinger$slambda_0(periodMillis, timeoutMillis, onTimeout, channel, outgoing, null));
-  var tmp_0 = ensureNotNull(_this__u8e3s4.y2v().ya(Key_instance));
-  tmp_0.a2x(pinger$lambda(actorJob));
+  var tmp_0 = ensureNotNull(_this__u8e3s4.r2w().za(Key_instance));
+  tmp_0.t2x(pinger$lambda(actorJob));
   return channel;
 }
 function ponger$slambda($channel, $outgoing, resultContinuation) {
-  this.m4t_1 = $channel;
-  this.n4t_1 = $outgoing;
+  this.g4u_1 = $channel;
+  this.h4u_1 = $outgoing;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(ponger$slambda).n3i = function ($this$launch, $completion) {
-  var tmp = this.o3i($this$launch, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(ponger$slambda).g3j = function ($this$launch, $completion) {
+  var tmp = this.h3j($this$launch, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(ponger$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(ponger$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(ponger$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(ponger$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 14;
-          this.ma_1 = 13;
-          this.s4t_1 = this.m4t_1;
-          this.la_1 = 1;
+          this.na_1 = 14;
+          this.na_1 = 13;
+          this.m4u_1 = this.g4u_1;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
-          this.q4t_1 = this.s4t_1;
-          this.p4t_1 = null;
-          this.la_1 = 2;
+          this.k4u_1 = this.m4u_1;
+          this.j4u_1 = null;
+          this.ma_1 = 2;
           continue $sm;
         case 2:
-          this.la_1 = 3;
+          this.ma_1 = 3;
           continue $sm;
         case 3:
-          this.ma_1 = 10;
-          this.ma_1 = 9;
-          this.r4t_1 = this.q4t_1.v();
-          this.la_1 = 4;
+          this.na_1 = 10;
+          this.na_1 = 9;
+          this.l4u_1 = this.k4u_1.v();
+          this.ma_1 = 4;
           continue $sm;
         case 4:
-          this.la_1 = 5;
-          suspendResult = this.r4t_1.o3b(this);
+          this.ma_1 = 5;
+          suspendResult = this.l4u_1.h3c(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1672,311 +1672,311 @@ protoOf(ponger$slambda).ta = function () {
           continue $sm;
         case 5:
           if (!suspendResult) {
-            this.la_1 = 7;
+            this.ma_1 = 7;
             continue $sm;
           }
 
-          var e = this.r4t_1.e();
-          get_LOGGER().u4a('Received ping message, sending pong message');
-          this.la_1 = 6;
-          suspendResult = this.n4t_1.c3e(new Pong(e.t4r_1), this);
+          var e = this.l4u_1.e();
+          get_LOGGER().o4b('Received ping message, sending pong message');
+          this.ma_1 = 6;
+          suspendResult = this.h4u_1.v3e(new Pong(e.n4s_1), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 6:
-          this.la_1 = 4;
+          this.ma_1 = 4;
           continue $sm;
         case 7:
-          this.la_1 = 8;
+          this.ma_1 = 8;
           var tmp_0 = this;
           continue $sm;
         case 8:
-          this.ma_1 = 13;
-          cancelConsumed(this.q4t_1, this.p4t_1);
-          this.la_1 = 12;
+          this.na_1 = 13;
+          cancelConsumed(this.k4u_1, this.j4u_1);
+          this.ma_1 = 12;
           continue $sm;
         case 9:
-          this.ma_1 = 10;
-          var tmp_1 = this.oa_1;
+          this.na_1 = 10;
+          var tmp_1 = this.pa_1;
           if (tmp_1 instanceof Error) {
-            var e_0 = this.oa_1;
+            var e_0 = this.pa_1;
             var tmp_2 = this;
-            this.p4t_1 = e_0;
+            this.j4u_1 = e_0;
             throw e_0;
           } else {
-            throw this.oa_1;
+            throw this.pa_1;
           }
 
         case 10:
-          this.ma_1 = 13;
-          var t = this.oa_1;
-          cancelConsumed(this.q4t_1, this.p4t_1);
+          this.na_1 = 13;
+          var t = this.pa_1;
+          cancelConsumed(this.k4u_1, this.j4u_1);
           throw t;
         case 11:
-          this.ma_1 = 13;
-          cancelConsumed(this.q4t_1, this.p4t_1);
+          this.na_1 = 13;
+          cancelConsumed(this.k4u_1, this.j4u_1);
           if (false) {
-            this.la_1 = 1;
+            this.ma_1 = 1;
             continue $sm;
           }
 
-          this.la_1 = 12;
+          this.ma_1 = 12;
           continue $sm;
         case 12:
-          this.ma_1 = 14;
-          this.la_1 = 15;
+          this.na_1 = 14;
+          this.ma_1 = 15;
           continue $sm;
         case 13:
-          this.ma_1 = 14;
-          var tmp_3 = this.oa_1;
+          this.na_1 = 14;
+          var tmp_3 = this.pa_1;
           if (tmp_3 instanceof ClosedSendChannelException) {
-            var _unused_var__etf5q3 = this.oa_1;
-            this.la_1 = 15;
+            var _unused_var__etf5q3 = this.pa_1;
+            this.ma_1 = 15;
             continue $sm;
           } else {
-            throw this.oa_1;
+            throw this.pa_1;
           }
 
         case 14:
-          throw this.oa_1;
+          throw this.pa_1;
         case 15:
-          this.ma_1 = 14;
+          this.na_1 = 14;
           return Unit_instance;
       }
     } catch ($p) {
       var e_1 = $p;
-      if (this.ma_1 === 14) {
+      if (this.na_1 === 14) {
         throw e_1;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e_1;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e_1;
       }
     }
    while (true);
 };
-protoOf(ponger$slambda).o3i = function ($this$launch, completion) {
-  var i = new ponger$slambda(this.m4t_1, this.n4t_1, completion);
-  i.o4t_1 = $this$launch;
+protoOf(ponger$slambda).h3j = function ($this$launch, completion) {
+  var i = new ponger$slambda(this.g4u_1, this.h4u_1, completion);
+  i.i4u_1 = $this$launch;
   return i;
 };
 function ponger$slambda_0($channel, $outgoing, resultContinuation) {
   var i = new ponger$slambda($channel, $outgoing, resultContinuation);
   var l = function ($this$launch, $completion) {
-    return i.n3i($this$launch, $completion);
+    return i.g3j($this$launch, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function pinger$slambda$slambda($channel, resultContinuation) {
-  this.b4u_1 = $channel;
+  this.v4u_1 = $channel;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(pinger$slambda$slambda).n3i = function ($this$withTimeoutOrNull, $completion) {
-  var tmp = this.o3i($this$withTimeoutOrNull, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(pinger$slambda$slambda).g3j = function ($this$withTimeoutOrNull, $completion) {
+  var tmp = this.h3j($this$withTimeoutOrNull, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(pinger$slambda$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(pinger$slambda$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(pinger$slambda$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(pinger$slambda$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 3;
-          this.la_1 = 1;
+          this.na_1 = 3;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
           if (!true) {
-            this.la_1 = 4;
+            this.ma_1 = 4;
             continue $sm;
           }
 
-          this.la_1 = 2;
-          suspendResult = this.b4u_1.g3e(this);
+          this.ma_1 = 2;
+          suspendResult = this.v4u_1.z3e(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 2:
-          this.la_1 = 1;
+          this.ma_1 = 1;
           continue $sm;
         case 3:
-          throw this.oa_1;
+          throw this.pa_1;
         case 4:
           return Unit_instance;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 3) {
+      if (this.na_1 === 3) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(pinger$slambda$slambda).o3i = function ($this$withTimeoutOrNull, completion) {
-  var i = new pinger$slambda$slambda(this.b4u_1, completion);
-  i.c4u_1 = $this$withTimeoutOrNull;
+protoOf(pinger$slambda$slambda).h3j = function ($this$withTimeoutOrNull, completion) {
+  var i = new pinger$slambda$slambda(this.v4u_1, completion);
+  i.w4u_1 = $this$withTimeoutOrNull;
   return i;
 };
 function pinger$slambda$slambda_0($channel, resultContinuation) {
   var i = new pinger$slambda$slambda($channel, resultContinuation);
   var l = function ($this$withTimeoutOrNull, $completion) {
-    return i.n3i($this$withTimeoutOrNull, $completion);
+    return i.g3j($this$withTimeoutOrNull, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function pinger$slambda$slambda_1($outgoing, $pingMessage, $channel, resultContinuation) {
-  this.l4u_1 = $outgoing;
-  this.m4u_1 = $pingMessage;
-  this.n4u_1 = $channel;
+  this.f4v_1 = $outgoing;
+  this.g4v_1 = $pingMessage;
+  this.h4v_1 = $channel;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(pinger$slambda$slambda_1).n3i = function ($this$withTimeoutOrNull, $completion) {
-  var tmp = this.o3i($this$withTimeoutOrNull, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(pinger$slambda$slambda_1).g3j = function ($this$withTimeoutOrNull, $completion) {
+  var tmp = this.h3j($this$withTimeoutOrNull, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(pinger$slambda$slambda_1).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(pinger$slambda$slambda_1).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(pinger$slambda$slambda_1).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(pinger$slambda$slambda_1).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 6;
-          get_LOGGER().u4a('WebSocket Pinger: sending ping frame');
-          this.la_1 = 1;
-          suspendResult = this.l4u_1.c3e(new Ping(toByteArray(this.m4u_1, Charsets_getInstance().u43_1)), this);
+          this.na_1 = 6;
+          get_LOGGER().o4b('WebSocket Pinger: sending ping frame');
+          this.ma_1 = 1;
+          suspendResult = this.f4v_1.v3e(new Ping(toByteArray(this.g4v_1, Charsets_getInstance().o44_1)), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 1:
-          this.la_1 = 2;
+          this.ma_1 = 2;
           continue $sm;
         case 2:
           if (!true) {
-            this.la_1 = 5;
+            this.ma_1 = 5;
             continue $sm;
           }
 
-          this.la_1 = 3;
-          suspendResult = this.n4u_1.g3e(this);
+          this.ma_1 = 3;
+          suspendResult = this.h4v_1.z3e(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 3:
-          this.p4u_1 = suspendResult;
-          if (decodeToString(this.p4u_1.t4r_1, 0, 0 + this.p4u_1.t4r_1.length | 0) === this.m4u_1) {
-            get_LOGGER().u4a('WebSocket Pinger: received valid pong frame ' + this.p4u_1.toString());
-            this.la_1 = 5;
+          this.j4v_1 = suspendResult;
+          if (decodeToString(this.j4v_1.n4s_1, 0, 0 + this.j4v_1.n4s_1.length | 0) === this.g4v_1) {
+            get_LOGGER().o4b('WebSocket Pinger: received valid pong frame ' + this.j4v_1.toString());
+            this.ma_1 = 5;
             continue $sm;
           } else {
-            this.la_1 = 4;
+            this.ma_1 = 4;
             continue $sm;
           }
 
         case 4:
-          get_LOGGER().u4a('WebSocket Pinger: received invalid pong frame ' + this.p4u_1.toString() + ', continue waiting');
-          this.la_1 = 2;
+          get_LOGGER().o4b('WebSocket Pinger: received invalid pong frame ' + this.j4v_1.toString() + ', continue waiting');
+          this.ma_1 = 2;
           continue $sm;
         case 5:
           return Unit_instance;
         case 6:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 6) {
+      if (this.na_1 === 6) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(pinger$slambda$slambda_1).o3i = function ($this$withTimeoutOrNull, completion) {
-  var i = new pinger$slambda$slambda_1(this.l4u_1, this.m4u_1, this.n4u_1, completion);
-  i.o4u_1 = $this$withTimeoutOrNull;
+protoOf(pinger$slambda$slambda_1).h3j = function ($this$withTimeoutOrNull, completion) {
+  var i = new pinger$slambda$slambda_1(this.f4v_1, this.g4v_1, this.h4v_1, completion);
+  i.i4v_1 = $this$withTimeoutOrNull;
   return i;
 };
 function pinger$slambda$slambda_2($outgoing, $pingMessage, $channel, resultContinuation) {
   var i = new pinger$slambda$slambda_1($outgoing, $pingMessage, $channel, resultContinuation);
   var l = function ($this$withTimeoutOrNull, $completion) {
-    return i.n3i($this$withTimeoutOrNull, $completion);
+    return i.g3j($this$withTimeoutOrNull, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function pinger$slambda($periodMillis, $timeoutMillis, $onTimeout, $channel, $outgoing, resultContinuation) {
-  this.y4u_1 = $periodMillis;
-  this.z4u_1 = $timeoutMillis;
-  this.a4v_1 = $onTimeout;
-  this.b4v_1 = $channel;
-  this.c4v_1 = $outgoing;
+  this.s4v_1 = $periodMillis;
+  this.t4v_1 = $timeoutMillis;
+  this.u4v_1 = $onTimeout;
+  this.v4v_1 = $channel;
+  this.w4v_1 = $outgoing;
   CoroutineImpl.call(this, resultContinuation);
 }
-protoOf(pinger$slambda).n3i = function ($this$launch, $completion) {
-  var tmp = this.o3i($this$launch, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+protoOf(pinger$slambda).g3j = function ($this$launch, $completion) {
+  var tmp = this.h3j($this$launch, $completion);
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 };
-protoOf(pinger$slambda).fb = function (p1, $completion) {
-  return this.n3i((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
+protoOf(pinger$slambda).gb = function (p1, $completion) {
+  return this.g3j((!(p1 == null) ? isInterface(p1, CoroutineScope) : false) ? p1 : THROW_CCE(), $completion);
 };
-protoOf(pinger$slambda).ta = function () {
-  var suspendResult = this.na_1;
+protoOf(pinger$slambda).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 9;
-          get_LOGGER().u4a('Starting WebSocket pinger coroutine with period ' + this.y4u_1.toString() + ' ms and timeout ' + this.z4u_1.toString() + ' ms');
-          this.f4v_1 = Random(getTimeMillis());
-          this.e4v_1 = new Int8Array(32);
-          this.ma_1 = 7;
-          this.la_1 = 1;
+          this.na_1 = 9;
+          get_LOGGER().o4b('Starting WebSocket pinger coroutine with period ' + this.s4v_1.toString() + ' ms and timeout ' + this.t4v_1.toString() + ' ms');
+          this.z4v_1 = Random(getTimeMillis());
+          this.y4v_1 = new Int8Array(32);
+          this.na_1 = 7;
+          this.ma_1 = 1;
           continue $sm;
         case 1:
           if (!true) {
-            this.la_1 = 6;
+            this.ma_1 = 6;
             continue $sm;
           }
 
-          this.la_1 = 2;
-          suspendResult = withTimeoutOrNull(this.y4u_1, pinger$slambda$slambda_0(this.b4v_1, null), this);
+          this.ma_1 = 2;
+          suspendResult = withTimeoutOrNull(this.s4v_1, pinger$slambda$slambda_0(this.v4v_1, null), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 2:
-          this.f4v_1.bl(this.e4v_1);
-          var pingMessage = '[ping ' + hex(this.e4v_1) + ' ping]';
-          this.la_1 = 3;
-          suspendResult = withTimeoutOrNull(this.z4u_1, pinger$slambda$slambda_2(this.c4v_1, pingMessage, this.b4v_1, null), this);
+          this.z4v_1.ll(this.y4v_1);
+          var pingMessage = '[ping ' + hex(this.y4v_1) + ' ping]';
+          this.ma_1 = 3;
+          suspendResult = withTimeoutOrNull(this.t4v_1, pinger$slambda$slambda_2(this.w4v_1, pingMessage, this.v4v_1, null), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
@@ -1985,93 +1985,93 @@ protoOf(pinger$slambda).ta = function () {
         case 3:
           var rc = suspendResult;
           if (rc == null) {
-            get_LOGGER().u4a('WebSocket pinger has timed out');
-            this.la_1 = 5;
-            suspendResult = this.a4v_1(CloseReason_init_$Create$(Codes_INTERNAL_ERROR_getInstance(), 'Ping timeout'), this);
+            get_LOGGER().o4b('WebSocket pinger has timed out');
+            this.ma_1 = 5;
+            suspendResult = this.u4v_1(CloseReason_init_$Create$(Codes_INTERNAL_ERROR_getInstance(), 'Ping timeout'), this);
             if (suspendResult === get_COROUTINE_SUSPENDED()) {
               return suspendResult;
             }
             continue $sm;
           } else {
-            this.la_1 = 4;
+            this.ma_1 = 4;
             continue $sm;
           }
 
         case 4:
-          this.la_1 = 1;
+          this.ma_1 = 1;
           continue $sm;
         case 5:
-          this.la_1 = 6;
+          this.ma_1 = 6;
           continue $sm;
         case 6:
-          this.ma_1 = 9;
-          this.la_1 = 8;
+          this.na_1 = 9;
+          this.ma_1 = 8;
           continue $sm;
         case 7:
-          this.ma_1 = 9;
-          var tmp_0 = this.oa_1;
+          this.na_1 = 9;
+          var tmp_0 = this.pa_1;
           if (tmp_0 instanceof CancellationException) {
-            var ignore = this.oa_1;
-            this.la_1 = 8;
+            var ignore = this.pa_1;
+            this.ma_1 = 8;
             continue $sm;
           } else {
-            var tmp_1 = this.oa_1;
+            var tmp_1 = this.pa_1;
             if (tmp_1 instanceof ClosedReceiveChannelException) {
-              var ignore_0 = this.oa_1;
-              this.la_1 = 8;
+              var ignore_0 = this.pa_1;
+              this.ma_1 = 8;
               continue $sm;
             } else {
-              var tmp_2 = this.oa_1;
+              var tmp_2 = this.pa_1;
               if (tmp_2 instanceof ClosedSendChannelException) {
-                var ignore_1 = this.oa_1;
-                this.la_1 = 8;
+                var ignore_1 = this.pa_1;
+                this.ma_1 = 8;
                 continue $sm;
               } else {
-                var tmp_3 = this.oa_1;
+                var tmp_3 = this.pa_1;
                 if (tmp_3 instanceof ClosedByteChannelException) {
-                  var ignore_2 = this.oa_1;
-                  this.la_1 = 8;
+                  var ignore_2 = this.pa_1;
+                  this.ma_1 = 8;
                   continue $sm;
                 } else {
-                  throw this.oa_1;
+                  throw this.pa_1;
                 }
               }
             }
           }
 
         case 8:
-          this.ma_1 = 9;
+          this.na_1 = 9;
           return Unit_instance;
         case 9:
-          throw this.oa_1;
+          throw this.pa_1;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 9) {
+      if (this.na_1 === 9) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
 };
-protoOf(pinger$slambda).o3i = function ($this$launch, completion) {
-  var i = new pinger$slambda(this.y4u_1, this.z4u_1, this.a4v_1, this.b4v_1, this.c4v_1, completion);
-  i.d4v_1 = $this$launch;
+protoOf(pinger$slambda).h3j = function ($this$launch, completion) {
+  var i = new pinger$slambda(this.s4v_1, this.t4v_1, this.u4v_1, this.v4v_1, this.w4v_1, completion);
+  i.x4v_1 = $this$launch;
   return i;
 };
 function pinger$slambda_0($periodMillis, $timeoutMillis, $onTimeout, $channel, $outgoing, resultContinuation) {
   var i = new pinger$slambda($periodMillis, $timeoutMillis, $onTimeout, $channel, $outgoing, resultContinuation);
   var l = function ($this$launch, $completion) {
-    return i.n3i($this$launch, $completion);
+    return i.g3j($this$launch, $completion);
   };
   l.$arity = 1;
   return l;
 }
 function pinger$lambda($actorJob) {
   return function (it) {
-    $actorJob.i2x();
+    $actorJob.b2y();
     return Unit_instance;
   };
 }
@@ -2088,9 +2088,9 @@ function Companion_2() {
   var tmp = this;
   // Inline function 'kotlin.apply' call
   var this_0 = new WebSocketChannelsConfig();
-  this_0.e4o_1 = this_0.g4v();
-  this_0.f4o_1 = this_0.g4v();
-  tmp.d4o_1 = this_0;
+  this_0.y4o_1 = this_0.a4w();
+  this_0.z4o_1 = this_0.a4w();
+  tmp.x4o_1 = this_0;
 }
 var Companion_instance_2;
 function Companion_getInstance_2() {
@@ -2100,21 +2100,21 @@ function Companion_getInstance_2() {
 }
 function WebSocketChannelsConfig() {
   Companion_getInstance_2();
-  this.e4o_1 = Companion_getInstance_3().h4v_1;
-  this.f4o_1 = Companion_getInstance_3().h4v_1;
+  this.y4o_1 = Companion_getInstance_3().b4w_1;
+  this.z4o_1 = Companion_getInstance_3().b4w_1;
 }
-protoOf(WebSocketChannelsConfig).g4v = function () {
-  return Companion_getInstance_3().h4v_1;
+protoOf(WebSocketChannelsConfig).a4w = function () {
+  return Companion_getInstance_3().b4w_1;
 };
 function from(_this__u8e3s4, config) {
   // Inline function 'kotlin.with' call
   var tmp;
-  if (config.i4v_1 === 2147483647) {
+  if (config.c4w_1 === 2147483647) {
     tmp = Channel(2147483647);
-  } else if (config.j4v_1.equals(ChannelOverflow_SUSPEND_getInstance())) {
-    tmp = Channel(config.i4v_1, BufferOverflow_SUSPEND_getInstance());
-  } else if (config.j4v_1.equals(ChannelOverflow_CLOSE_getInstance())) {
-    tmp = new BoundedChannel(config.i4v_1);
+  } else if (config.d4w_1.equals(ChannelOverflow_SUSPEND_getInstance())) {
+    tmp = Channel(config.c4w_1, BufferOverflow_SUSPEND_getInstance());
+  } else if (config.d4w_1.equals(ChannelOverflow_CLOSE_getInstance())) {
+    tmp = new BoundedChannel(config.c4w_1);
   } else {
     var message = 'Unsupported channel config.';
     throw IllegalStateException_init_$Create$(toString(message));
@@ -2123,7 +2123,7 @@ function from(_this__u8e3s4, config) {
 }
 function Companion_3() {
   Companion_instance_3 = this;
-  this.h4v_1 = new ChannelConfig(2147483647, ChannelOverflow_SUSPEND_getInstance());
+  this.b4w_1 = new ChannelConfig(2147483647, ChannelOverflow_SUSPEND_getInstance());
 }
 var Companion_instance_3;
 function Companion_getInstance_3() {
@@ -2133,11 +2133,11 @@ function Companion_getInstance_3() {
 }
 function ChannelConfig(capacity, onOverflow) {
   Companion_getInstance_3();
-  this.i4v_1 = capacity;
-  this.j4v_1 = onOverflow;
+  this.c4w_1 = capacity;
+  this.d4w_1 = onOverflow;
 }
-protoOf(ChannelConfig).k4v = function () {
-  return this.j4v_1.equals(ChannelOverflow_SUSPEND_getInstance()) && !(this.i4v_1 === 2147483647);
+protoOf(ChannelConfig).e4w = function () {
+  return this.d4w_1.equals(ChannelOverflow_SUSPEND_getInstance()) && !(this.c4w_1 === 2147483647);
 };
 var ChannelOverflow_SUSPEND_instance;
 var ChannelOverflow_CLOSE_instance;
@@ -2161,14 +2161,14 @@ function BoundedChannel$Companion$createDelegate$lambda($channel) {
     } else {
       tmp_0 = $channel._v;
     }
-    if (!tmp_0.q3b()) {
+    if (!tmp_0.j3c()) {
       var tmp_1;
       if ($channel._v == null) {
         throwUninitializedPropertyAccessException('channel');
       } else {
         tmp_1 = $channel._v;
       }
-      tmp_1.j3e(new ChannelOverflowException('Channel overflowed'));
+      tmp_1.c3f(new ChannelOverflowException('Channel overflowed'));
       tmp = Unit_instance;
     }
     return Unit_instance;
@@ -2176,7 +2176,7 @@ function BoundedChannel$Companion$createDelegate$lambda($channel) {
 }
 function Companion_4() {
 }
-protoOf(Companion_4).l4v = function (capacity) {
+protoOf(Companion_4).f4w = function (capacity) {
   var channel = {_v: null};
   var tmp = BufferOverflow_DROP_OLDEST_getInstance();
   // Inline function 'kotlin.also' call
@@ -2189,51 +2189,51 @@ function Companion_getInstance_4() {
   return Companion_instance_4;
 }
 function BoundedChannel(capacity, delegate) {
-  delegate = delegate === VOID ? Companion_instance_4.l4v(capacity) : delegate;
-  this.m4v_1 = delegate;
+  delegate = delegate === VOID ? Companion_instance_4.f4w(capacity) : delegate;
+  this.g4w_1 = delegate;
 }
-protoOf(BoundedChannel).n4v = function (element) {
-  var result = this.m4v_1.d3e(element);
+protoOf(BoundedChannel).h4w = function (element) {
+  var result = this.g4w_1.w3e(element);
   if (!_ChannelResult___get_isSuccess__impl__odq1z9(result) && !_ChannelResult___get_isClosed__impl__mg7kuu(result)) {
-    this.j3e(new ChannelOverflowException('Channel overflowed'));
+    this.c3f(new ChannelOverflowException('Channel overflowed'));
   }
   return result;
 };
-protoOf(BoundedChannel).d3e = function (element) {
-  return this.n4v((element == null ? true : !(element == null)) ? element : THROW_CCE());
+protoOf(BoundedChannel).w3e = function (element) {
+  return this.h4w((element == null ? true : !(element == null)) ? element : THROW_CCE());
 };
-protoOf(BoundedChannel).o4v = function (element, $completion) {
-  return this.m4v_1.c3e(element, $completion);
+protoOf(BoundedChannel).i4w = function (element, $completion) {
+  return this.g4w_1.v3e(element, $completion);
 };
-protoOf(BoundedChannel).c3e = function (element, $completion) {
-  return this.o4v((element == null ? true : !(element == null)) ? element : THROW_CCE(), $completion);
+protoOf(BoundedChannel).v3e = function (element, $completion) {
+  return this.i4w((element == null ? true : !(element == null)) ? element : THROW_CCE(), $completion);
 };
-protoOf(BoundedChannel).j3e = function (cause) {
-  return this.m4v_1.j3e(cause);
+protoOf(BoundedChannel).c3f = function (cause) {
+  return this.g4w_1.c3f(cause);
 };
-protoOf(BoundedChannel).q3b = function () {
-  return this.m4v_1.q3b();
+protoOf(BoundedChannel).j3c = function () {
+  return this.g4w_1.j3c();
 };
-protoOf(BoundedChannel).p4v = function ($completion) {
-  return this.m4v_1.g3e($completion);
+protoOf(BoundedChannel).j4w = function ($completion) {
+  return this.g4w_1.z3e($completion);
 };
-protoOf(BoundedChannel).g3e = function ($completion) {
-  return this.p4v($completion);
+protoOf(BoundedChannel).z3e = function ($completion) {
+  return this.j4w($completion);
 };
-protoOf(BoundedChannel).q4v = function ($completion) {
-  var tmp = this.m4v_1.h3e($completion);
+protoOf(BoundedChannel).k4w = function ($completion) {
+  var tmp = this.g4w_1.a3f($completion);
   if (tmp === get_COROUTINE_SUSPENDED())
     return tmp;
   return tmp;
 };
-protoOf(BoundedChannel).h3e = function ($completion) {
-  return this.q4v($completion);
+protoOf(BoundedChannel).a3f = function ($completion) {
+  return this.k4w($completion);
 };
 protoOf(BoundedChannel).v = function () {
-  return this.m4v_1.v();
+  return this.g4w_1.v();
 };
-protoOf(BoundedChannel).h2x = function (cause) {
-  this.m4v_1.h2x(cause);
+protoOf(BoundedChannel).a2y = function (cause) {
+  this.g4w_1.a2y(cause);
 };
 function ChannelOverflowException(message) {
   RuntimeException_init_$Init$(message, this);
@@ -2252,35 +2252,35 @@ function WebSocketExtension() {
 function WebSocketExtensionsConfig() {
   var tmp = this;
   // Inline function 'kotlin.collections.mutableListOf' call
-  tmp.t4v_1 = ArrayList_init_$Create$();
+  tmp.n4w_1 = ArrayList_init_$Create$();
   var tmp_0 = this;
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  tmp_0.u4v_1 = [false, false, false];
+  tmp_0.o4w_1 = [false, false, false];
 }
-protoOf(WebSocketExtensionsConfig).g4d = function () {
+protoOf(WebSocketExtensionsConfig).a4e = function () {
   // Inline function 'kotlin.collections.map' call
-  var this_0 = this.t4v_1;
+  var this_0 = this.n4w_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.v();
   while (_iterator__ex2g4s.f()) {
     var item = _iterator__ex2g4s.e();
     var tmp$ret$0 = item();
-    destination.b1(tmp$ret$0);
+    destination.e1(tmp$ret$0);
   }
   return destination;
 };
 function parametersToString($this) {
-  return $this.w4v_1.t() ? '' : '; ' + joinToString($this.w4v_1, ';');
+  return $this.q4w_1.t() ? '' : '; ' + joinToString($this.q4w_1, ';');
 }
 function WebSocketExtensionHeader(name, parameters) {
-  this.v4v_1 = name;
-  this.w4v_1 = parameters;
+  this.p4w_1 = name;
+  this.q4w_1 = parameters;
 }
 protoOf(WebSocketExtensionHeader).toString = function () {
-  return this.v4v_1 + ' ' + parametersToString(this);
+  return this.p4w_1 + ' ' + parametersToString(this);
 };
 function parseWebSocketExtensions(value) {
   // Inline function 'kotlin.collections.map' call
@@ -2303,11 +2303,11 @@ function parseWebSocketExtensions(value) {
       var item_0 = _iterator__ex2g4s_0.e();
       // Inline function 'kotlin.text.trim' call
       var tmp$ret$2 = toString(trim(isCharSequence(item_0) ? item_0 : THROW_CCE()));
-      destination_0.b1(tmp$ret$2);
+      destination_0.e1(tmp$ret$2);
     }
     var parameters = destination_0;
     var tmp$ret$5 = new WebSocketExtensionHeader(name, parameters);
-    destination.b1(tmp$ret$5);
+    destination.e1(tmp$ret$5);
   }
   return destination;
 }
@@ -2316,9 +2316,9 @@ function WebSocketSession() {
 function close(_this__u8e3s4, reason, $completion) {
   reason = reason === VOID ? CloseReason_init_$Create$(Codes_NORMAL_getInstance(), '') : reason;
   var tmp = new $closeCOROUTINE$(_this__u8e3s4, reason, $completion);
-  tmp.na_1 = Unit_instance;
-  tmp.oa_1 = null;
-  return tmp.ta();
+  tmp.oa_1 = Unit_instance;
+  tmp.pa_1 = null;
+  return tmp.ua();
 }
 function closeExceptionally(_this__u8e3s4, cause, $completion) {
   var tmp;
@@ -2332,61 +2332,61 @@ function closeExceptionally(_this__u8e3s4, cause, $completion) {
 }
 function $closeCOROUTINE$(_this__u8e3s4, reason, resultContinuation) {
   CoroutineImpl.call(this, resultContinuation);
-  this.f4w_1 = _this__u8e3s4;
-  this.g4w_1 = reason;
+  this.z4w_1 = _this__u8e3s4;
+  this.a4x_1 = reason;
 }
-protoOf($closeCOROUTINE$).ta = function () {
-  var suspendResult = this.na_1;
+protoOf($closeCOROUTINE$).ua = function () {
+  var suspendResult = this.oa_1;
   $sm: do
     try {
-      var tmp = this.la_1;
+      var tmp = this.ma_1;
       switch (tmp) {
         case 0:
-          this.ma_1 = 4;
-          this.ma_1 = 3;
-          this.la_1 = 1;
-          suspendResult = this.f4w_1.c4o(Close_init_$Create$(this.g4w_1), this);
+          this.na_1 = 4;
+          this.na_1 = 3;
+          this.ma_1 = 1;
+          suspendResult = this.z4w_1.w4o(Close_init_$Create$(this.a4x_1), this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 1:
-          this.la_1 = 2;
-          suspendResult = this.f4w_1.l3u(this);
+          this.ma_1 = 2;
+          suspendResult = this.z4w_1.f3v(this);
           if (suspendResult === get_COROUTINE_SUSPENDED()) {
             return suspendResult;
           }
 
           continue $sm;
         case 2:
-          this.ma_1 = 4;
-          this.la_1 = 5;
+          this.na_1 = 4;
+          this.ma_1 = 5;
           continue $sm;
         case 3:
-          this.ma_1 = 4;
-          var tmp_0 = this.oa_1;
+          this.na_1 = 4;
+          var tmp_0 = this.pa_1;
           if (tmp_0 instanceof Error) {
-            var _unused_var__etf5q3 = this.oa_1;
-            this.la_1 = 5;
+            var _unused_var__etf5q3 = this.pa_1;
+            this.ma_1 = 5;
             continue $sm;
           } else {
-            throw this.oa_1;
+            throw this.pa_1;
           }
 
         case 4:
-          throw this.oa_1;
+          throw this.pa_1;
         case 5:
-          this.ma_1 = 4;
+          this.na_1 = 4;
           return Unit_instance;
       }
     } catch ($p) {
       var e = $p;
-      if (this.ma_1 === 4) {
+      if (this.na_1 === 4) {
         throw e;
       } else {
-        this.la_1 = this.ma_1;
-        this.oa_1 = e;
+        this.ma_1 = this.na_1;
+        this.pa_1 = e;
       }
     }
    while (true);
@@ -2412,8 +2412,8 @@ function Text_init_$Create$(text) {
 function Close_init_$Init$(reason, $this) {
   // Inline function 'io.ktor.utils.io.core.buildPacket' call
   var builder = new Buffer();
-  builder.h3r(reason.u4n_1);
-  writeText(builder, reason.v4n_1);
+  builder.b3s(reason.o4o_1);
+  writeText(builder, reason.p4o_1);
   Close_init_$Init$_0(builder, $this);
   return $this;
 }
@@ -2425,7 +2425,7 @@ function Close_init_$Init$_0(packet, $this) {
   return $this;
 }
 function Close_init_$Init$_1($this) {
-  Close.call($this, Companion_getInstance_5().y4r_1);
+  Close.call($this, Companion_getInstance_5().s4s_1);
   return $this;
 }
 function Close_init_$Create$_0() {
@@ -2455,9 +2455,9 @@ function Pong(data, disposableHandle) {
 }
 function Companion_5() {
   Companion_instance_5 = this;
-  this.y4r_1 = new Int8Array(0);
+  this.s4s_1 = new Int8Array(0);
 }
-protoOf(Companion_5).z4r = function (fin, frameType, data, rsv1, rsv2, rsv3) {
+protoOf(Companion_5).t4s = function (fin, frameType, data, rsv1, rsv2, rsv3) {
   var tmp;
   switch (frameType.a1_1) {
     case 1:
@@ -2493,28 +2493,28 @@ function Frame(fin, frameType, data, disposableHandle, rsv1, rsv2, rsv3) {
   rsv1 = rsv1 === VOID ? false : rsv1;
   rsv2 = rsv2 === VOID ? false : rsv2;
   rsv3 = rsv3 === VOID ? false : rsv3;
-  this.r4r_1 = fin;
-  this.s4r_1 = frameType;
-  this.t4r_1 = data;
-  this.u4r_1 = disposableHandle;
-  this.v4r_1 = rsv1;
-  this.w4r_1 = rsv2;
-  this.x4r_1 = rsv3;
+  this.l4s_1 = fin;
+  this.m4s_1 = frameType;
+  this.n4s_1 = data;
+  this.o4s_1 = disposableHandle;
+  this.p4s_1 = rsv1;
+  this.q4s_1 = rsv2;
+  this.r4s_1 = rsv3;
 }
 protoOf(Frame).toString = function () {
-  return 'Frame ' + this.s4r_1.toString() + ' (fin=' + this.r4r_1 + ', buffer len = ' + this.t4r_1.length + ')';
+  return 'Frame ' + this.m4s_1.toString() + ' (fin=' + this.l4s_1 + ', buffer len = ' + this.n4s_1.length + ')';
 };
 function get_OUTGOING_CHANNEL_CAPACITY() {
   return OUTGOING_CHANNEL_CAPACITY;
 }
 var OUTGOING_CHANNEL_CAPACITY;
 //region block: post-declaration
-protoOf(DefaultWebSocketSessionImpl).c4o = send;
+protoOf(DefaultWebSocketSessionImpl).w4o = send;
 defineProp(protoOf(FrameTooBigException), 'message', function () {
   return this.g();
 });
-protoOf(BoundedChannel).l3e = close$default;
-protoOf(BoundedChannel).n3e = cancel$default;
+protoOf(BoundedChannel).e3f = close$default;
+protoOf(BoundedChannel).g3f = cancel$default;
 //endregion
 //region block: init
 NonDisposableHandle_instance = new NonDisposableHandle();

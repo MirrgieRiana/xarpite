@@ -31,7 +31,7 @@ $ xa '3 <= 10 <= 5'
 
 The following operators follow this specification:
 
-- `>` `<` `>=` `<=` `==` `!=` `@` `!@` `?=` `!?=`
+- `>` `<` `>=` `<=` `==` `!=` `===` `!==` `@` `!@` `?=` `!?=`
 
 # Comparison Operators
 
@@ -66,6 +66,8 @@ When the spaceship operator is overridden, the behavior of the various compariso
 
 # Equality Operators
 
+Whether equality checks performed by various features use the semantics of `===` or `==` is implementation-dependent.
+
 ## Equality Operator
 
 The equality operator `left == right` returns whether the values on both sides are equal.
@@ -75,7 +77,16 @@ $ xa '[1 == 2, 2 == 2, 3 == 2]'
 # [FALSE;TRUE;FALSE]
 ```
 
-Currently, it is only defined for some types such as numbers and strings.
+When not overridden, it uses the same comparison as the strict equality operator.
+
+---
+
+Numbers of different types are considered unequal even when they represent the same numeric value.
+
+```shell
+$ xa '[BIG.of(1) == BIG.of(1), BIG.of(1) == 1, BIG.of(1) == 1.0]'
+# [TRUE;FALSE;FALSE]
+```
 
 ## Inequality Operator
 
@@ -86,6 +97,98 @@ This is the negation of the equality operator.
 ```shell
 $ xa '[1 != 2, 2 != 2, 3 != 2]'
 # [TRUE;FALSE;TRUE]
+```
+
+## Overriding the Equality Operator
+
+When the left-hand value is an `OBJECT`, the equality operator calls its `_==_` method and returns the result converted to a boolean.
+
+Overriding the `_==_` method also changes the behavior of the inequality operator.
+
+```shell
+$ xa '
+  Person := {
+    `_==_`: this, other -> this.age == other.age
+  }
+
+  alice := Person{age: 30}
+  bob   := Person{age: 30}
+
+  [alice == bob, alice != bob, alice === bob]
+'
+# [TRUE;FALSE;FALSE]
+```
+
+## Strict Equality Operator
+
+The strict equality operator `left === right` returns whether the values of both sides are strictly equal.
+
+When the types of the two sides differ, they are always judged to be not strictly equal.
+
+When the types are the same, whether they are strictly equal is judged per type, as shown in the following table.
+
+| Type | Name | Comparison |
+|---|---|---|
+| `INT` | Integer | Value contents |
+| `DOUBLE` | Float | Value contents |
+| `BIG` | Arbitrary-precision integer | Value contents |
+| `STRING` | String | Value contents |
+| `BOOLEAN` | Boolean | Value contents |
+| `NULL` | Null | Value contents |
+| `REGEX` | Regular expression | Value contents |
+| `OBJECT` | Object | Instance identity |
+| `ARRAY` | Array | Instance identity |
+| `BLOB` | Blob | Instance identity |
+| `STREAM` | Stream | Instance identity |
+| `PROMISE` | Promise | Instance identity |
+| `FUNCTION` | Function | Instance identity |
+| `ERROR` | Error | Instance identity |
+
+```shell
+$ xa -q '
+  OUT << 1 === 1
+  OUT << 1 === 1.0
+  OUT << 1 === 2
+'
+# TRUE
+# FALSE
+# FALSE
+
+$ xa -q '
+  OUT << (
+    a := [1, 2]
+    a === a
+  )
+'
+# TRUE
+```
+
+For `REGEX`, equality requires equal pattern strings and equal flag strings.
+
+The strict equality operator cannot be overridden.
+
+---
+
+For `DOUBLE` values, two `NaN` values are considered equal, while positive zero and negative zero are considered unequal.
+
+```shell
+$ xa '[NAN === DOUBLE.of("NaN"), 0.0 === -(0.0)]'
+# [TRUE;FALSE]
+```
+
+## Strict Inequality Operator
+
+The strict inequality operator `left !== right` is the negation of the strict equality operator `left === right`.
+
+```shell
+$ xa -q '
+  OUT << 1 !== 1
+  OUT << 1 !== 1.0
+  OUT << 1 !== 2
+'
+# FALSE
+# TRUE
+# TRUE
 ```
 
 # Containment Operators
@@ -240,6 +343,23 @@ $ xa '2 <=> 2'
 
 $ xa '3 <=> 2'
 # 1
+```
+
+---
+
+In numeric ordering comparisons, `NaN` compares greater than every other number, including positive infinity.
+
+The spaceship operator returns 0 when comparing two `NaN` values.
+
+```shell
+$ xa 'DOUBLE.of("NaN") <=> DOUBLE.of("Infinity")'
+# 1
+
+$ xa 'DOUBLE.of("NaN") <=> DOUBLE.of("NaN")'
+# 0
+
+$ xa 'DOUBLE.of("NaN") > BIG.of(0)'
+# TRUE
 ```
 
 ---

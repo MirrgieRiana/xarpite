@@ -23,22 +23,22 @@ function EventDefinition() {
 function HandlerRegistration() {
 }
 function Events() {
-  this.k4n_1 = new CopyOnWriteHashMap();
+  this.e4o_1 = new CopyOnWriteHashMap();
 }
-protoOf(Events).l4n = function (definition, value) {
+protoOf(Events).f4o = function (definition, value) {
   var exception = null;
-  var tmp0_safe_receiver = this.k4n_1.h47(definition);
+  var tmp0_safe_receiver = this.e4o_1.b48(definition);
   if (tmp0_safe_receiver == null)
     null;
   else {
     // Inline function 'io.ktor.util.internal.LockFreeLinkedListHead.forEach' call
-    var tmp = tmp0_safe_receiver.r39();
+    var tmp = tmp0_safe_receiver.k3a();
     var cur = tmp instanceof LockFreeLinkedListNode ? tmp : THROW_CCE();
     while (!equals(cur, tmp0_safe_receiver)) {
       if (cur instanceof HandlerRegistration) {
         var registration = cur;
         try {
-          var tmp_0 = registration.n4n_1;
+          var tmp_0 = registration.h4o_1;
           (typeof tmp_0 === 'function' ? tmp_0 : THROW_CCE())(value);
         } catch ($p) {
           if ($p instanceof Error) {
@@ -60,7 +60,7 @@ protoOf(Events).l4n = function (definition, value) {
           }
         }
       }
-      cur = cur.f48();
+      cur = cur.z48();
     }
   }
   var tmp1_safe_receiver = exception;

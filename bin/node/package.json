@@ -6,7 +6,8 @@
     "source-map-support": "0.5.21"
   },
   "dependencies": {
-    "ws": "8.18.3"
+    "ws": "8.18.3",
+    "@js-joda/core": "3.2.0"
   },
   "peerDependencies": {},
   "optionalDependencies": {},

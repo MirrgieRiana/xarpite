@@ -44,72 +44,72 @@ initMetadataForClass(FileSource, 'FileSource');
 initMetadataForObject(NodeJsFileSystem, 'NodeJsFileSystem', VOID, FileSystem);
 //endregion
 function FileSink(fd) {
-  this.tdn_1 = fd;
-  this.udn_1 = false;
+  this.rel_1 = fd;
+  this.sel_1 = false;
 }
-protoOf(FileSink).o1o = function (source, byteCount) {
+protoOf(FileSink).h1p = function (source, byteCount) {
   // Inline function 'kotlin.require' call
   if (!(compare(byteCount, new Long(0, 0)) >= 0)) {
     var message = 'byteCount < 0: ' + byteCount.toString();
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
   // Inline function 'kotlin.require' call
-  if (!(compare(source.r1m_1, byteCount) >= 0)) {
-    var message_0 = 'source.size=' + source.r1m_1.toString() + ' < byteCount=' + byteCount.toString();
+  if (!(compare(source.k1n_1, byteCount) >= 0)) {
+    var message_0 = 'source.size=' + source.k1n_1.toString() + ' < byteCount=' + byteCount.toString();
     throw IllegalArgumentException_init_$Create$(toString(message_0));
   }
   // Inline function 'kotlin.check' call
-  if (!!this.udn_1) {
+  if (!!this.sel_1) {
     var message_1 = 'closed';
     throw IllegalStateException_init_$Create$(toString(message_1));
   }
-  var data = source.k1q(byteCount);
-  var writtenByteCount = writeSync(this.tdn_1, data);
+  var data = source.d1r(byteCount);
+  var writtenByteCount = writeSync(this.rel_1, data);
   if (!equalsLong(numberToLong(writtenByteCount), byteCount)) {
     throw IOException_init_$Create$('expected ' + byteCount.toString() + ' but was ' + writtenByteCount);
   }
 };
 protoOf(FileSink).p5 = function () {
-  if (this.udn_1)
+  if (this.sel_1)
     return Unit_instance;
-  this.udn_1 = true;
-  closeSync(this.tdn_1);
+  this.sel_1 = true;
+  closeSync(this.rel_1);
 };
 function FileSource(fd) {
-  this.vdn_1 = fd;
-  this.wdn_1 = new Long(0, 0);
-  this.xdn_1 = false;
+  this.tel_1 = fd;
+  this.uel_1 = new Long(0, 0);
+  this.vel_1 = false;
 }
-protoOf(FileSource).a1r = function (sink, byteCount) {
+protoOf(FileSource).t1r = function (sink, byteCount) {
   // Inline function 'kotlin.require' call
   if (!(compare(byteCount, new Long(0, 0)) >= 0)) {
     var message = 'byteCount < 0: ' + byteCount.toString();
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
   // Inline function 'kotlin.check' call
-  if (!!this.xdn_1) {
+  if (!!this.vel_1) {
     var message_0 = 'closed';
     throw IllegalStateException_init_$Create$(toString(message_0));
   }
   var data = new Int8Array(convertToInt(byteCount));
-  var tmp0_fd = this.vdn_1;
+  var tmp0_fd = this.tel_1;
   var tmp1_length = toNumber(byteCount);
-  var tmp2_position = toNumber(this.wdn_1);
+  var tmp2_position = toNumber(this.uel_1);
   var readByteCount = numberToInt(readSync(tmp0_fd, data, 0.0, tmp1_length, tmp2_position));
   if (readByteCount === 0)
     return new Long(-1, -1);
   var tmp = this;
   // Inline function 'kotlin.Long.plus' call
-  var this_0 = this.wdn_1;
-  tmp.wdn_1 = add(this_0, fromInt(readByteCount));
-  sink.y1n(data, 0, readByteCount);
+  var this_0 = this.uel_1;
+  tmp.uel_1 = add(this_0, fromInt(readByteCount));
+  sink.r1o(data, 0, readByteCount);
   return fromInt(readByteCount);
 };
 protoOf(FileSource).p5 = function () {
-  if (this.xdn_1)
+  if (this.vel_1)
     return Unit_instance;
-  this.xdn_1 = true;
-  closeSync(this.vdn_1);
+  this.vel_1 = true;
+  closeSync(this.tel_1);
 };
 function _get_errorCode__501hwc($this, _this__u8e3s4) {
   // Inline function 'kotlin.js.asDynamic' call
@@ -131,8 +131,8 @@ function list($this, dir, throwOnFailure) {
         }
         var dirent = tmp;
         // Inline function 'kotlin.collections.plusAssign' call
-        var element = dir.k1r(dirent.name);
-        result.b1(element);
+        var element = dir.d1s(dirent.name);
+        result.e1(element);
       }
       sort(result);
       return result;
@@ -170,12 +170,12 @@ function toIOException($this, _this__u8e3s4) {
 function NodeJsFileSystem() {
   NodeJsFileSystem_instance = this;
   FileSystem.call(this);
-  this.ydn_1 = 61440;
-  this.zdn_1 = 32768;
-  this.ado_1 = 16384;
-  this.bdo_1 = 40960;
+  this.wel_1 = 61440;
+  this.xel_1 = 32768;
+  this.yel_1 = 16384;
+  this.zel_1 = 40960;
 }
-protoOf(NodeJsFileSystem).z1n = function (path) {
+protoOf(NodeJsFileSystem).s1o = function (path) {
   var pathString = path.toString();
   var tmp;
   try {
@@ -193,9 +193,9 @@ protoOf(NodeJsFileSystem).z1n = function (path) {
   }
   var stat = tmp;
   var symlinkTarget = null;
-  if ((numberToInt(stat.mode) & this.ydn_1) === this.bdo_1) {
+  if ((numberToInt(stat.mode) & this.wel_1) === this.zel_1) {
     try {
-      symlinkTarget = Companion_getInstance().y1o(readlinkSync(pathString));
+      symlinkTarget = Companion_getInstance().r1p(readlinkSync(pathString));
     } catch ($p) {
       if ($p instanceof Error) {
         var e_0 = $p;
@@ -205,16 +205,16 @@ protoOf(NodeJsFileSystem).z1n = function (path) {
       }
     }
   }
-  return new FileMetadata((numberToInt(stat.mode) & this.ydn_1) === this.zdn_1, (numberToInt(stat.mode) & this.ydn_1) === this.ado_1, symlinkTarget, numberToLong(stat.size), numberToLong(stat.birthtimeMs), numberToLong(stat.mtimeMs), numberToLong(stat.atimeMs));
+  return new FileMetadata((numberToInt(stat.mode) & this.wel_1) === this.xel_1, (numberToInt(stat.mode) & this.wel_1) === this.yel_1, symlinkTarget, numberToLong(stat.size), numberToLong(stat.birthtimeMs), numberToLong(stat.mtimeMs), numberToLong(stat.atimeMs));
 };
-protoOf(NodeJsFileSystem).b1p = function (dir) {
+protoOf(NodeJsFileSystem).u1p = function (dir) {
   return ensureNotNull(list(this, dir, true));
 };
-protoOf(NodeJsFileSystem).c1p = function (file) {
+protoOf(NodeJsFileSystem).v1p = function (file) {
   var fd = openFd(this, file, 'r');
   return new FileSource(fd);
 };
-protoOf(NodeJsFileSystem).d1p = function (file, mustCreate) {
+protoOf(NodeJsFileSystem).w1p = function (file, mustCreate) {
   var fd = openFd(this, file, mustCreate ? 'wx' : 'w');
   return new FileSink(fd);
 };

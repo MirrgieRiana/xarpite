@@ -40,10 +40,10 @@ function ByteString_init_$Create$(data, startIndex, endIndex) {
 }
 function Companion() {
   Companion_instance = this;
-  this.k3p_1 = new ByteString(new Int8Array(0), null);
-  this.l3p_1 = toCharArray('0123456789abcdef');
+  this.e3q_1 = new ByteString(new Int8Array(0), null);
+  this.f3q_1 = toCharArray('0123456789abcdef');
 }
-protoOf(Companion).m3p = function (byteArray) {
+protoOf(Companion).g3q = function (byteArray) {
   return new ByteString(byteArray, null);
 };
 var Companion_instance;
@@ -54,11 +54,11 @@ function Companion_getInstance() {
 }
 function ByteString(data, dummy) {
   Companion_getInstance();
-  this.n3p_1 = data;
-  this.o3p_1 = 0;
+  this.h3q_1 = data;
+  this.i3q_1 = 0;
 }
 protoOf(ByteString).u1 = function () {
-  return this.n3p_1.length;
+  return this.h3q_1.length;
 };
 protoOf(ByteString).equals = function (other) {
   if (this === other)
@@ -67,43 +67,43 @@ protoOf(ByteString).equals = function (other) {
     return false;
   if (!(other instanceof ByteString))
     THROW_CCE();
-  if (!(other.n3p_1.length === this.n3p_1.length))
+  if (!(other.h3q_1.length === this.h3q_1.length))
     return false;
-  if (!(other.o3p_1 === 0) && !(this.o3p_1 === 0) && !(other.o3p_1 === this.o3p_1))
+  if (!(other.i3q_1 === 0) && !(this.i3q_1 === 0) && !(other.i3q_1 === this.i3q_1))
     return false;
-  return contentEquals(this.n3p_1, other.n3p_1);
+  return contentEquals(this.h3q_1, other.h3q_1);
 };
 protoOf(ByteString).hashCode = function () {
-  var hc = this.o3p_1;
+  var hc = this.i3q_1;
   if (hc === 0) {
-    hc = contentHashCode(this.n3p_1);
-    this.o3p_1 = hc;
+    hc = contentHashCode(this.h3q_1);
+    this.i3q_1 = hc;
   }
   return hc;
 };
 protoOf(ByteString).v1 = function (index) {
   if (index < 0 || index >= this.u1())
     throw IndexOutOfBoundsException_init_$Create$('index (' + index + ') is out of byte string bounds: [0..' + this.u1() + ')');
-  return this.n3p_1[index];
+  return this.h3q_1[index];
 };
-protoOf(ByteString).ce = function (startIndex, endIndex) {
+protoOf(ByteString).de = function (startIndex, endIndex) {
   var tmp;
   if (startIndex === endIndex) {
-    tmp = Companion_getInstance().k3p_1;
+    tmp = Companion_getInstance().e3q_1;
   } else {
-    tmp = ByteString_init_$Create$(this.n3p_1, startIndex, endIndex);
+    tmp = ByteString_init_$Create$(this.h3q_1, startIndex, endIndex);
   }
   return tmp;
 };
-protoOf(ByteString).p3p = function (startIndex, endIndex, $super) {
+protoOf(ByteString).j3q = function (startIndex, endIndex, $super) {
   endIndex = endIndex === VOID ? this.u1() : endIndex;
-  return $super === VOID ? this.ce(startIndex, endIndex) : $super.ce.call(this, startIndex, endIndex);
+  return $super === VOID ? this.de(startIndex, endIndex) : $super.de.call(this, startIndex, endIndex);
 };
-protoOf(ByteString).q3p = function (other) {
+protoOf(ByteString).k3q = function (other) {
   if (other === this)
     return 0;
-  var localData = this.n3p_1;
-  var otherData = other.n3p_1;
+  var localData = this.h3q_1;
+  var otherData = other.h3q_1;
   var inductionVariable = 0;
   var tmp0 = this.u1();
   // Inline function 'kotlin.math.min' call
@@ -132,7 +132,7 @@ protoOf(ByteString).q3p = function (other) {
   return compareTo(this.u1(), other.u1());
 };
 protoOf(ByteString).d = function (other) {
-  return this.q3p(other instanceof ByteString ? other : THROW_CCE());
+  return this.k3q(other instanceof ByteString ? other : THROW_CCE());
 };
 protoOf(ByteString).toString = function () {
   if (isEmpty(this)) {
@@ -145,7 +145,7 @@ protoOf(ByteString).toString = function () {
   $this$with.s('ByteString(size=');
   $this$with.s(sizeStr);
   $this$with.s(' hex=');
-  var localData = this.n3p_1;
+  var localData = this.h3q_1;
   var inductionVariable = 0;
   var last = this.u1();
   if (inductionVariable < last)
@@ -153,35 +153,35 @@ protoOf(ByteString).toString = function () {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var b = localData[i];
-      $this$with.u(Companion_getInstance().l3p_1[(b >>> 4 | 0) & 15]);
-      $this$with.u(Companion_getInstance().l3p_1[b & 15]);
+      $this$with.u(Companion_getInstance().f3q_1[(b >>> 4 | 0) & 15]);
+      $this$with.u(Companion_getInstance().f3q_1[b & 15]);
     }
      while (inductionVariable < last);
   return $this$with.u(_Char___init__impl__6a9atx(41)).toString();
 };
-protoOf(ByteString).r3p = function () {
-  return this.n3p_1;
+protoOf(ByteString).l3q = function () {
+  return this.h3q_1;
 };
 function ByteString_0(bytes) {
   var tmp;
   // Inline function 'kotlin.collections.isEmpty' call
   if (bytes.length === 0) {
-    tmp = Companion_getInstance().k3p_1;
+    tmp = Companion_getInstance().e3q_1;
   } else {
-    tmp = Companion_getInstance().m3p(bytes);
+    tmp = Companion_getInstance().g3q(bytes);
   }
   return tmp;
 }
 function decodeToString_0(_this__u8e3s4) {
-  return decodeToString(_this__u8e3s4.r3p());
+  return decodeToString(_this__u8e3s4.l3q());
 }
 function isEmpty(_this__u8e3s4) {
   return _this__u8e3s4.u1() === 0;
 }
 function UnsafeByteStringOperations() {
 }
-protoOf(UnsafeByteStringOperations).s3p = function (array) {
-  return Companion_getInstance().m3p(array);
+protoOf(UnsafeByteStringOperations).m3q = function (array) {
+  return Companion_getInstance().g3q(array);
 };
 var UnsafeByteStringOperations_instance;
 function UnsafeByteStringOperations_getInstance() {
